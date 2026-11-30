@@ -1,0 +1,14 @@
+{
+  "extraKnownMarketplaces": {
+    "magnific": {
+      "source": { "source": "github", "repo": "freepik-company/magnific-plugin" }
+    },
+    "reel-studio": {
+      "source": { "source": "github", "repo": "murathany7/reel-studio" }
+    }
+  },
+  "enabledPlugins": {
+    "magnific@magnific": true,
+    "reel-studio@reel-studio": true
+  }
+}
