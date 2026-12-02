@@ -1,5 +1,10 @@
 # CLAUDE.md
 
+## قواعد ثابتة (أهم شي)
+
+- **اكتب كل الردود بالعربي**، بما فيها رسائل التقدّم أثناء العمل.
+- عند أي رابط أو محتوى يرسله المستخدم (موقع، منشور، ريل، فيديو، ملف) استخدم مهارة `read-any-link`، ولا تكرر محاولات فاشلة: إذا الموقع يطلب تسجيل دخول اطلب لقطة شاشة أو الملف فوراً.
+
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
 ## Project Overview
