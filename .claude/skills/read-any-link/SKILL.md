@@ -53,8 +53,8 @@ bash .claude/skills/read-any-link/scripts/video_to_text.sh "<مسار الفيد
 1. يطلع **صورة كل 3 ثواني** من الفيديو (`frames/`) ← انظر لها بأداة Read لقراءة النصوص والعناوين اللي تظهر.
 2. يحوّل **الكلام إلى نص** (`transcript.txt`) بـ faster-whisper مع تحديد اللغة تلقائياً.
 
-يحتاج تحويل الكلام لنص تنزيل النموذج من Hugging Face أول مرة. إذا رُفض الاتصال، اطلب فتح هذه المواقع مرة واحدة:
-`huggingface.co`, `cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`, `transfer.xethub.hf.co`
+يحتاج تحويل الكلام لنص تنزيل النموذج من Hugging Face أول مرة (مفتوحة الآن في بيئة Default). إذا رُفض الاتصال في بيئة ثانية، اطلب فتح هذه المواقع مرة واحدة:
+`huggingface.co`, `cdn-lfs.hf.co`, `cdn-lfs-us-1.hf.co`, `cas-bridge.xethub.hf.co`, `transfer.xethub.hf.co`, `us.aws.cdn.hf.co`, `cas-server.xethub.hf.co`
 وإذا لم يوافق المستخدم، اكتفِ بالصور المستخرجة (تكفي غالباً لأن الفيديوهات القصيرة فيها نصوص مكتوبة).
 
 ## في النهاية
