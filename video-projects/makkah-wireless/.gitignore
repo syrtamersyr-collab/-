@@ -5,3 +5,5 @@ renders/
 *.wav
 .hyperframes/
 npm.log
+qa/*
+!qa/before_after.jpg

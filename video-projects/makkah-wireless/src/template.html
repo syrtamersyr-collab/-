@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>Makkah — wireless dish reel</title>
+<style>
+@font-face{font-family:'Tajawal';font-weight:800;src:url(assets/fonts/Tajawal_Iurf6YBj_oCad4k1l5anLrY.ttf) format('truetype');}
+@font-face{font-family:'Tajawal';font-weight:900;src:url(assets/fonts/Tajawal_Iurf6YBj_oCad4k1l7KmLrY.ttf) format('truetype');}
+@font-face{font-family:'Tajawal';font-weight:700;src:url(assets/fonts/Tajawal_Iurf6YBj_oCad4k1l4qkLrY.ttf) format('truetype');}
+:root{--blue:#103668;--green:#43AA48;--deep:#0A2142;--panel:#F2F4F7;--ar:'Tajawal';}
+html,body{margin:0;padding:0;background:#000;}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden;background:#000;font-family:var(--ar),sans-serif;}
+.vw{position:absolute;inset:0;will-change:transform,filter,opacity;}
+.vw video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;}
+#fx{position:absolute;inset:0;z-index:5;pointer-events:none;}
+.plate{position:absolute;right:90px;left:90px;z-index:10;display:flex;justify-content:center;}
+.plate .box{position:relative;width:max-content;background:rgba(16,54,104,.90);border-radius:22px;padding:22px 44px 26px 40px;
+  box-shadow:0 18px 40px rgba(10,33,66,.35);max-width:860px;box-sizing:border-box;transform-origin:right center;}
+.plate .bar{position:absolute;right:0;top:0;bottom:0;width:12px;background:var(--green);border-radius:0 22px 22px 0;}
+.plate .txt{text-wrap:balance;direction:rtl;color:#fff;font-weight:800;font-size:72px;line-height:1.25;text-align:center;white-space:normal;}
+.plate .txt .w{display:inline-block;}
+.plate.small .txt{font-size:58px;}
+.plate.green .box{background:rgba(67,170,72,.94);}
+.plate.green .bar{background:var(--blue);}
+#streak{position:absolute;z-index:12;top:0;bottom:0;width:340px;left:-400px;pointer-events:none;
+  background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(18px);opacity:0;}
+#flash{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none;}
+#outro{position:absolute;inset:0;z-index:20;opacity:0;background:radial-gradient(ellipse at 50% 38%,#1a4a86 0%,#103668 55%,#0A2142 100%);}
+#logo{position:absolute;left:50%;top:280px;width:848px;height:1239px;margin-left:-424px;transform:scale(.56);transform-origin:50% 0;}
+#logo img{position:absolute;left:0;}
+#services{direction:rtl;position:absolute;left:90px;right:90px;top:1020px;text-align:center;color:#fff;font-weight:800;font-size:50px;line-height:1.32;}
+#services div{display:block;}
+#icons{position:absolute;left:90px;right:90px;top:1260px;display:flex;justify-content:center;align-items:center;gap:46px;direction:ltr;}
+#icons img{height:84px;}
+#pill{direction:rtl;position:absolute;left:90px;right:90px;top:1425px;background:#fff;border-radius:40px;padding:26px 30px 24px;box-shadow:0 20px 50px rgba(0,0,0,.3);
+  border-right:14px solid var(--green);box-sizing:border-box;text-align:center;}
+#addr{direction:rtl;color:var(--blue);font-weight:800;font-size:44px;line-height:1.3;}
+#phones{color:var(--blue);font-weight:900;font-size:58px;line-height:1.25;direction:ltr;font-variant-numeric:tabular-nums;letter-spacing:1px;}
+#phones .dash{color:var(--green);padding:0 18px;}
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="makkah-reel" data-start="0" data-duration="24" data-width="1080" data-height="1920">
+
+  <!-- footage (muted; audio mixed separately in mix.py) -->
+  <div class="vw" id="wA" style="z-index:1"><video id="vA" src="media/n5.mp4" data-start="0" data-duration="5" data-track-index="0" muted playsinline></video>
+    <div class="plate" id="pA" style="top:1230px"><div class="box"><div class="bar"></div><div class="txt">{{HOOK}}</div></div></div>
+  </div>
+  <div class="vw" id="wB" style="z-index:2"><video id="vB" src="media/n4.mp4" data-start="5" data-duration="4" data-track-index="1" muted playsinline></video>
+    <div class="plate" id="pB" style="top:1390px"><div class="box"><div class="bar"></div><div class="txt">{{T_B}}</div></div></div>
+  </div>
+  <div class="vw" id="wC" style="z-index:3"><video id="vC" src="media/n3.mp4" data-start="9" data-duration="2.7" data-track-index="0" muted playsinline></video>
+    <div class="plate" id="pC" style="top:230px"><div class="box"><div class="bar"></div><div class="txt">{{T_C}}</div></div></div>
+  </div>
+  <div class="vw" id="wD" style="z-index:3"><video id="vD" src="media/n1.mp4" data-start="11.7" data-duration="3.6" data-track-index="1" muted playsinline></video>
+    <div class="plate" id="pD" style="top:1400px"><div class="box"><div class="bar"></div><div class="txt">{{T_D}}</div></div></div>
+  </div>
+  <div class="vw" id="wE" style="z-index:4"><video id="vE" src="media/n2.mp4" data-start="15" data-duration="3.7" data-track-index="0" muted playsinline></video>
+    <div class="plate small green" id="pE" style="top:250px"><div class="box"><div class="bar"></div><div class="txt">{{T_E}}</div></div></div>
+  </div>
+
+  <!-- signal graphics -->
+  <svg id="fx" viewBox="0 0 1080 1920" width="1080" height="1920">
+    <defs>
+      <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    </defs>
+    <g id="ringsA" filter="url(#glow)">
+      <circle class="rA" id="rA1" r="30" fill="none" stroke="#43AA48" stroke-width="9" opacity="0"/>
+      <circle class="rA" id="rA2" r="30" fill="none" stroke="#43AA48" stroke-width="9" opacity="0"/>
+      <circle class="rA" id="rA3" r="30" fill="none" stroke="#43AA48" stroke-width="9" opacity="0"/>
+    </g>
+    <path id="lineA" d="M0 0" fill="none" stroke="#43AA48" stroke-width="10" stroke-linecap="round" filter="url(#glow)" opacity="0"/>
+    <circle id="dotA" r="16" fill="#fff" stroke="#43AA48" stroke-width="8" filter="url(#glow)" opacity="0"/>
+    <path id="lineB" d="M0 0" fill="none" stroke="#43AA48" stroke-width="10" stroke-linecap="round" filter="url(#glow)" opacity="0"/>
+    <circle id="dotB" r="16" fill="#fff" stroke="#43AA48" stroke-width="8" filter="url(#glow)" opacity="0"/>
+    <g filter="url(#glow)">
+      <circle id="rB1" r="30" fill="none" stroke="#43AA48" stroke-width="9" opacity="0"/>
+      <circle id="rB2" r="30" fill="none" stroke="#43AA48" stroke-width="9" opacity="0"/>
+    </g>
+  </svg>
+
+  <!-- text plates (RTL, words enter right→left) -->
+
+  <div id="streak"></div>
+
+  <!-- outro: real logo parts (supplied artwork, recoloured flat; geometry untouched) -->
+  <div id="outro">
+    <div id="logo">
+      <img id="lgDome" src="assets/logo/dome_w.png" style="top:10px">
+      <img id="lgStripe" src="assets/logo/stripe_w.png" style="top:10px">
+      <img id="lgMakka" src="assets/logo/makka_w.png" style="top:462px">
+      <img id="lgMakkah" src="assets/logo/makkah_w.png" style="top:805px">
+      <img id="lgTech" src="assets/logo/tech_w.png" style="top:963px">
+      <img id="lgTag" src="assets/logo/tag_w.png" style="top:1097px">
+    </div>
+    <div id="services"><div class="sv">لأنظمة الكهرباء والطاقة والتكييف</div><div class="sv">تركيب كاميرات مراقبة</div><div class="sv">ودشات نت فضائي</div></div>
+    <div id="icons"><img class="ic" src="assets/logo/icon0.png"><img class="ic" src="assets/logo/icon1.png"><img class="ic" src="assets/logo/icon2.png"><img class="ic" src="assets/logo/icon3.png"><img class="ic" src="assets/logo/icon4.png"></div>
+    <div id="pill"><div id="addr">حمص - القصور - خلف جامع حمود الناصر</div><div id="phones">0982 621 531<span class="dash">-</span>0986 955 402</div></div>
+  </div>
+
+  <div id="flash"></div>
+
+  <script src="assets/gsap.min.js"></script>
+  <script>
+  // ---- tracked dish centres (from scripts/track_dish.py, 30 fps, 1080x1920) ----
+  const TRACK_A = {{TRACK_A}};
+  const TRACK_B = {{TRACK_B}};
+
+  // split plate text into word spans (keeps DOM order → RTL visual order)
+  document.querySelectorAll('.plate .txt').forEach(el=>{
+    el.innerHTML = el.textContent.trim().split(/\s+/).map(w=>'<span class="w">'+w+'</span>').join(' ');
+  });
+
+  const tl = gsap.timeline({ paused: true });
+  const $ = s=>document.querySelector(s);
+  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+  const ease=gsap.parseEase('power1.inOut');
+  const easeOut2=gsap.parseEase('power2.out');
+  // partial quadratic bezier P0→C→P2 up to parameter p (de Casteljau), no DOM measurement
+  function qPartial(x0,y0,cx,cy,x2,y2,p){
+    const ax=x0+(cx-x0)*p, ay=y0+(cy-y0)*p, bx=cx+(x2-cx)*p, by=cy+(y2-cy)*p;
+    const ex=ax+(bx-ax)*p, ey=ay+(by-ay)*p;
+    return {d:`M${x0.toFixed(1)} ${y0.toFixed(1)} Q${ax.toFixed(1)} ${ay.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`, x:ex, y:ey};
+  }
+
+  // ---------- plate entrance helper ----------
+  function plateIn(id, t, eases, instant){
+    if(instant){ tl.from(id+' .w',{y:26,opacity:0,duration:0.3,ease:eases[2],stagger:0.06},t); return; }
+    tl.fromTo(id+' .box',{scaleX:0.2,opacity:0},{scaleX:1,opacity:1,duration:0.45,ease:eases[0]},t);
+    tl.from(id+' .bar',{scaleY:0,duration:0.35,ease:eases[1]},t+0.1);
+    tl.from(id+' .w',{y:34,opacity:0,duration:0.42,ease:eases[2],stagger:0.09},t+0.18);
+  }
+
+  // ---------- Scene A: tower, hook, pulses, signal leaves ----------
+  tl.fromTo('#wA',{scale:1.06},{scale:1.0,duration:5,ease:'none'},0);
+  plateIn('#pA',0.0,['expo.out','power2.out','back.out(1.6)'],true);
+  ['#rA1','#rA2','#rA3'].forEach((r,i)=>{
+    tl.fromTo(r,{attr:{r:26},opacity:0.95},{attr:{r:190},opacity:0,duration:1.15,ease:'power2.out'},0.35+i*0.7);
+  });
+  const pa={t:0};
+  tl.to(pa,{t:5,duration:5,ease:'none',onUpdate:()=>{
+    const t=pa.t, f=clamp(Math.round(t*30),0,TRACK_A.length-1), [dx,dy]=TRACK_A[f];
+    document.querySelectorAll('.rA').forEach(c=>{c.setAttribute('cx',dx);c.setAttribute('cy',dy);});
+    const ex=1180, ey=1000, cx=dx+330, cy=dy-300;
+    const p=ease(clamp((t-2.95)/1.85,0,1)); const q=qPartial(dx,dy,cx,cy,ex,ey,Math.max(p,0.0001));
+    const L=$('#lineA'); L.setAttribute('d',q.d); L.setAttribute('opacity', t>2.95?1:0);
+    const D=$('#dotA'); D.setAttribute('cx',q.x); D.setAttribute('cy',q.y); D.setAttribute('opacity',(t>2.95&&p<1)?1:0);
+  }},0);
+  // A → B : horizontal whip that follows the signal
+  tl.to('#wA',{x:-170,filter:'blur(26px)',duration:0.2,ease:'power2.in'},4.8);
+  tl.set('#fx #lineA',{opacity:0},5.0);
+  tl.set('#wA',{opacity:0},5.0);
+
+  // ---------- Scene B: signal arrives at the rooftop dish ----------
+  tl.fromTo('#wB',{x:170,scale:1.24,filter:'blur(26px)'},{x:0,scale:1,filter:'blur(0px)',duration:0.5,ease:'power2.out'},5.0);
+  const pb={t:0};
+  tl.to(pb,{t:4,duration:4,ease:'none',onUpdate:()=>{
+    const t=pb.t, f=clamp(Math.round(t*30),0,TRACK_B.length-1), [dx,dy]=TRACK_B[f];
+    const sx=-60, sy=520, cx=dx-260, cy=dy-380;
+    const p=easeOut2(clamp(t/0.6,0,1)); const q=qPartial(sx,sy,cx,cy,dx,dy,Math.max(p,0.0001));
+    const L=$('#lineB'); L.setAttribute('d',q.d); L.setAttribute('opacity', t<0.6?1:clamp(1-(t-0.6)/0.6,0,1));
+    const D=$('#dotB'); D.setAttribute('cx',q.x); D.setAttribute('cy',q.y); D.setAttribute('opacity',(t<0.62)?1:0);
+    ['#rB1','#rB2'].forEach(r=>{$(r).setAttribute('cx',dx);$(r).setAttribute('cy',dy);});
+  }},5.0);
+  tl.fromTo('#rB1',{attr:{r:24},opacity:0.95},{attr:{r:170},opacity:0,duration:1.0,ease:'expo.out'},5.6);
+  tl.fromTo('#rB2',{attr:{r:24},opacity:0.8},{attr:{r:240},opacity:0,duration:1.3,ease:'power2.out'},5.78);
+  plateIn('#pB',5.75,['power3.out','expo.out','power2.out']);
+  // B → C : vertical whip
+  tl.to('#wB',{y:-160,filter:'blur(28px)',duration:0.2,ease:'power2.in'},8.8);
+
+  tl.set('#wB',{opacity:0},9.0);
+  // ---------- Scene C: orbit around the large dish ----------
+  tl.fromTo('#wC',{y:160,scale:1.2,filter:'blur(28px)'},{y:0,scale:1,filter:'blur(0px)',duration:0.55,ease:'power2.out'},9.0);
+  plateIn('#pC',9.25,['expo.out','back.out(1.4)','power3.out']);
+  // C → D : light-streak whip
+  tl.fromTo('#streak',{x:0,opacity:1},{x:1900,opacity:1,duration:0.42,ease:'power3.in'},11.45);
+  tl.to('#wC',{x:-150,filter:'blur(22px)',duration:0.22,ease:'power2.in'},11.48);
+
+  tl.set('#wC',{opacity:0},11.7);
+  // ---------- Scene D: close-up of the install ----------
+  tl.fromTo('#wD',{x:150,scale:1.22,filter:'blur(22px)'},{x:0,scale:1,filter:'blur(0px)',duration:0.5,ease:'power2.out'},11.7);
+  tl.to('#wD',{scale:1.05,duration:3.1,ease:'none'},12.2);
+  plateIn('#pD',11.95,['power4.out','power2.out','back.out(1.8)']);
+
+  tl.set('#wD',{opacity:0},15.3);
+  // ---------- Scene E: slow-motion reveal of the Makkah sticker (payoff) ----------
+  tl.fromTo('#wE',{opacity:0},{opacity:1,duration:0.3,ease:'sine.inOut'},15.0);
+  plateIn('#pE',16.45,['expo.out','power2.out','power3.out']);
+  // E → outro : push into the sticker, white flash
+  tl.to('#wE',{scale:1.7,transformOrigin:'480px 1270px',filter:'blur(10px)',duration:0.45,ease:'power2.in'},18.25);
+  tl.to('#pE',{opacity:0,duration:0.2,ease:'power1.in'},18.3);
+  tl.fromTo('#flash',{opacity:0},{opacity:0.9,duration:0.12,ease:'power2.in'},18.55);
+  tl.set('#outro',{opacity:1},18.67);
+  tl.set('#wE',{opacity:0},18.7);
+  tl.to('#flash',{opacity:0,duration:0.45,ease:'power2.out'},18.67);
+
+  // ---------- Outro: logo assembles, services, icons, contact ----------
+  tl.from('#lgDome',{y:-120,opacity:0,duration:0.6,ease:'back.out(1.7)'},18.8);
+  tl.from('#lgStripe',{scaleX:0,transformOrigin:'50% 50%',duration:0.45,ease:'expo.out'},18.95);
+  tl.fromTo('#lgMakka',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:0.55,ease:'power2.inOut'},19.1);
+  tl.from('#lgMakkah',{y:40,opacity:0,duration:0.45,ease:'power3.out'},19.45);
+  tl.from('#lgTech',{y:24,opacity:0,duration:0.45,ease:'power2.out'},19.6);
+  tl.from('#lgTag',{opacity:0,y:20,duration:0.4,ease:'sine.out'},19.8);
+  tl.from('.sv',{y:28,opacity:0,duration:0.42,ease:'power3.out',stagger:0.16},20.15);
+  tl.from('.ic',{scale:0,opacity:0,duration:0.38,ease:'back.out(2.2)',stagger:0.15},20.8);
+  tl.from('#pill',{scale:0.88,opacity:0,duration:0.5,ease:'expo.out'},21.6);
+  tl.from('#addr',{y:16,opacity:0,duration:0.4,ease:'power2.out'},21.8);
+  tl.from('#phones',{y:18,opacity:0,duration:0.42,ease:'back.out(1.5)'},21.95);
+  tl.fromTo('#logo',{scale:0.56},{scale:0.575,duration:4.6,ease:'sine.inOut'},19.4);
+
+  window.__timelines = window.__timelines || {};
+  window.__timelines['makkah-reel'] = tl;
+  </script>
+</div>
+</body>
+</html>
