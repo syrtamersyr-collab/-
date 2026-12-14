@@ -1,0 +1,38 @@
+# DESIGN — Makkah Technologies · Wireless dish install reel
+
+## Style Prompt
+Clean, bright commercial reel for a local Syrian installer (Makkah Technologies, Homs).
+Real rooftop footage is the hero; graphics are restrained brand-coloured layers that
+explain the service (signal travelling tower → home) and close on the real logo.
+Confident and trustworthy, not flashy. Arabic-first typography, RTL, English numerals.
+
+## Colors (from the supplied logo / card)
+| Role | Hex | Meaning |
+|---|---|---|
+| Brand blue | `#103668` | Trust / the company (text plates, outro canvas) |
+| Brand green | `#43AA48` | Signal / connection / action (signal line, accents) |
+| White | `#FFFFFF` | Text on footage and on blue |
+| Deep blue shadow | `#0A2142` | Plate shadow, outro vignette |
+| Light panel | `#F2F4F7` | Logo panel in outro (as on the business card) |
+
+## Typography
+- Arabic: **Tajawal** 800/900 (stand-in for Lama Sans until the user supplies the font file). Swap one CSS variable `--ar` when Lama Sans arrives.
+- Numbers: English digits only (0982 621 531 — 0986 955 402), `font-variant-numeric: tabular-nums`.
+
+## Motion
+- Footage always moves (stabilised handheld + slow push). Text plates enter with short
+  expo/power eases, words in RTL order. Signal line draws with stroke-dashoffset.
+- Transitions chosen by purpose: signal line carries tower → rooftop; light whip on
+  camera-pan cuts; slow-mo + push into the sticker becomes the logo reveal.
+- SFX only on real events: pulse on signal emit, swell on travel, tap on sticker focus,
+  low land on logo, soft ticks on icons. Not every cut gets a whoosh.
+
+## Safe area (1080×1920)
+Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone numbers.
+
+## What NOT to Do
+- No logo bumper at the start; logo belongs to the payoff/outro.
+- Never redraw the logo — use the supplied artwork (recoloured flat only, same geometry).
+- No engineer's name in added graphics (it appears only on the physical sticker in footage, untouched).
+- No laser/zap SFX, no shake, no heavy glows, no music unless the user asks.
+- No claims we can't show (no speeds, distances or "without cables").

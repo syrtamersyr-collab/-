@@ -1,0 +1,7 @@
+media/
+node_modules/
+renders/
+*.mp4
+*.wav
+.hyperframes/
+npm.log
