@@ -34,5 +34,6 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 - No logo bumper at the start; logo belongs to the payoff/outro.
 - Never redraw the logo — use the supplied artwork (recoloured flat only, same geometry).
 - No engineer's name in added graphics (it appears only on the physical sticker in footage, untouched).
-- No laser/zap SFX, no shake, no heavy glows, no music unless the user asks.
+- No laser/zap SFX, no shake, no heavy glows. Music: the client's own track (media/gen/music_hf.mp3), cut on its beat grid; SFX sit under it on real on-screen events only.
+- The signal always goes from the rooftop dish to the tower it is aimed at (labelled «البرج»), never dish to dish.
 - No claims we can't show (no speeds, distances or "without cables").

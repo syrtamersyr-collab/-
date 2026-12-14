@@ -1,17 +1,11 @@
-# VERIFY — makkah_wireless_v3_1080x1920.mp4 (draft for client review)
+# VERIFY — v4 (renders/makkah_wireless_v4_1080x1920.mp4)
 
-- sha256 (prefix): c93d0e5c285cbb53
-- ffprobe: H.264 High, 1080x1920, 30 fps, yuv420p, AAC 48 kHz stereo, 24.0 s, 35.0 MB.
-- Loudness (final file): -16.6 LUFS integrated, -1.25 dBTP (target -16 / <= -1). SFX-led, no speech, no music.
-- HDR source (PQ/BT.2020) tone-mapped to BT.709 (mobius) + per-clip white balance measured on the white dish.
-- Stabilisation: vidstab 2-pass on all 5 clips. Slow motion from native 120 fps (v3).
-- Signal line tracked to the dish with LK optical flow (assets/dish_track*.json), checked on frames 0/30/60/90/120/149.
-- Inspected: 28-frame review sheet, 8-frame strips at every transition (4.85, 8.85, 11.55, 14.95, 18.45), before/after (qa/before_after.jpg), overlay snapshots.
-- Brand: logo parts cut from the supplied logo.jpg (recoloured flat, geometry unchanged); icons cut from the supplied card. Sticker text in footage untouched. No engineer name in added graphics.
-- HyperFrames lint: 0 errors, 0 warnings.
-
-## Known limits / open items
-- Hook text "النت عندك ضعيف أو بيقطع؟" is a placeholder until the client picks the wording.
-- Font is Tajawal (stand-in); swap to Lama Sans when supplied.
-- No real listening pass possible in this environment: audio checked by measurement and cue timing only.
-- 1–2 px soft dark fringe at the frame edge during the 0.2 s whip blur frames.
+- 1080×1920, 30 fps, 22.0 s, H.264 CRF 18 + AAC 192k, 34 MB.
+- Loudness: -13.9 LUFS integrated, -1.3 dBFS true peak (target -14 / <= -1).
+- Music: client's Higgsfield track, cut from 3.55 s so its drop lands on video 4.5 s; cuts on the 0.5 s beat grid; fade-out 20.6–22.0.
+- Signal direction: both beam shots draw from the tracked dish centre to the tower pictogram labelled «البرج» (qa/snap/bm.jpg). No dish-to-dish lines.
+- The beam is drawn through a GSAP function-property setter (not onUpdate), so it renders on every seek. Checked in Playwright.
+- Sticker, logo and phone numbers are unaltered; the outro uses the supplied logo parts and the card text verbatim. English numerals.
+- No engineer name in added graphics.
+- Frame sheet: qa/v4/sheet.jpg. HyperFrames lint: 0 errors, 0 warnings.
+- Open: the hook text is a placeholder (option 1); the font is Tajawal, standing in for Lama Sans.
