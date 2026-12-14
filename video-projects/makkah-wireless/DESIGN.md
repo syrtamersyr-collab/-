@@ -16,7 +16,7 @@ Confident and trustworthy, not flashy. Arabic-first typography, RTL, English num
 | Light panel | `#F2F4F7` | Logo panel in outro (as on the business card) |
 
 ## Typography
-- Arabic: **Tajawal** 800/900 (stand-in for Lama Sans until the user supplies the font file). Swap one CSS variable `--ar` when Lama Sans arrives.
+- Arabic: **Lama Sans SemiBold** (client-supplied brand font, assets/fonts/LamaSans-SemiBold.ttf, kept out of git). One weight only: use font-weight 600 with font-synthesis none, never faux bold. Tajawal stays as fallback.
 - Numbers: English digits only (0982 621 531 — 0986 955 402), `font-variant-numeric: tabular-nums`.
 
 ## Motion

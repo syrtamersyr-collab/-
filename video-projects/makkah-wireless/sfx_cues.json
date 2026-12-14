@@ -1,29 +1,194 @@
 {
-  "_note": "v4. time = output seconds where the audible onset/peak lands; offset = seconds from file start to that peak. Music carries the edit; SFX sit under it on real on-screen events only.",
-  "duration": 22.0,
-  "music": {"file": "media/gen/music_hf.mp3", "start_in_file": 3.55, "gain_db": 0, "fade_in": 0.25, "fade_out": [20.6, 1.4],
-            "_why": "music-time 8.05 (drop) lands on video 4.5; beat grid every 0.5 s on video time"},
-  "ambient": {"file": "media/ambient.wav", "gain_db": -6, "end_fade": [4.2, 0.6], "_why": "rooftop wind only under the quiet build, gone by the drop"},
-  "cues": [
-    {"t": 0.20, "file": "signal_pulse",     "offset": 0.0,  "gain_db": -9,  "why": "ring leaves the dish"},
-    {"t": 0.70, "file": "signal_pulse",     "offset": 0.0,  "gain_db": -13, "why": "second ring"},
-    {"t": 1.50, "file": "travel_swell",     "offset": 1.6,  "gain_db": -12, "why": "beam draws dish -> tower, swell peaks on arrival"},
-    {"t": 1.50, "file": "signal_pulse_low", "offset": 0.0,  "gain_db": -9,  "why": "tower ring: link established"},
-    {"t": 2.45, "file": "whoosh_air",       "offset": 0.32, "gain_db": -12, "why": "whip shot 1 -> 2"},
-    {"t": 2.65, "file": "signal_pulse",     "offset": 0.0,  "gain_db": -13, "why": "ring leaves dish 2"},
-    {"t": 3.45, "file": "travel_swell",     "offset": 1.6,  "gain_db": -13, "why": "beam 2 reaches its tower"},
-    {"t": 3.50, "file": "signal_pulse_low", "offset": 0.0,  "gain_db": -10, "why": "tower ring 2"},
-    {"t": 6.95, "file": "whoosh_air_b",     "offset": 0.30, "gain_db": -13, "why": "whip 4 -> 5"},
-    {"t": 8.50, "file": "tap_soft",         "offset": 0.0,  "gain_db": -12, "why": "punch-in on bracket"},
-    {"t": 10.45,"file": "whoosh_air",       "offset": 0.32, "gain_db": -13, "why": "vertical whip 7 -> 8"},
-    {"t": 12.50,"file": "tap_damped",       "offset": 0.0,  "gain_db": -9,  "why": "slow motion lands on the Makkah sticker"},
-    {"t": 15.90,"file": "whoosh_air_b",     "offset": 0.30, "gain_db": -11, "why": "push into sticker"},
-    {"t": 16.05,"file": "logo_land",        "offset": 0.0,  "gain_db": -7,  "why": "dome lands, logo assembles"},
-    {"t": 18.25,"file": "tick_0", "offset": 0.0, "gain_db": -18, "why": "icon 1"},
-    {"t": 18.50,"file": "tick_1", "offset": 0.0, "gain_db": -18, "why": "icon 2"},
-    {"t": 18.75,"file": "tick_2", "offset": 0.0, "gain_db": -18, "why": "icon 3"},
-    {"t": 19.00,"file": "tick_3", "offset": 0.0, "gain_db": -18, "why": "icon 4"},
-    {"t": 19.25,"file": "tick_4", "offset": 0.0, "gain_db": -18, "why": "icon 5"},
-    {"t": 19.80,"file": "tap_soft",         "offset": 0.0,  "gain_db": -11, "why": "phone numbers land"}
-  ]
+ "_note": "v4. time = output seconds where the audible onset/peak lands; offset = seconds from file start to that peak. Music carries the edit; SFX sit under it on real on-screen events only.",
+ "duration": 22.0,
+ "music": {
+  "file": "media/gen/music_hf.mp3",
+  "start_in_file": 3.55,
+  "gain_db": 0,
+  "fade_in": 0.25,
+  "fade_out": [
+   20.6,
+   1.4
+  ],
+  "_why": "music-time 8.05 (drop) lands on video 4.5; beat grid every 0.5 s on video time"
+ },
+ "ambient": {
+  "file": "media/ambient.wav",
+  "gain_db": -6,
+  "end_fade": [
+   4.2,
+   0.6
+  ],
+  "_why": "rooftop wind only under the quiet build, gone by the drop"
+ },
+ "cues": [
+  {
+   "t": 0.2,
+   "file": "signal_pulse",
+   "offset": 0.0,
+   "gain_db": -9,
+   "why": "ring leaves the dish"
+  },
+  {
+   "t": 0.7,
+   "file": "signal_pulse",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "second ring"
+  },
+  {
+   "t": 1.3,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -12,
+   "why": "beam draws dish -> tower icon"
+  },
+  {
+   "t": 1.5,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -10,
+   "why": "tower icon ring"
+  },
+  {
+   "t": 1.95,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -12,
+   "why": "whip to the real tower"
+  },
+  {
+   "t": 2.5,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -8,
+   "why": "ring on the real tower top"
+  },
+  {
+   "t": 2.95,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -12,
+   "why": "vertical whip to dish 2"
+  },
+  {
+   "t": 3.0,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -11,
+   "why": "second ring on the tower"
+  },
+  {
+   "t": 3.1,
+   "file": "signal_pulse",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "ring leaves dish 2"
+  },
+  {
+   "t": 3.75,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -13,
+   "why": "beam 2 reaches its tower"
+  },
+  {
+   "t": 4.0,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -10,
+   "why": "tower ring 2"
+  },
+  {
+   "t": 6.95,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -13,
+   "why": "whip 4 -> 5"
+  },
+  {
+   "t": 8.5,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -12,
+   "why": "punch-in on bracket"
+  },
+  {
+   "t": 10.45,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -13,
+   "why": "vertical whip 7 -> 8"
+  },
+  {
+   "t": 11.95,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "ring on tower over the city"
+  },
+  {
+   "t": 12.5,
+   "file": "tap_damped",
+   "offset": 0.0,
+   "gain_db": -9,
+   "why": "slow motion lands on the Makkah sticker"
+  },
+  {
+   "t": 15.9,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -11,
+   "why": "push into sticker"
+  },
+  {
+   "t": 16.05,
+   "file": "logo_land",
+   "offset": 0.0,
+   "gain_db": -7,
+   "why": "dome lands, logo assembles"
+  },
+  {
+   "t": 18.25,
+   "file": "tick_0",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 1"
+  },
+  {
+   "t": 18.5,
+   "file": "tick_1",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 2"
+  },
+  {
+   "t": 18.75,
+   "file": "tick_2",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 3"
+  },
+  {
+   "t": 19.0,
+   "file": "tick_3",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 4"
+  },
+  {
+   "t": 19.25,
+   "file": "tick_4",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 5"
+  },
+  {
+   "t": 19.8,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -11,
+   "why": "phone numbers land"
+  }
+ ]
 }

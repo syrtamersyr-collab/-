@@ -26,6 +26,13 @@
     tl.from(id+' .w',{y:40,scale:0.7,opacity:0,duration:0.32,ease:eases[2],stagger:0.08},t+(instant?0:0.12));
   }
   function endShot(id,t){ tl.set(id,{opacity:0},t); }
+  // green link pulse on a real tower top (beats at t+0.4 and t+0.9)
+  function towerPulse(k,t){
+    tl.fromTo('#rt'+k+' .rdot',{opacity:0,scale:0,transformOrigin:'50% 50%'},{opacity:1,scale:1,duration:0.25,ease:'back.out(2)',immediateRender:false},t);
+    tl.fromTo('#rt'+k+' .towerlbl',{opacity:0,y:16},{opacity:1,y:0,duration:0.3,ease:'power3.out',immediateRender:false},t+0.1);
+    tl.fromTo('#rt'+k+' .rr1',{attr:{r:16},opacity:1},{attr:{r:130},opacity:0,duration:0.45,ease:'expo.out',immediateRender:false},t+0.4);
+    tl.fromTo('#rt'+k+' .rr2',{attr:{r:16},opacity:1},{attr:{r:130},opacity:0,duration:0.45,ease:'expo.out',immediateRender:false},t+0.9);
+  }
 
   // ---- beam: dish → the tower it is aimed at (draw, then data dashes flow toward the tower) ----
   function beam(k, track, s0, mediaStart, dur, tx, ty, bend, drawFrom, drawDur){
@@ -45,26 +52,30 @@
   }
 
   // ---------- 1 · hook: tower-facing dish (0–2.5) ----------
-  tl.fromTo('#w1',{scale:1.12},{scale:1.0,duration:2.5,ease:'power1.out'},0);
+  tl.fromTo('#w1',{scale:1.12},{scale:1.0,duration:2.0,ease:'power1.out'},0);
   plateIn('#pA',0.0,['expo.out','power2.out','back.out(1.7)'],true);
   tl.from('#tw1',{opacity:0,y:40,duration:0.45,ease:'power3.out'},0.25);
   tl.fromTo('#ba11',{attr:{r:24},opacity:0.95},{attr:{r:150},opacity:0,duration:0.9,ease:'power2.out'},0.2);
   tl.fromTo('#ba12',{attr:{r:24},opacity:0.95},{attr:{r:150},opacity:0,duration:0.9,ease:'power2.out'},0.7);
-  beam('1',TRACK_A,0,0,2.5,930,920,170,0.6,0.9);
+  beam('1',TRACK_A,0,0,2.0,930,920,170,0.5,0.8);
   tl.fromTo('#tw1 .tring',{attr:{r:18},opacity:1},{attr:{r:110},opacity:0,duration:0.48,ease:'expo.out'},1.5);
-  tl.fromTo('#tw1 .tring',{attr:{r:18},opacity:1},{attr:{r:110},opacity:0,duration:0.48,ease:'expo.out'},2.0);
-  tl.fromTo('#tw1 .tarcs',{opacity:0.2},{opacity:1,duration:0.2,ease:'none',repeat:3,yoyo:true},1.5);
-  tl.to('#w1',{x:-140,filter:'blur(22px)',duration:0.16,ease:'power2.in'},2.34);
-  endShot('#w1',2.5);
+  tl.fromTo('#tw1 .tarcs',{opacity:0.2},{opacity:1,duration:0.15,ease:'none',repeat:1,yoyo:true},1.5);
+  tl.to('#w1',{x:-140,filter:'blur(22px)',duration:0.16,ease:'power2.in'},1.84);
+  endShot('#w1',2.0);
 
-  // ---------- 2 · rooftop dish aimed at the tower (2.5–4.5) ----------
-  tl.fromTo('#w2',{x:140,scale:1.25,filter:'blur(22px)'},{x:0,scale:1.0,filter:'blur(0px)',duration:0.4,ease:'power2.out'},2.5);
-  tl.from('#tw2',{opacity:0,y:40,duration:0.45,ease:'power3.out'},2.6);
-  tl.fromTo('#ba21',{attr:{r:24},opacity:0.95},{attr:{r:150},opacity:0,duration:0.9,ease:'power2.out'},2.65);
-  beam('2',TRACK_B,2.5,0,2.0,150,880,150,0.25,0.7);
-  tl.fromTo('#tw2 .tring',{attr:{r:18},opacity:1},{attr:{r:100},opacity:0,duration:0.48,ease:'expo.out'},3.5);
+  // ---------- T · the real tower the dish is aimed at (2.0–3.0) ----------
+  tl.fromTo('#wT',{x:140,scale:1.2,filter:'blur(22px)'},{x:0,scale:1.0,filter:'blur(0px)',duration:0.35,ease:'power2.out'},2.0);
+  towerPulse('T',2.1);
+  tl.to('#wT',{y:-150,filter:'blur(24px)',duration:0.15,ease:'power2.in'},2.85);
+  endShot('#wT',3.0);
+
+  // ---------- 2 · rooftop dish aimed at the tower (3.0–4.5) ----------
+  tl.fromTo('#w2',{y:150,scale:1.25,filter:'blur(22px)'},{y:0,scale:1.0,filter:'blur(0px)',duration:0.35,ease:'power2.out'},3.0);
+  tl.from('#tw2',{opacity:0,y:40,duration:0.4,ease:'power3.out'},3.05);
+  tl.fromTo('#ba21',{attr:{r:24},opacity:0.95},{attr:{r:150},opacity:0,duration:0.8,ease:'power2.out'},3.1);
+  beam('2',TRACK_B,3.0,0,1.5,150,880,150,0.15,0.6);
   tl.fromTo('#tw2 .tring',{attr:{r:18},opacity:1},{attr:{r:100},opacity:0,duration:0.48,ease:'expo.out'},4.0);
-  plateIn('#pB',2.75,['power3.out','expo.out','power2.out']);
+  plateIn('#pB',3.15,['power3.out','expo.out','power2.out']);
   endShot('#w2',4.5);
 
   // ---------- DROP 4.5 · 3 · strong signal ----------
@@ -91,7 +102,8 @@
   tl.fromTo('#w8',{y:150,scale:1.2,filter:'blur(24px)'},{y:0,scale:1.0,filter:'blur(0px)',duration:0.4,ease:'power2.out'},10.5);
   endShot('#w8',11.5);
   // 9 · panel-roof dish
-  tl.fromTo('#w9',{scale:1.0},{scale:1.12,duration:1.0,ease:'none'},11.5);
+  tl.fromTo('#w9',{scale:1.0},{scale:1.08,duration:1.0,ease:'none'},11.5);
+  towerPulse('9',11.55);
   endShot('#w9',12.5);
   // 10 · slow motion: the Makkah sticker (payoff)
   tl.fromTo('#w10',{opacity:0,scale:1.12},{opacity:1,scale:1.0,duration:0.35,ease:'power2.out'},12.5);
