@@ -1,7 +1,7 @@
 # Mix music + ambient + SFX cues into media/mix.wav, then mux onto the silent render with loudness normalisation.
 import json, subprocess, sys, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
-cfg = json.load(open(root/'sfx_cues.json')); DUR = cfg['duration']
+cfg = json.load(open(root/(sys.argv[3] if len(sys.argv)>3 else 'sfx_cues.json'))); DUR = cfg['duration']
 video, out = sys.argv[1], sys.argv[2]
 mu, am = cfg['music'], cfg['ambient']
 inputs = ['-i', str(root/mu['file']), '-i', str(root/am['file'])]

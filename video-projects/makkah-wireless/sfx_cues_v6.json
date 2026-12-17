@@ -1,0 +1,201 @@
+{
+ "_note": "v6 cinematic cut. time = output seconds where the onset/peak lands; offset = seconds from file start to that peak.",
+ "duration": 22.0,
+ "music": {
+  "file": "media/gen/music_hf.mp3",
+  "start_in_file": 3.55,
+  "gain_db": 0,
+  "fade_in": 0.25,
+  "fade_out": [
+   20.6,
+   1.4
+  ],
+  "_why": "music-time 8.05 (drop) lands on video 4.5; beat grid every 0.5 s on video time"
+ },
+ "ambient": {
+  "file": "media/ambient.wav",
+  "gain_db": -6,
+  "end_fade": [
+   4.2,
+   0.6
+  ],
+  "_why": "rooftop wind only under the quiet build, gone by the drop"
+ },
+ "cues": [
+  {
+   "t": 0.1,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -14,
+   "why": "hook words rise"
+  },
+  {
+   "t": 1.62,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "second line lands"
+  },
+  {
+   "t": 2.95,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -11,
+   "why": "whip into split screen"
+  },
+  {
+   "t": 3.12,
+   "file": "signal_pulse",
+   "offset": 0.0,
+   "gain_db": -11,
+   "why": "ring leaves the dish"
+  },
+  {
+   "t": 3.75,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -11,
+   "why": "link crosses the seam to the tower"
+  },
+  {
+   "t": 3.8,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -8,
+   "why": "tower ring"
+  },
+  {
+   "t": 4.0,
+   "file": "signal_pulse_low",
+   "offset": 0.0,
+   "gain_db": -12,
+   "why": "second tower ring"
+  },
+  {
+   "t": 4.5,
+   "file": "logo_land",
+   "offset": 0.0,
+   "gain_db": -9,
+   "why": "drop hit + flash"
+  },
+  {
+   "t": 5.95,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -12,
+   "why": "whip into grid"
+  },
+  {
+   "t": 6.0,
+   "file": "tap_damped",
+   "offset": 0.0,
+   "gain_db": -12,
+   "why": "strip 1"
+  },
+  {
+   "t": 6.25,
+   "file": "tap_damped",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "strip 2"
+  },
+  {
+   "t": 6.5,
+   "file": "tap_damped",
+   "offset": 0.0,
+   "gain_db": -12,
+   "why": "strip 3"
+  },
+  {
+   "t": 7.45,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -12,
+   "why": "zoom-through out of grid"
+  },
+  {
+   "t": 8.5,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -12,
+   "why": "punch-in"
+  },
+  {
+   "t": 9.45,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -14,
+   "why": "aerial glide begins"
+  },
+  {
+   "t": 12.45,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -12,
+   "why": "whip into sticker"
+  },
+  {
+   "t": 12.6,
+   "file": "tap_damped",
+   "offset": 0.0,
+   "gain_db": -9,
+   "why": "iris opens on the Makkah sticker"
+  },
+  {
+   "t": 15.9,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -11,
+   "why": "push into sticker"
+  },
+  {
+   "t": 16.05,
+   "file": "logo_land",
+   "offset": 0.0,
+   "gain_db": -7,
+   "why": "logo assembles"
+  },
+  {
+   "t": 18.25,
+   "file": "tick_0",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 1"
+  },
+  {
+   "t": 18.5,
+   "file": "tick_1",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 2"
+  },
+  {
+   "t": 18.75,
+   "file": "tick_2",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 3"
+  },
+  {
+   "t": 19.0,
+   "file": "tick_3",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 4"
+  },
+  {
+   "t": 19.25,
+   "file": "tick_4",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 5"
+  },
+  {
+   "t": 19.8,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -11,
+   "why": "phone numbers land"
+  }
+ ]
+}

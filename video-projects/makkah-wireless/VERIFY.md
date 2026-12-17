@@ -1,3 +1,10 @@
+# VERIFY — v6 (renders/makkah_wireless_v6_1080x1920.mp4)
+
+- New cinematic kinetic cut (src/v6, built by scripts/build_v6.py into index.html): masked kinetic Arabic type in Lama Sans, a split screen (rooftop dish over the real tower, the beam crosses the seam from the dish to the tower top), a three-strip grid, whip cuts, a light leak, film grain and an iris that opens on the Makkah sticker.
+- Three new 480p Higgsfield shots (5 credits each, upscaled x2 with Real-ESRGAN, then to 1080×1920): the dish pull-back (0–3 s), the rising rooftop move (7.5–8.5 s) and the golden-hour drone flight to the tower (9.5–11 s). A fourth shot (tower orbit) was rejected for a floating ring artifact.
+- Text never covers the sticker: «وثابتة» sits at y 1460 under the strips; «لسطح بيتك مباشرة» sits above the split seam.
+- SFX cues: sfx_cues_v6.json; mix: `python3 scripts/mix.py renders/v6_silent.mp4 renders/makkah_wireless_v6_1080x1920.mp4 sfx_cues_v6.json`.
+
 # VERIFY — v5 (renders/makkah_wireless_v5_1080x1920.mp4)
 
 - 1080×1920, 30 fps, 22.0 s, H.264 CRF 18 + AAC 192k, 34 MB.
