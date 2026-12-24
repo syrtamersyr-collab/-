@@ -45,3 +45,5 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 - Khalid ibn al-Walid Mosque: only from a real photo supplied by the client. No approximations.
 - Review every shot at full size before delivery; drop anything doubtful and tell the client.
 - Always ask the client and quote the credit price before any new Higgsfield generation. No exceptions.
+- The end screen must be different in every video. Do not reuse the logo + services + icons + pill card from v5–v8 (client, permanent).
+- The Makkah logo must be visible on the dish in every shot of a Makkah dish.

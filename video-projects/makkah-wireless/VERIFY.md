@@ -1,3 +1,14 @@
+# VERIFY — v9 wind (renders/makkah_wind_v9_1080x1920.mp4)
+
+- 1080×1920, 30 fps, 28.0 s. Idea: «شو الغلط بهالصورة؟» → the camera levels and the trees are the ones leaning («هي حمص») → the same wind on a badly fixed, unbranded dish → the Makkah dish holds → «الشجر بيميل / صحنك لأ».
+- One world, src/v9/homs.js (street, roof, tower, signal dish → tower only). Frames: scripts/render9.cjs homs <out> <start> <end>, then scripts/encode_v9.sh, scripts/build_v9.py.
+- No end card: the logo (supplied artwork, original colours) and contact details are printed on a cloth banner that unrolls down the building. Texture: scripts/banner_v9.cjs from src/v9/banner.html. Readable from 22.0 to 28.0.
+- Logo on the dish in every Makkah dish shot; the pole ends below it so nothing covers it.
+- Real installs 13–16 s from media/n9, n3, n4, n6. Everything else is 3D design, not footage of Homs.
+- Sound: scripts/sound_v9.py (wind that follows the gusts, cloth drop) under the client's track from its start, drop on 8.0. Measured, not checked by ear.
+- No Higgsfield credits were spent on v9.
+- Shot wrappers start hidden in CSS (tl.set at 0 does not apply on frame 0). v8 had a black first frame because of this; its first frame was replaced with the second one.
+
 # VERIFY — v8 eclipse (renders/makkah_eclipse_v8_1080x1920.mp4)
 
 - 1080×1920, 30 fps, 28.0 s. Idea: «هاد مو كوكب» → pull back → «هاد على سطح بيتك» → totality on the drop (6.0) → the planet is the Makkah dish.

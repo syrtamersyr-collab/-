@@ -1,0 +1,389 @@
+{
+ "_note": "v9 wind cut, 28 s. time = output seconds where the peak lands.",
+ "duration": 28.0,
+ "music": {
+  "file": "media/gen/music_hf.mp3",
+  "start_in_file": 0.05,
+  "gain_db": -1,
+  "fade_in": 0.05,
+  "fade_out": [
+   27.2,
+   0.8
+  ],
+  "_why": "client track from the top: quiet intro under the wind, drop on 8.0, section 16.0, natural end at 28"
+ },
+ "ambient": {
+  "file": "media/sfx/wind_v9.wav",
+  "gain_db": 5,
+  "end_fade": [
+   27.0,
+   1.0
+  ]
+ },
+ "cues": [
+  {
+   "t": 4.5,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -9,
+   "why": "gust into the roof"
+  },
+  {
+   "t": 1.75,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -14,
+   "why": "title blown away"
+  },
+  {
+   "t": 3.3,
+   "file": "tap_soft",
+   "offset": 0,
+   "gain_db": -13,
+   "why": "camera level"
+  },
+  {
+   "t": 4.7,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -15,
+   "why": "title"
+  },
+  {
+   "t": 5.36,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -14,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 5.62,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -17,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 5.95,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -16,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 6.2,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 6.42,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -13,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 6.8,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 7.15,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -14,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 7.4,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "loose bracket rattles"
+  },
+  {
+   "t": 7.95,
+   "file": "riser",
+   "offset": 2.95,
+   "gain_db": -13,
+   "why": "into the drop"
+  },
+  {
+   "t": 8.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -5,
+   "why": "drop: bolts"
+  },
+  {
+   "t": 8.0,
+   "file": "tick_0",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.049,
+   "file": "tick_1",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.106,
+   "file": "tick_2",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.171,
+   "file": "tick_3",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.244,
+   "file": "tick_4",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.325,
+   "file": "tick_0",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.414,
+   "file": "tick_1",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.511,
+   "file": "tick_2",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.58,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -7,
+   "why": "nut tight"
+  },
+  {
+   "t": 8.5,
+   "file": "tick_0",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.549,
+   "file": "tick_1",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.606,
+   "file": "tick_2",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.671,
+   "file": "tick_3",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.744,
+   "file": "tick_4",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.825,
+   "file": "tick_0",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 8.914,
+   "file": "tick_1",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 9.011,
+   "file": "tick_2",
+   "offset": 0,
+   "gain_db": -15,
+   "why": "nut turns"
+  },
+  {
+   "t": 9.08,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -7,
+   "why": "nut tight"
+  },
+  {
+   "t": 10.0,
+   "file": "tap_soft",
+   "offset": 0,
+   "gain_db": -10,
+   "why": "cut to the logo"
+  },
+  {
+   "t": 10.5,
+   "file": "signal_pulse",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "signal leaves the dish"
+  },
+  {
+   "t": 11.3,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -12,
+   "why": "signal flies"
+  },
+  {
+   "t": 11.35,
+   "file": "signal_pulse_low",
+   "offset": 0,
+   "gain_db": -8,
+   "why": "reaches the tower"
+  },
+  {
+   "t": 11.63,
+   "file": "signal_pulse_low",
+   "offset": 0,
+   "gain_db": -14,
+   "why": "ring"
+  },
+  {
+   "t": 13.0,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -9,
+   "why": "gust into the real work"
+  },
+  {
+   "t": 13.75,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 2"
+  },
+  {
+   "t": 14.5,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 3"
+  },
+  {
+   "t": 15.25,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 4"
+  },
+  {
+   "t": 16.0,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -8,
+   "why": "gust back to the street"
+  },
+  {
+   "t": 16.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "section"
+  },
+  {
+   "t": 17.45,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -10,
+   "why": "crane up"
+  },
+  {
+   "t": 18.66,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -7,
+   "why": "the dish"
+  },
+  {
+   "t": 18.9,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -7,
+   "why": "does not"
+  },
+  {
+   "t": 20.75,
+   "file": "cloth_drop",
+   "offset": 0,
+   "gain_db": -5,
+   "why": "banner drops"
+  },
+  {
+   "t": 21.72,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -8,
+   "why": "banner lands"
+  },
+  {
+   "t": 22.0,
+   "file": "logo_land",
+   "offset": 0,
+   "gain_db": -13,
+   "why": "settles"
+  },
+  {
+   "t": 0.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "opens on a hit"
+  },
+  {
+   "t": 2.55,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -7,
+   "why": "camera levels out"
+  },
+  {
+   "t": 3.3,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "level: the trees are leaning"
+  }
+ ]
+}

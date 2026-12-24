@@ -1,0 +1,3 @@
+// src/v9/banner.html -> assets/v9/banner.png (texture for the cloth banner)
+const { chromium } = require('playwright'), path = require('path'), root = path.resolve(__dirname, '..');
+(async () => { const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1500, height: 2050 } }); await p.goto('file://' + root + '/src/v9/banner.html'); await p.evaluate(() => document.fonts.ready); require('fs').mkdirSync(root + '/assets/v9', { recursive: true }); await p.screenshot({ path: root + '/assets/v9/banner.png' }); console.log(await p.evaluate(() => document.fonts.check('600 100px Lama'))); await b.close(); })();

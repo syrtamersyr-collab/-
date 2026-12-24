@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="utf-8">
-<title>Makkah — wireless reel v8 (eclipse)</title>
+<title>Makkah — wireless reel v9 (wind)</title>
 <style>
 
 @font-face{font-family:'Lama Sans';font-weight:100 900;font-display:block;src:url(assets/fonts/LamaSans-SemiBold.ttf) format('truetype');}
@@ -28,7 +28,7 @@ html,body{margin:0;padding:0;background:#000;}
   background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.55),rgba(255,255,255,0));filter:blur(18px);opacity:0;}
 #flash{position:absolute;inset:0;z-index:30;background:#fff;opacity:0;pointer-events:none;}
 #outro{position:absolute;inset:0;z-index:20;opacity:0;background:radial-gradient(ellipse at 50% 38%,#1a4a86 0%,#103668 55%,#0A2142 100%);}
-#logo{position:absolute;left:50%;top:280px;width:848px;height:1239px;transform-origin:50% 0;}
+#logo{position:absolute;left:50%;top:280px;width:848px;height:1239px;margin-left:-424px;transform:scale(.56);transform-origin:50% 0;}
 #logo img{position:absolute;left:0;}
 #services{direction:rtl;position:absolute;left:90px;right:90px;top:1020px;text-align:center;color:#fff;font-weight:600;font-size:48px;line-height:1.45;}
 #services div{display:block;}
@@ -78,142 +78,84 @@ html,body{margin:0;padding:0;background:#000;}
   background:radial-gradient(ellipse at 50% 45%,rgba(255,190,90,.95) 0%,rgba(255,120,40,.55) 28%,rgba(255,80,20,.18) 50%,rgba(0,0,0,0) 68%);filter:blur(30px);}
 #grain{position:absolute;inset:-160px;z-index:27;pointer-events:none;opacity:.10;mix-blend-mode:overlay;background:url(assets/fx/grain.png) repeat;background-size:320px 320px;}
 
-/* ===== v8 eclipse ===== */
-#outro{background:none;}
-#logo{top:0;margin:0;left:0;transform-origin:50% 50%;}
-#services{top:985px;font-size:50px;line-height:1.42;} #icons{top:1222px;} #pill{top:1372px;}
-#shade{position:absolute;inset:0;opacity:0;background:linear-gradient(180deg,rgba(2,5,14,0) 44%,rgba(2,5,14,.62) 56%,rgba(2,5,14,.72) 100%);}
-.kt.k2{font-size:134px;}
-.kt{text-shadow:0 4px 34px rgba(0,0,0,.75),0 0 60px rgba(0,0,0,.45);}
-#s1 video,#s2 video,#s3 video{filter:brightness(.84) contrast(1.08) saturate(.88);}
-#sG video,#sF video{filter:contrast(1.05);}
-#ring{position:absolute;left:0;top:0;width:810px;height:810px;margin:-405px 0 0 -405px;border-radius:50%;z-index:13;opacity:0;box-shadow:0 0 0 5px rgba(255,232,196,.95),0 0 40px 12px rgba(255,205,140,.7),0 0 120px 30px rgba(255,190,110,.35),inset 0 0 40px 6px rgba(120,160,255,.45);}
+/* ===== v9 wind ===== */
+.wt{position:absolute;left:60px;right:60px;z-index:15;text-align:center;direction:rtl;color:#fff;font-weight:600;line-height:1.16;opacity:0;text-shadow:0 6px 34px rgba(20,14,10,.62),0 2px 8px rgba(20,14,10,.40);}
+.wt .w{display:inline-block;transform-origin:50% 100%;will-change:transform;} .wt .g{color:#8BEB8E;} .wt .r{color:#FFB3A3;}
+#t6 .g{color:#fff;} #t6{text-shadow:0 4px 26px rgba(10,14,24,.85),0 2px 8px rgba(10,14,24,.6);}
+.vw{overflow:hidden;opacity:0;} #sA{opacity:1;} #sA video,#sB video,#sC video,#sD video{filter:contrast(1.06) saturate(1.14);} #sF video{filter:contrast(1.05) saturate(1.10) brightness(1.04);}
+#r1 video,#r2 video,#r3 video,#r4 video{filter:brightness(.86) contrast(1.10) saturate(.95) sepia(.10);}
+#grade{background:linear-gradient(180deg,rgba(24,18,30,.42) 0%,rgba(24,18,30,0) 34%,rgba(24,18,30,0) 74%,rgba(24,18,30,.34) 100%);}
+#grain{opacity:.07;}
+#t1{opacity:1;}
+#gust{opacity:0;position:absolute;top:-200px;bottom:-200px;left:-100px;width:1280px;z-index:13;pointer-events:none;filter:blur(26px);background:linear-gradient(90deg,rgba(226,190,150,0) 0%,rgba(226,190,150,.85) 45%,rgba(236,206,170,.95) 60%,rgba(226,190,150,0) 100%);}
 
 </style>
 </head>
 <body>
 <div id="root" data-composition-id="makkah-reel" data-start="0" data-duration="28" data-width="1080" data-height="1920">
-  <div class="vw" id="sA"><video id="v8c0" src="media/v8_space.mp4" muted playsinline data-start="0" data-duration="10" data-media-start="0" data-track-index="0"></video></div>
-  <div class="vw" id="sN"><video id="v8c1" src="media/v8_night.mp4" muted playsinline data-start="10" data-duration="4.85" data-media-start="0" data-track-index="1"></video></div>
-  <div class="vw" id="sG"><video id="v8c2" src="media/v7_gran.mp4" muted playsinline data-start="14.45" data-duration="0.8" data-media-start="0.03" data-track-index="2"></video></div>
-  <div class="vw" id="sF"><video id="v8c3" src="media/v7_family.mp4" muted playsinline data-start="15.25" data-duration="0.75" data-media-start="0.03" data-track-index="3"></video></div>
-  <div class="vw" id="sT"><video id="v8c4" src="media/v7_wrenchlogo.mp4" muted playsinline data-start="16" data-duration="1" data-media-start="0.03" data-track-index="2"></video></div>
-  <div class="vw" id="s1"><video id="v8c5" src="media/v7_r1.mp4" muted playsinline data-start="17" data-duration="0.5" data-media-start="0.03" data-track-index="3"></video></div>
-  <div class="vw" id="s2"><video id="v8c6" src="media/v7_r2.mp4" muted playsinline data-start="17.5" data-duration="0.5" data-media-start="0.03" data-track-index="2"></video></div>
-  <div class="vw" id="s3"><video id="v8c7" src="media/v7_r3.mp4" muted playsinline data-start="18" data-duration="0.5" data-media-start="0.03" data-track-index="3"></video></div>
-  <div class="vw" id="sO"><video id="v8c8" src="media/v8_out.mp4" muted playsinline data-start="19.5" data-duration="8.5" data-media-start="0" data-track-index="0"></video></div>
-  <div class="vw" id="sB"><video id="v8c9" src="media/v8_back.mp4" muted playsinline data-start="18.5" data-duration="1.5" data-media-start="0.03" data-track-index="2"></video></div>
-  <div class="kt big" id="k1" style="top:235px;"><span class="ln"><span>هاد مو</span></span><span class="ln"><span>كوكب</span></span></div>
-  <div class="kt k2" id="k2" style="top:930px;"><span class="ln"><span>هاد على</span></span><span class="ln"><span>سطح بيتك</span></span></div>
-  <div class="kt big" id="k3" style="top:235px;"><span class="ln"><span>من صحنك</span></span><span class="ln"><span><span class="g">للبرج</span></span></span></div>
-  <div class="kt big" id="k4" style="top:1240px;"><span class="ln"><span>إشارة</span></span><span class="ln"><span>قوية</span></span></div>
-  <div class="kt " id="k5" style="top:250px;"><span class="ln"><span>لكل <span class="g">العيلة</span></span></span></div>
-  <div class="kt sm" id="k8" style="top:1300px;"><span class="ln"><span>كل درجة</span></span><span class="ln"><span><span class="g">بتفرق</span></span></span></div>
-  <div class="kt " id="k6" style="top:1340px;"><span class="ln"><span>شغلنا</span></span><span class="ln"><span><span class="g">بحمص</span></span></span></div>
-  <div class="kt sm" id="k7" style="top:300px;right:266px"><span class="ln"><span>تركيب</span></span><span class="ln"><span>مركز <span class="g">مكة</span></span></span></div>
+  <div class="vw" id="sA"><video id="v9c0" src="media/v9_a.mp4" muted playsinline data-start="0" data-duration="4.5" data-media-start="0" data-track-index="0"></video></div>
+  <div class="vw" id="sB"><video id="v9c1" src="media/v9_b.mp4" muted playsinline data-start="4.5" data-duration="3.5" data-media-start="0" data-track-index="1"></video></div>
+  <div class="vw" id="sC"><video id="v9c2" src="media/v9_c.mp4" muted playsinline data-start="8" data-duration="2" data-media-start="0" data-track-index="0"></video></div>
+  <div class="vw" id="sD"><video id="v9c3" src="media/v9_d.mp4" muted playsinline data-start="10" data-duration="3" data-media-start="0" data-track-index="1"></video></div>
+  <div class="vw" id="r1"><video id="v9c4" src="media/n9.mp4" muted playsinline data-start="13" data-duration="0.75" data-media-start="0.9" data-track-index="2"></video></div>
+  <div class="vw" id="r2"><video id="v9c5" src="media/n3.mp4" muted playsinline data-start="13.75" data-duration="0.75" data-media-start="0.25" data-track-index="3"></video></div>
+  <div class="vw" id="r3"><video id="v9c6" src="media/n4.mp4" muted playsinline data-start="14.5" data-duration="0.75" data-media-start="1.6" data-track-index="2"></video></div>
+  <div class="vw" id="r4"><video id="v9c7" src="media/n6.mp4" muted playsinline data-start="15.25" data-duration="0.75" data-media-start="2.2" data-track-index="3"></video></div>
+  <div class="vw" id="sF"><video id="v9c8" src="media/v9_f.mp4" muted playsinline data-start="16" data-duration="12" data-media-start="0" data-track-index="0"></video></div>
+  <div class="wt" id="t1" style="top:215px;font-size:176px"><div class="l"><span class="w">شو</span> <span class="w">الغلط</span></div><div class="l"><span class="w">بهالصورة؟</span></div></div>
+  <div class="wt" id="t2" style="top:215px;font-size:176px"><div class="l"><span class="w">ولا</span> <span class="w">شي..</span></div><div class="l"><span class="w">هي</span> <span class="w g">حمص</span></div></div>
+  <div class="wt" id="t3" style="top:330px;font-size:236px"><div class="l"><span class="w">وصحنك؟</span></div></div>
+  <div class="wt" id="t4" style="top:235px;font-size:160px"><div class="l"><span class="w">نسمة</span> <span class="w">هوا</span></div><div class="l"><span class="w r">وبيقطع</span> <span class="w r">النت</span></div></div>
+  <div class="wt" id="t5" style="top:235px;font-size:170px"><div class="l"><span class="w">تركيب</span> <span class="w">على</span></div><div class="l"><span class="w g">أصوله</span></div></div>
+  <div class="wt" id="t6" style="top:215px;font-size:150px"><div class="l"><span class="w">هاد</span> <span class="w">شغلنا</span></div><div class="l"><span class="w g">بحمص</span></div></div>
+  <div class="wt" id="t7" style="top:225px;font-size:196px"><div class="l"><span class="w">الشجر</span></div><div class="l"><span class="w">بيميل</span></div></div>
+  <div class="wt" id="t8" style="top:235px;font-size:186px;left:470px;right:50px"><div class="l"><span class="w">صحنك</span></div><div class="l"><span class="w g">لأ</span></div></div>
   <div id="grade"></div>
-  <div id="leak"></div>
   <div id="grain"></div>
 
-  <div id="streak"></div>
-  <div id="ring"></div>
-  <div id="outro">
-    <div id="logo">
-      <img id="lgDome" src="assets/logo/dome_w.png" style="top:10px">
-      <img id="lgStripe" src="assets/logo/stripe_w.png" style="top:10px">
-      <img id="lgMakka" src="assets/logo/makka_w.png" style="top:462px">
-      <img id="lgMakkah" src="assets/logo/makkah_w.png" style="top:805px">
-      <img id="lgTech" src="assets/logo/tech_w.png" style="top:963px">
-      <img id="lgTag" src="assets/logo/tag_w.png" style="top:1097px">
-    </div>
-    <div id="shade"></div>
-    <div id="services"><div class="sv">لأنظمة الكهرباء والطاقة والتكييف</div><div class="sv">تركيب كاميرات مراقبة</div><div class="sv">ودشات نت فضائي</div></div>
-    <div id="icons"><img class="ic" src="assets/logo/icon0.png"><img class="ic" src="assets/logo/icon1.png"><img class="ic" src="assets/logo/icon2.png"><img class="ic" src="assets/logo/icon3.png"><img class="ic" src="assets/logo/icon4.png"></div>
-    <div id="pill"><div id="addr">حمص - القصور - خلف جامع حمود الناصر</div><div id="phones">0982 621 531<span class="dash">-</span>0986 955 402</div></div>
-  </div>
-
-  <div id="shine"></div>
+  <div id="gust"></div>
   <div id="vig"></div>
   <div id="flash"></div>
   <script src="assets/gsap.min.js"></script>
   <script>
-  // ===== Makkah reel v8 — eclipse: not a planet, the dish on your roof. Beat 0.5 s, drop 6.0, outro hit 20.0 =====
+  // ===== Makkah reel v9 — wind: Homs trees lean, the dish does not. Beat 0.5 s, drop 8.0, new section 16.0, banner lands 21.7 =====
   const tl = gsap.timeline({ paused: true });
-  const $ = s=>document.querySelector(s);
-  const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-  const eIO=gsap.parseEase('power2.inOut');
-  function qPartial(x0,y0,cx,cy,x2,y2,p){
-    const ax=x0+(cx-x0)*p, ay=y0+(cy-y0)*p, bx=cx+(x2-cx)*p, by=cy+(y2-cy)*p, ex=ax+(bx-ax)*p, ey=ay+(by-ay)*p;
-    return `M${x0.toFixed(1)} ${y0.toFixed(1)} Q${ax.toFixed(1)} ${ay.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`;
-  }
-  // every shot wrapper is hidden outside its own window
-  function shot(id,s,e){ tl.set(id,{opacity:0},0); tl.set(id,{opacity:1},s); tl.set(id,{opacity:0},e); }
-  // kinetic type: lines rise out of a mask, leave upward
-  function kIn(id,t){ tl.set(id,{opacity:0},0); tl.set(id,{opacity:1},t); tl.fromTo(id+' .ln>span',{yPercent:115},{yPercent:0,duration:0.5,ease:'expo.out',stagger:0.11},t); tl.fromTo(id,{scale:1.16},{scale:1,duration:0.42,ease:'expo.out'},t); }
-  function kOut(id,t){ tl.to(id+' .ln>span',{yPercent:-115,duration:0.28,ease:'power3.in',stagger:0.05},t); tl.set(id,{opacity:0},t+0.36); }
-  function leak(t){
-    tl.fromTo('#leak',{x:-450},{x:950,duration:0.8,ease:'power1.inOut',immediateRender:false},t);
-    tl.fromTo('#leak',{opacity:0},{opacity:0.8,duration:0.22,ease:'power2.out',immediateRender:false},t);
-    tl.to('#leak',{opacity:0,duration:0.5,ease:'power2.in'},t+0.28);
-  }
+  function shot(id,s,e){ if(s>0) tl.set(id,{opacity:1},s); tl.set(id,{opacity:0},e); }
   function flash(t,a){ tl.fromTo('#flash',{opacity:a},{opacity:0,duration:0.32,ease:'power2.out',immediateRender:false},t); }
-
-
-  function cut(id,s,e,o0,o1,sc0,sc1){ shot(id,s,e); tl.fromTo(id+' video',{scale:sc0},{scale:sc1,duration:e-s,ease:'none',immediateRender:false},s); }
-  // iris: a circle at (x,y) goes from r0 to r1 px, traced by a corona ring
-  function iris(id,x,y,r0,r1,t,d,ease){ tl.fromTo(id,{clipPath:`circle(${r0}px at ${x}px ${y}px)`},{clipPath:`circle(${r1}px at ${x}px ${y}px)`,duration:d,ease,immediateRender:false},t);
-    tl.fromTo('#ring',{x,y,scale:r0/405},{x,y,scale:r1/405,duration:d,ease,immediateRender:false},t); }
-  // ---------- 0-10: the planet edge, the pull back, totality on the drop, the logo ----------
-  shot('#sA',0,10);
-  kIn('#k1',0.02); kOut('#k1',2.2);
-  kIn('#k2',3.0); kOut('#k2',5.2);
-  flash(6.0,0.25); flash(8.2,0.22);
-  // ---------- 10-14.75: the signal leaves the dish and reaches the tower at 13.0 ----------
-  shot('#sN',10,14.84); flash(10.0,0.30);
-  kIn('#k3',10.55); kOut('#k3',12.05);
-  flash(13.0,0.30);
-  kIn('#k4',13.2); kOut('#k4',14.1);
-  // ---------- 14.45-16: homes, opened by a ring from the tower ----------
-  cut('#sG',14.45,15.25,0,0,1.0,1.07); cut('#sF',15.25,16,0,0,1.08,1.0);
-  tl.set('#ring',{opacity:1},14.45); iris('#sG',540,640,4,1300,14.45,0.36,'power2.in'); tl.set('#ring',{opacity:0},14.81);
-  kIn('#k5',14.85); kOut('#k5',15.7);
-  // ---------- 16-18.5: the work: technician, then real installs in Homs ----------
-  cut('#sT',16,17,0,0,1.0,1.04); flash(16.0,0.30); kIn('#k8',16.05); kOut('#k8',16.72);
-  cut('#s1',17,17.5,0,0,1.08,1.02); cut('#s2',17.5,18,0,0,1.0,1.05); cut('#s3',18,18.5,0,0,1.0,1.05);
-  [17,17.5,18].forEach(t=>flash(t,0.2));
-  kIn('#k6',17.02); kOut('#k6',17.64);
-  // ---------- 18.5-20: the technician; the shot closes into the eclipse disc ----------
-  cut('#sB',18.5,20,0,0,1,1); flash(18.5,0.22);
-  kIn('#k7',18.6); kOut('#k7',19.3);
-  tl.set('#ring',{opacity:0},0); tl.set('#ring',{opacity:1},19.5); iris('#sB',540,850,1290,405,19.5,0.5,'power2.inOut'); tl.set('#ring',{opacity:0},20.0);
-  shot('#sO',19.5,28.1);
-  // ---------- 20-28: totality, logo in the disc, contact card ----------
-  flash(20.0,0.28);
-
-  // film grain: jittered every frame-ish, deterministic
-  tl.fromTo('#grain',{x:0,y:0},{x:420*97,y:420*61,duration:28,ease:'steps(420)',
-    modifiers:{x:v=>(parseFloat(v)%160)+'px',y:v=>(parseFloat(v)%160)+'px'}},0);
-
-  // logo sits inside the rendered disc: centre and radius match OUT in scene.js, same cubic in-out easing
-  const LS=r=>0.9*r/0.606/1239, LX=540-424, LY=c=>c-1239/2;
-  tl.set('#outro',{opacity:1},20.0);
-  tl.set('#logo',{x:LX,y:LY(850),scale:LS(405)},0);
-  tl.to('#logo',{y:LY(560),scale:LS(335),duration:0.9,ease:'power2.inOut'},22.0);
-  tl.from('#lgDome',{y:-90,opacity:0,duration:0.45,ease:'back.out(1.6)'},20.04);
-  tl.from('#lgStripe',{scaleX:0,transformOrigin:'50% 50%',duration:0.4,ease:'expo.out'},20.2);
-  tl.fromTo('#lgMakka',{clipPath:'inset(0 0 0 100%)'},{clipPath:'inset(0 0 0 0%)',duration:0.5,ease:'power2.inOut'},20.3);
-  tl.from('#lgMakkah',{y:40,opacity:0,duration:0.4,ease:'power3.out'},20.6);
-  tl.from('#lgTech',{y:24,opacity:0,duration:0.4,ease:'power2.out'},20.8);
-  tl.from('#lgTag',{opacity:0,y:20,duration:0.4,ease:'sine.out'},21.0);
-  tl.fromTo('#shine',{x:0,opacity:1},{x:1900,opacity:1,duration:0.8,ease:'power2.inOut',immediateRender:false},21.1); tl.set('#shine',{opacity:0},21.95);
-  tl.fromTo('#shade',{opacity:0},{opacity:1,duration:0.7,ease:'power1.inOut'},22.1);
-  tl.from('#pill',{scale:0.86,opacity:0,duration:0.45,ease:'expo.out'},22.7);
-  tl.from('#addr',{y:16,opacity:0,duration:0.35,ease:'power2.out'},22.8);
-  tl.from('#phones',{y:18,opacity:0,duration:0.4,ease:'back.out(1.5)'},22.95);
-  tl.from('.sv',{y:28,opacity:0,duration:0.38,ease:'power3.out',stagger:0.2},23.3);
-  tl.from('.ic',{scale:0,opacity:0,duration:0.32,ease:'back.out(2.2)',stagger:0.15},24.0);
-  tl.to('#phones',{scale:1.05,duration:0.25,ease:'sine.inOut',yoyo:true,repeat:1},25.5);
-
+  function push(id,s,e,a,b){ tl.fromTo(id+' video',{scale:a},{scale:b,duration:e-s,ease:'none',immediateRender:false},s); }
+  // words arrive on the wind from the left, overshoot like a branch, and are blown away to the right
+  function wIn(id,t,rest=0){ tl.set(id+' .w',{opacity:0},t-0.02); tl.set(id,{opacity:1},t);
+    tl.fromTo(id+' .w',{x:-760,skewX:-38,opacity:0},{x:0,opacity:1,duration:0.42,ease:'power3.out',stagger:0.07,immediateRender:false},t);
+    tl.fromTo(id+' .w',{skewX:-38},{skewX:rest,duration:0.95,ease:'elastic.out(1.1,0.42)',stagger:0.07,immediateRender:false},t+0.10); }
+  function wOut(id,t){ tl.to(id+' .w',{x:980,y:-90,rotation:14,skewX:-32,opacity:0,duration:0.34,ease:'power3.in',stagger:0.04},t); tl.set(id,{opacity:0},t+0.52); }
+  // a gust carries one shot into the next, always left to right like the wind in the scenes
+  function whip(a,b,t){ tl.fromTo(a,{xPercent:0,scale:1},{xPercent:16,scale:1.36,duration:0.14,ease:'power2.in',immediateRender:false},t-0.14); tl.fromTo(b,{xPercent:-16,scale:1.36},{xPercent:0,scale:1,duration:0.34,ease:'power3.out',immediateRender:false},t);
+    tl.fromTo('#gust',{x:-1500,opacity:0.9},{x:1500,opacity:0.9,duration:0.36,ease:'none',immediateRender:false},t-0.18); tl.set('#gust',{opacity:0},t+0.18); }
+  // ---------- 0-4.5: what is wrong with this picture? the camera levels: the trees are the ones leaning ----------
+  shot('#sA',0,4.5);
+  tl.fromTo('#t1 .w',{skewX:-10},{skewX:0,duration:0.9,ease:'elastic.out(1.1,0.42)',stagger:0.05},0); wOut('#t1',1.62);
+  wIn('#t2',2.95); wOut('#t2',4.02);
+  // ---------- 4.5-8: the same wind on a badly fixed dish ----------
+  shot('#sB',4.5,8); whip('#sA','#sB',4.5);
+  wIn('#t3',4.68); wOut('#t3',5.86);
+  wIn('#t4',6.42); wOut('#t4',7.48);
+  // ---------- 8-10: drop, the bolts and the logo; no text over them ----------
+  shot('#sC',8,10); flash(8.0,0.30);
+  // ---------- 10-13: the Makkah dish in the storm, the signal reaches the tower at 11.35 ----------
+  shot('#sD',10,13); flash(10.0,0.16);
+  wIn('#t5',11.05); wOut('#t5',12.52);
+  // ---------- 13-16: the client's real installs ----------
+  shot('#r1',13,13.75); shot('#r2',13.75,14.5); shot('#r3',14.5,15.25); shot('#r4',15.25,16); whip('#sD','#r1',13);
+  push('#r1',13,13.75,1.0,1.05); push('#r2',13.75,14.5,1.05,1.0); push('#r3',14.5,15.25,1.0,1.05); push('#r4',15.25,16,1.05,1.0);
+  [13.75,14.5,15.25].forEach(t=>flash(t,0.18));
+  wIn('#t6',13.15); wOut('#t6',15.3);
+  // ---------- 16-20: the punchline: trees lean, the dish does not ----------
+  shot('#sF',16,28.1); whip('#r4','#sF',16);
+  wIn('#t7',16.1,-18); wOut('#t7',17.35);
+  tl.set('#t8 .w',{opacity:0},18.38); tl.set('#t8',{opacity:1},18.4); tl.fromTo('#t8 .w',{y:-70,scaleY:1.25,opacity:0},{y:0,scaleY:1,opacity:1,duration:0.26,ease:'power4.in',stagger:0.24,immediateRender:false},18.4); tl.to('#t8',{opacity:0,duration:0.25,ease:'power1.in'},19.9);
+  // ---------- 20-28: dusk; the banner in the scene carries the logo and the numbers ----------
+  tl.to('#grade',{opacity:0,duration:0.8,ease:'none'},20.2);
+  tl.fromTo('#grain',{x:0,y:0},{x:420*97,y:420*61,duration:28,ease:'steps(420)',modifiers:{x:v=>(parseFloat(v)%160)+'px',y:v=>(parseFloat(v)%160)+'px'}},0);
   window.__timelines = window.__timelines || {};
   window.__timelines['makkah-reel'] = tl;
 
