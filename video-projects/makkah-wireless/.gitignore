@@ -8,3 +8,4 @@ npm.log
 qa/*
 !qa/before_after.jpg
 assets/fonts/LamaSans-*.ttf
+.v7/

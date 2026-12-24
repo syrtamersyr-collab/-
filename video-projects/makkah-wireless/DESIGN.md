@@ -37,3 +37,11 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 - No laser/zap SFX, no shake, no heavy glows. Music: the client's own track (media/gen/music_hf.mp3), cut on its beat grid; SFX sit under it on real on-screen events only.
 - The signal always goes from the rooftop dish to the tower it is aimed at (labelled «البرج»), never dish to dish.
 - No claims we can't show (no speeds, distances or "without cables").
+
+## Hard accuracy rules (client, permanent)
+- Anything real (the client's dish, logo, phone numbers, Homs landmarks) is built from a real photo or the client's footage. Never generate it from a text description.
+- The dish must match the model Makkah installs: solid white round dish or white grid dish as in media/n1–n6, never a TV satellite dish.
+- The Makkah logo goes on the back of the dish and on the technician's back: composite the supplied artwork, never let a model draw it, and never let anything cover it.
+- Khalid ibn al-Walid Mosque: only from a real photo supplied by the client. No approximations.
+- Review every shot at full size before delivery; drop anything doubtful and tell the client.
+- Always ask the client and quote the credit price before any new Higgsfield generation. No exceptions.

@@ -1,3 +1,12 @@
+# VERIFY — v7 (renders/makkah_wireless_v7_1080x1920.mp4)
+
+- Procedural 3D dusk city (src/v7/scene.js, three.js) → generated people → client's real installs → technician hero → 3D dish logo → v5 brand outro. Built by scripts/build_v7.py.
+- 3D dish modelled on the client's own footage; supplied logo on its back; the beam goes from the dish to the tower only.
+- Technician: still edited from a real frame of the client's dish. The original logo is composited afterwards (scripts/logo_on_dish.py, scripts/hero_back.py), never generated.
+- «شغلنا بحمص» sits only over real client footage and leaves before the sticker close-up, so it never touches the phone numbers.
+- Rejected: generated Homs mosque (inaccurate), h1/h3/h4 (wrong dish type), h9 (weak technician), h5 (unused).
+- Window lighting noise (interpolated hash seed) fixed with flat varyings.
+
 # VERIFY — v6 (renders/makkah_wireless_v6_1080x1920.mp4)
 
 - New cinematic kinetic cut (src/v6, built by scripts/build_v6.py into index.html): masked kinetic Arabic type in Lama Sans, a split screen (rooftop dish over the real tower, the beam crosses the seam from the dish to the tower top), a three-strip grid, whip cuts, a light leak, film grain and an iris that opens on the Makkah sticker.

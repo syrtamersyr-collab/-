@@ -2,7 +2,7 @@
 <html lang="ar">
 <head>
 <meta charset="utf-8">
-<title>Makkah — wireless reel v6 (cinematic)</title>
+<title>Makkah — wireless reel v7 (3D city)</title>
 <style>
 
 @font-face{font-family:'Lama Sans';font-weight:100 900;font-display:block;src:url(assets/fonts/LamaSans-SemiBold.ttf) format('truetype');}
@@ -82,57 +82,23 @@ html,body{margin:0;padding:0;background:#000;}
 </head>
 <body>
 <div id="root" data-composition-id="makkah-reel" data-start="0" data-duration="22" data-width="1080" data-height="1920">
-  <!-- A · AI pull-back: our dish, then the tower it aims at (0–3.0) -->
-  <div class="vw" id="sA" style="z-index:1"><video id="v6c1" src="media/n9.mp4" data-start="0" data-duration="3.0" data-media-start="0.1" data-track-index="0" muted playsinline></video></div>
-
-  <!-- B · split: dish on top, the tower below, the link crosses the seam (3.0–4.5) -->
-  <div class="vw" id="sB" style="z-index:2">
-    <div class="half top"><video id="v6c2" src="media/n4.mp4" data-start="3.0" data-duration="1.5" data-media-start="0.0" data-track-index="1" muted playsinline></video></div>
-    <div class="half bot"><video id="v6c3" src="media/n7.mp4" data-start="3.0" data-duration="1.5" data-media-start="1.0" data-track-index="2" muted playsinline></video></div>
-    <div class="seam"></div>
-    <svg class="fx" viewBox="0 0 1080 1920" width="1080" height="1920">
-      <defs><filter id="gB" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-      <g filter="url(#gB)">
-        <path id="bmB" d="M0 0" fill="none" stroke="#43AA48" stroke-width="10" stroke-linecap="round" opacity="0"/>
-        <path id="bdB" d="M0 0" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" stroke-dasharray="14 46" opacity="0"/>
-        <circle id="baB" r="26" fill="none" stroke="#43AA48" stroke-width="8" opacity="0"/>
-      </g>
-      <g id="rtB" transform="translate(550 1172)">
-        <circle class="rr1" r="16" fill="none" stroke="#43AA48" stroke-width="8" opacity="0"/>
-        <circle class="rr2" r="16" fill="none" stroke="#43AA48" stroke-width="8" opacity="0"/>
-        <circle class="rdot" r="11" fill="#43AA48" opacity="0"/>
-      </g>
-    </svg>
-  </div>
-
-  <!-- D · DROP: orbit around the big dish (4.5–6.0) -->
-  <div class="vw" id="sD" style="z-index:3"><video id="v6c4" src="media/n3.mp4" data-start="4.5" data-duration="1.5" data-media-start="0.0" data-track-index="0" muted playsinline></video></div>
-
-  <!-- C · three-strip grid of installs (6.0–7.5) -->
-  <div class="vw" id="sC" style="z-index:4;background:#0A2142">
-    <div class="strip" id="c1" style="left:0"><video id="v6c5" src="media/n6.mp4" data-start="6.0" data-duration="1.5" data-media-start="1.4" data-track-index="1" muted playsinline style="object-position:38% 50%"></video></div>
-    <div class="strip" id="c2" style="left:364px"><video id="v6c6" src="media/n1.mp4" data-start="6.0" data-duration="1.5" data-media-start="0.6" data-track-index="2" muted playsinline style="object-position:52% 50%"></video></div>
-    <div class="strip" id="c3" style="left:728px"><video id="v6c7" src="media/n5.mp4" data-start="6.0" data-duration="1.5" data-media-start="2.0" data-track-index="3" muted playsinline style="object-position:47% 50%"></video></div>
-  </div>
-
-  <!-- E..I · beat cuts (7.5–12.5) -->
-  <div class="vw" id="sE" style="z-index:5"><video id="v6c8" src="media/n10.mp4" data-start="7.5" data-duration="1.0" data-media-start="0.1" data-track-index="0" muted playsinline></video></div>
-  <div class="vw" id="sF" style="z-index:6"><video id="v6c9" src="media/n1.mp4" data-start="8.5" data-duration="1.0" data-media-start="2.6" data-track-index="1" muted playsinline></video></div>
-  <div class="vw" id="sG" style="z-index:7"><video id="v6c10" src="media/n11.mp4" data-start="9.5" data-duration="1.5" data-media-start="0.1" data-track-index="0" muted playsinline></video></div>
-  <div class="vw" id="sH" style="z-index:8"><video id="v6c11" src="media/n8.mp4" data-start="11.0" data-duration="1.5" data-media-start="0.0" data-track-index="1" muted playsinline></video></div>
-
-  <!-- J · payoff: the Makkah sticker, iris reveal (12.5–16.0) -->
-  <div class="vw" id="sJ" style="z-index:9"><video id="v6c12" src="media/n2.mp4" data-start="12.5" data-duration="3.5" data-media-start="0.2" data-track-index="0" muted playsinline></video></div>
-
-  <!-- kinetic type -->
-  <div class="kt" id="k1" style="top:250px"><span class="ln"><span>النت عندك</span></span><span class="ln"><span class="g">بيقطع؟</span></span></div>
-  <div class="kt" id="k2" style="top:250px"><span class="ln"><span>الحل</span></span><span class="ln"><span>من <span class="g">البرج</span></span></span></div>
-  <div class="kt mid" id="k3" style="top:770px"><span class="ln"><span>لسطح بيتك <span class="g">مباشرة</span></span></span></div>
-  <div class="kt big" id="k4" style="top:300px"><span class="ln"><span>إشارة</span></span><span class="ln"><span class="g">قوية</span></span></div>
-  <div class="kt band" id="k5" style="top:1460px"><span class="ln"><span>و<span class="g">ثابتة</span></span></span></div>
-  <div class="kt" id="k6" style="top:250px"><span class="ln"><span>تركيب</span></span><span class="ln"><span class="g">احترافي</span></span></div>
-  <div class="kt sm" id="k7" style="top:250px"><span class="ln"><span>بتركيب</span></span><span class="ln"><span>مركز <span class="g">مكة</span></span></span></div>
-
+  <div class="vw" id="sA"><video id="v7c0" src="media/v7_city.mp4" muted playsinline data-start="0" data-duration="9" data-media-start="0" data-track-index="0"></video></div>
+  <div class="vw" id="sR"><video id="v7c1" src="media/v7_router.mp4" muted playsinline data-start="9.0" data-duration="0.5" data-media-start="0.03" data-track-index="1"></video></div>
+  <div class="vw" id="sG"><video id="v7c2" src="media/v7_gran.mp4" muted playsinline data-start="9.5" data-duration="1" data-media-start="0.03" data-track-index="2"></video></div>
+  <div class="vw" id="sF"><video id="v7c3" src="media/v7_family.mp4" muted playsinline data-start="10.5" data-duration="1" data-media-start="0.03" data-track-index="3"></video></div>
+  <div class="vw" id="sT"><video id="v7c4" src="media/v7_wrenchlogo.mp4" muted playsinline data-start="11.5" data-duration="1" data-media-start="0.03" data-track-index="1"></video></div>
+  <div class="vw" id="s1"><video id="v7c5" src="media/v7_r1.mp4" muted playsinline data-start="12.5" data-duration="0.5" data-media-start="0.03" data-track-index="2"></video></div>
+  <div class="vw" id="s2"><video id="v7c6" src="media/v7_r2.mp4" muted playsinline data-start="13.0" data-duration="0.5" data-media-start="0.03" data-track-index="3"></video></div>
+  <div class="vw" id="s3"><video id="v7c7" src="media/v7_r3.mp4" muted playsinline data-start="13.5" data-duration="0.5" data-media-start="0.03" data-track-index="1"></video></div>
+  <div class="vw" id="sB"><video id="v7c9" src="media/v7_back.mp4" muted playsinline data-start="14.0" data-duration="1" data-media-start="0.03" data-track-index="2"></video></div>
+  <div class="vw" id="sZ"><video id="v7c8" src="media/v7_end.mp4" muted playsinline data-start="15.0" data-duration="1" data-media-start="1.0667" data-track-index="0"></video></div>
+  <div class="kt big" id="k1" style="top:230px"><span class="ln"><span>وين موجّه</span></span><span class="ln"><span><span class="g">صحنك؟</span></span></span></div>
+  <div class="kt " id="k2" style="top:250px"><span class="ln"><span>التوجيه</span></span><span class="ln"><span><span class="g">الصح</span></span></span></div>
+  <div class="kt " id="k3" style="top:250px"><span class="ln"><span>من صحنك</span></span><span class="ln"><span><span class="g">للبرج</span></span></span></div>
+  <div class="kt " id="k4" style="top:230px"><span class="ln"><span>إشارة</span></span><span class="ln"><span><span class="g">قوية</span></span></span></div>
+  <div class="kt " id="k5" style="top:250px"><span class="ln"><span>لكل <span class="g">العيلة</span></span></span></div>
+  <div class="kt " id="k6" style="top:1340px"><span class="ln"><span>شغلنا</span></span><span class="ln"><span><span class="g">بحمص</span></span></span></div>
+  <div class="kt sm" id="k7" style="top:300px;right:266px"><span class="ln"><span>تركيب</span></span><span class="ln"><span>مركز <span class="g">مكة</span></span></span></div>
   <div id="grade"></div>
   <div id="leak"></div>
   <div id="grain"></div>
@@ -159,8 +125,7 @@ html,body{margin:0;padding:0;background:#000;}
   <div id="flash"></div>
   <script src="assets/gsap.min.js"></script>
   <script>
-  // ===== Makkah reel v6 — cinematic kinetic cut. Music starts at 3.55 s: beat every 0.5 s, drop at 4.5, outro hit 16.0 =====
-  const TRACK_B = [[480.0, 785.0], [495.5, 791.0], [510.7, 796.3], [525.7, 801.3], [541.8, 806.8], [558.6, 812.9], [572.3, 818.8], [581.0, 825.8], [595.8, 833.3], [603.2, 839.9], [610.5, 846.8], [622.1, 853.9], [626.4, 860.1], [633.3, 867.4], [640.5, 873.7], [644.2, 878.4], [649.3, 883.8], [656.2, 888.4], [663.1, 892.8], [667.6, 896.4], [671.1, 899.8], [674.4, 904.3], [677.7, 909.2], [680.4, 916.2], [681.2, 921.4], [680.8, 925.9], [681.3, 931.1], [681.5, 936.1], [682.1, 941.1], [681.4, 944.9], [681.7, 948.5], [680.0, 951.6], [680.9, 955.4], [680.8, 958.5], [680.6, 960.6], [680.4, 962.2], [680.4, 963.6], [680.4, 964.9], [680.4, 966.5], [680.1, 967.4], [679.4, 968.3], [678.3, 969.5], [677.3, 970.7], [676.4, 971.8], [675.8, 971.5], [676.4, 972.8], [676.3, 972.0], [675.8, 971.8], [675.3, 972.1], [674.1, 971.7], [673.1, 971.4], [672.6, 971.8], [671.7, 972.4], [670.7, 972.9], [670.3, 973.9], [670.0, 974.5], [670.0, 974.8], [670.1, 975.2], [670.2, 975.2], [670.8, 975.4], [671.5, 975.1], [672.9, 975.3], [674.8, 975.7], [677.0, 975.5], [679.1, 974.7], [682.0, 974.4], [684.9, 973.8], [688.5, 972.4], [693.1, 971.5], [697.4, 970.3], [702.0, 969.7], [705.6, 967.0], [709.6, 965.2], [714.2, 964.8], [718.5, 964.7], [723.3, 965.4], [727.8, 965.1], [732.5, 965.0], [737.4, 964.9], [742.7, 964.3], [748.0, 963.7], [753.6, 963.2], [759.2, 962.4], [764.8, 961.5], [770.6, 960.7], [776.1, 959.8], [781.4, 959.2], [785.7, 959.2], [789.1, 958.7], [792.9, 958.6], [796.8, 958.2], [801.4, 958.0], [806.6, 957.1], [812.2, 956.1], [818.1, 955.0], [824.0, 953.8], [829.0, 952.6], [834.2, 951.6], [839.1, 950.6], [844.2, 949.7], [849.2, 948.7], [853.5, 948.1], [857.2, 947.6], [861.1, 947.3], [864.2, 947.7], [866.3, 948.5], [867.8, 949.3], [869.2, 949.7], [870.0, 950.8], [871.1, 951.7], [872.3, 952.7], [873.2, 953.0], [874.2, 953.2], [875.5, 953.5], [876.9, 953.7], [877.8, 953.6], [878.1, 954.1], [878.0, 954.5], [877.9, 954.8], [877.0, 955.4]];   // dish centre in n4.mp4 (30 fps, full-frame coords)
+  // ===== Makkah reel v7 — 3D night city + real people + real installs. Beat 0.5 s, drop 4.5, outro hit 16.0 =====
   const tl = gsap.timeline({ paused: true });
   const $ = s=>document.querySelector(s);
   const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
@@ -172,7 +137,7 @@ html,body{margin:0;padding:0;background:#000;}
   // every shot wrapper is hidden outside its own window
   function shot(id,s,e){ tl.set(id,{opacity:0},0); tl.set(id,{opacity:1},s); tl.set(id,{opacity:0},e); }
   // kinetic type: lines rise out of a mask, leave upward
-  function kIn(id,t){ tl.fromTo(id+' .ln>span',{yPercent:115},{yPercent:0,duration:0.5,ease:'expo.out',stagger:0.11},t); }
+  function kIn(id,t){ tl.fromTo(id+' .ln>span',{yPercent:115},{yPercent:0,duration:0.5,ease:'expo.out',stagger:0.11},t); tl.fromTo(id,{scale:1.16},{scale:1,duration:0.42,ease:'expo.out'},t); }
   function kOut(id,t){ tl.to(id+' .ln>span',{yPercent:-115,duration:0.28,ease:'power3.in',stagger:0.05},t); }
   function leak(t){
     tl.fromTo('#leak',{x:-450},{x:950,duration:0.8,ease:'power1.inOut',immediateRender:false},t);
@@ -181,73 +146,33 @@ html,body{margin:0;padding:0;background:#000;}
   }
   function flash(t,a){ tl.fromTo('#flash',{opacity:a},{opacity:0,duration:0.32,ease:'power2.out',immediateRender:false},t); }
 
-  // ---------- A · hook: our dish, camera pulls back to the tower (0–3.0) ----------
-  shot('#sA',0,3.0);
-  tl.fromTo('#sA',{scale:1.0},{scale:1.07,duration:3.0,ease:'none'},0);
-  kIn('#k1',0.08); kOut('#k1',1.42);
-  kIn('#k2',1.62); kOut('#k2',2.78);
-  tl.to('#sA',{y:-160,filter:'blur(24px)',duration:0.15,ease:'power2.in'},2.85);
 
-  // ---------- B · split screen: dish → tower across the seam (3.0–4.5) ----------
-  shot('#sB',3.0,4.5);
-  tl.from('#sB .top',{xPercent:-100,duration:0.38,ease:'expo.out'},3.0);
-  tl.from('#sB .bot',{xPercent:100,duration:0.38,ease:'expo.out'},3.0);
-  tl.from('#sB .seam',{scaleX:0,duration:0.4,ease:'expo.out'},3.08);
-  (function(){
-    const TX=550, TY=1172, s0=3.0, dur=1.5, drawFrom=0.2, drawDur=0.6; let cur=0;
-    const st={t(v){ if(v===undefined) return cur; cur=v; draw(v); }};
-    tl.fromTo(st,{t:0},{t:dur,duration:dur,ease:'none',immediateRender:false},s0);
-    function draw(t){
-      const f=clamp(Math.round(t*30),0,TRACK_B.length-1), dx=TRACK_B[f][0], dy=TRACK_B[f][1]-480;
-      const cx=(dx+TX)/2+230, cy=(dy+TY)/2;
-      const p=eIO(clamp((t-drawFrom)/drawDur,0,1));
-      $('#bmB').setAttribute('d',qPartial(dx,dy,cx,cy,TX,TY,Math.max(p,0.0001))); $('#bmB').setAttribute('opacity',t>drawFrom?1:0);
-      $('#bdB').setAttribute('d',`M${dx} ${dy} Q${cx} ${cy} ${TX} ${TY}`); $('#bdB').setAttribute('opacity',p>=1?0.95:0);
-      $('#bdB').setAttribute('stroke-dashoffset',(-t*260).toFixed(1));
-      $('#baB').setAttribute('cx',dx); $('#baB').setAttribute('cy',dy);
-    }
-  })();
-  tl.fromTo('#baB',{attr:{r:22},opacity:0.95},{attr:{r:140},opacity:0,duration:0.7,ease:'power2.out',immediateRender:false},3.12);
-  tl.fromTo('#rtB .rdot',{opacity:0},{opacity:1,duration:0.15,ease:'none',immediateRender:false},3.75);
-  tl.fromTo('#rtB .rr1',{attr:{r:16},opacity:1},{attr:{r:130},opacity:0,duration:0.45,ease:'expo.out',immediateRender:false},3.8);
-  tl.fromTo('#rtB .rr2',{attr:{r:16},opacity:1},{attr:{r:130},opacity:0,duration:0.45,ease:'expo.out',immediateRender:false},4.0);
-  kIn('#k3',3.2); kOut('#k3',4.3);
-
-  // ---------- DROP 4.5 · D · strong signal ----------
-  shot('#sD',4.5,6.0);
-  flash(4.5,0.9); leak(4.42);
-  tl.fromTo('#sD',{scale:1.32},{scale:1.0,duration:0.5,ease:'expo.out'},4.5);
-  kIn('#k4',4.56); kOut('#k4',5.75);
-  tl.to('#sD',{x:-150,filter:'blur(22px)',duration:0.14,ease:'power2.in'},5.86);
-
-  // ---------- C · three-strip grid on the beat (6.0–7.5) ----------
-  shot('#sC',6.0,7.5);
-  tl.from('#c1',{yPercent:-100,duration:0.38,ease:'expo.out'},6.0);
-  tl.from('#c2',{yPercent:100,duration:0.38,ease:'expo.out'},6.25);
-  tl.from('#c3',{yPercent:-100,duration:0.38,ease:'expo.out'},6.5);
-  kIn('#k5',6.6); kOut('#k5',7.28);
-  tl.to('#sC',{scale:1.6,opacity:0,filter:'blur(14px)',duration:0.16,ease:'power2.in'},7.34);
-
-  // ---------- E..H · beat cuts (7.5–12.5) ----------
-  shot('#sE',7.5,8.5);
-  tl.fromTo('#sE',{scale:1.4,filter:'blur(18px)'},{scale:1.0,filter:'blur(0px)',duration:0.5,ease:'expo.out'},7.5);
-  shot('#sF',8.5,9.5);
-  tl.fromTo('#sF',{scale:1.32,transformOrigin:'800px 520px'},{scale:1.5,duration:1.0,ease:'power1.out'},8.5);
-  kIn('#k6',8.58); kOut('#k6',9.3);
-  shot('#sG',9.5,11.0);
-  leak(9.42);
-  tl.fromTo('#sG',{scale:1.0},{scale:1.06,duration:1.5,ease:'none'},9.5);
-  shot('#sH',11.0,12.5);
-  tl.fromTo('#sH',{scale:1.2},{scale:1.0,duration:1.5,ease:'power2.out'},11.0);
-  tl.to('#sH',{x:-150,filter:'blur(22px)',duration:0.15,ease:'power2.in'},12.35);
-
-  // ---------- J · payoff: iris opens on the Makkah sticker (12.5–16.0) ----------
-  shot('#sJ',12.5,16.0);
-  tl.fromTo('#sJ',{clipPath:'circle(0px at 480px 1270px)'},{clipPath:'circle(1500px at 480px 1270px)',duration:0.7,ease:'power2.inOut'},12.5);
-  tl.fromTo('#sJ video',{scale:1.15},{scale:1.0,duration:1.2,ease:'power2.out'},12.5);
-  kIn('#k7',13.4); kOut('#k7',15.45);
-  tl.to('#sJ',{scale:1.75,transformOrigin:'480px 1270px',filter:'blur(10px)',duration:0.4,ease:'power2.in'},15.6);
-  tl.fromTo('#flash',{opacity:0},{opacity:0.95,duration:0.08,ease:'power2.in',immediateRender:false},15.9);
+  function cut(id,s,e,o0,o1,sc0,sc1){ shot(id,s,e); tl.fromTo(id+' video',{scale:sc0},{scale:sc1,duration:e-s,ease:'none',immediateRender:false},s); }
+  // ---------- 3D world: one flight from the city to the dish, along the beam, to the tower (0–9) ----------
+  shot('#sA',0,9.0);
+  tl.fromTo('#flash',{opacity:1,backgroundColor:'#000'},{opacity:0,duration:0.5,ease:'power2.out'},0);
+  tl.set('#flash',{backgroundColor:'#fff'},0.6);
+  kIn('#k1',0.15); kOut('#k1',1.95);
+  kIn('#k2',2.5); kOut('#k2',4.1);
+  flash(4.5,0.35);
+  kIn('#k3',5.1); kOut('#k3',7.1);
+  flash(7.5,0.30);
+  kIn('#k4',7.98); kOut('#k4',8.72);
+  // ---------- the people it serves (9.0–11.5) ----------
+  cut('#sR',9.0,9.5,0,0,1.16,1.04);
+  cut('#sG',9.5,10.5,0,0,1.0,1.08);
+  cut('#sF',10.5,11.5,0,0,1.08,1.0);
+  kIn('#k5',9.55); kOut('#k5',11.2);
+  // ---------- the technician tightening the client's dish (11.5–12.5) ----------
+  cut('#sT',11.5,12.5,0,0,1.0,1.03);
+  // ---------- real installs in Homs (12.5–14.0) ----------
+  cut('#s1',12.5,13.0,0,0,1.08,1.02); cut('#s2',13.0,13.5,0,0,1.0,1.05); cut('#s3',13.5,14.0,0,0,1.0,1.05);
+  [12.5,13.0,13.5].forEach(t=>flash(t,0.22));
+  kIn('#k6',12.52); kOut('#k6',13.14);
+  // ---------- technician from behind with the logo (14–15), then the 3D dish and a push into its logo (15–16) ----------
+  cut('#sB',14.0,15.0,0,0,1.0,1.0); shot('#sZ',15.0,16.0); leak(13.92); flash(15.0,0.25);
+  kIn('#k7',14.12); kOut('#k7',14.75);
+  tl.fromTo('#flash',{opacity:0},{opacity:0.95,duration:0.1,ease:'power2.in',immediateRender:false},15.88);
   tl.set('#outro',{opacity:1},16.0);
   tl.to('#flash',{opacity:0,duration:0.45,ease:'power2.out'},16.0);
   leak(16.0);

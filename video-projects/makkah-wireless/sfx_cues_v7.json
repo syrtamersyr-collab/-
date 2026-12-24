@@ -1,0 +1,187 @@
+{
+ "_note": "v7 3D cut. time = output seconds where the peak lands.",
+ "duration": 22.0,
+ "music": {
+  "file": "media/gen/music_hf.mp3",
+  "start_in_file": 3.55,
+  "gain_db": 0,
+  "fade_in": 0.25,
+  "fade_out": [
+   20.6,
+   1.4
+  ],
+  "_why": "music-time 8.05 (drop) lands on video 4.5; beat grid every 0.5 s on video time"
+ },
+ "ambient": {
+  "file": "media/ambient.wav",
+  "gain_db": -60,
+  "end_fade": [
+   4.2,
+   0.6
+  ],
+  "_why": "rooftop wind only under the quiet build, gone by the drop"
+ },
+ "cues": [
+  {
+   "t": 0.6,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -13,
+   "why": "descent over the city"
+  },
+  {
+   "t": 3.0,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -13,
+   "why": "dish sweeps round"
+  },
+  {
+   "t": 4.3,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "dish locks on the tower"
+  },
+  {
+   "t": 4.5,
+   "file": "signal_pulse",
+   "offset": 0,
+   "gain_db": -8,
+   "why": "beam leaves the dish"
+  },
+  {
+   "t": 7.45,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -9,
+   "why": "signal flies to the tower"
+  },
+  {
+   "t": 7.5,
+   "file": "logo_land",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "signal reaches the tower"
+  },
+  {
+   "t": 7.83,
+   "file": "signal_pulse_low",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "tower ring"
+  },
+  {
+   "t": 8.17,
+   "file": "signal_pulse_low",
+   "offset": 0,
+   "gain_db": -13,
+   "why": "tower ring"
+  },
+  {
+   "t": 9.0,
+   "file": "tap_soft",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "router lights"
+  },
+  {
+   "t": 11.5,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "wrench shot"
+  },
+  {
+   "t": 12.5,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real install 1"
+  },
+  {
+   "t": 13.0,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -13,
+   "why": "real install 2"
+  },
+  {
+   "t": 13.5,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real install 3"
+  },
+  {
+   "t": 13.97,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -11,
+   "why": "technician hero shot"
+  },
+  {
+   "t": 15.0,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "cut to the dish logo"
+  },
+  {
+   "t": 15.9,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -10,
+   "why": "push into the logo"
+  },
+  {
+   "t": 16.05,
+   "file": "logo_land",
+   "offset": 0,
+   "gain_db": -7,
+   "why": "logo assembles"
+  },
+  {
+   "t": 18.25,
+   "file": "tick_0",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 1"
+  },
+  {
+   "t": 18.5,
+   "file": "tick_1",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 2"
+  },
+  {
+   "t": 18.75,
+   "file": "tick_2",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 3"
+  },
+  {
+   "t": 19.0,
+   "file": "tick_3",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 4"
+  },
+  {
+   "t": 19.25,
+   "file": "tick_4",
+   "offset": 0.0,
+   "gain_db": -18,
+   "why": "icon 5"
+  },
+  {
+   "t": 19.8,
+   "file": "tap_soft",
+   "offset": 0.0,
+   "gain_db": -11,
+   "why": "phone numbers land"
+  }
+ ]
+}
