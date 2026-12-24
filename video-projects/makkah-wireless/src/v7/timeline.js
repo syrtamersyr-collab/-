@@ -10,8 +10,8 @@
   // every shot wrapper is hidden outside its own window
   function shot(id,s,e){ tl.set(id,{opacity:0},0); tl.set(id,{opacity:1},s); tl.set(id,{opacity:0},e); }
   // kinetic type: lines rise out of a mask, leave upward
-  function kIn(id,t){ tl.fromTo(id+' .ln>span',{yPercent:115},{yPercent:0,duration:0.5,ease:'expo.out',stagger:0.11},t); tl.fromTo(id,{scale:1.16},{scale:1,duration:0.42,ease:'expo.out'},t); }
-  function kOut(id,t){ tl.to(id+' .ln>span',{yPercent:-115,duration:0.28,ease:'power3.in',stagger:0.05},t); }
+  function kIn(id,t){ tl.set(id,{opacity:0},0); tl.set(id,{opacity:1},t); tl.fromTo(id+' .ln>span',{yPercent:115},{yPercent:0,duration:0.5,ease:'expo.out',stagger:0.11},t); tl.fromTo(id,{scale:1.16},{scale:1,duration:0.42,ease:'expo.out'},t); }
+  function kOut(id,t){ tl.to(id+' .ln>span',{yPercent:-115,duration:0.28,ease:'power3.in',stagger:0.05},t); tl.set(id,{opacity:0},t+0.36); }
   function leak(t){
     tl.fromTo('#leak',{x:-450},{x:950,duration:0.8,ease:'power1.inOut',immediateRender:false},t);
     tl.fromTo('#leak',{opacity:0},{opacity:0.8,duration:0.22,ease:'power2.out',immediateRender:false},t);
@@ -28,7 +28,7 @@
   kIn('#k1',0.15); kOut('#k1',1.95);
   kIn('#k2',2.5); kOut('#k2',4.1);
   flash(4.5,0.35);
-  kIn('#k3',5.1); kOut('#k3',7.1);
+  kIn('#k3',5.1); kOut('#k3',6.6);
   flash(7.5,0.30);
   kIn('#k4',7.98); kOut('#k4',8.72);
   // ---------- the people it serves (9.0–11.5) ----------

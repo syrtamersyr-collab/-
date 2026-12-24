@@ -5,6 +5,8 @@
 - Technician: still edited from a real frame of the client's dish. The original logo is composited afterwards (scripts/logo_on_dish.py, scripts/hero_back.py), never generated.
 - «شغلنا بحمص» sits only over real client footage and leaves before the sticker close-up, so it never touches the phone numbers.
 - Rejected: generated Homs mosque (inaccurate), h1/h3/h4 (wrong dish type), h9 (weak technician), h5 (unused).
+- 1080×1920, 30 fps, 22.0 s, 660 frames. Loudness -13.9 LUFS, peak -1.4 dBFS. HyperFrames lint: 0 errors. Full-length frame sheet reviewed by eye.
+- Idle titles are now fully hidden: their text shadow leaked at the mask edge.
 - Window lighting noise (interpolated hash seed) fixed with flat varyings.
 
 # VERIFY — v6 (renders/makkah_wireless_v6_1080x1920.mp4)
