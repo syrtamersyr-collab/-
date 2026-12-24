@@ -1,3 +1,13 @@
+# VERIFY — v8 eclipse (renders/makkah_eclipse_v8_1080x1920.mp4)
+
+- 1080×1920, 30 fps, 28.0 s. Idea: «هاد مو كوكب» → pull back → «هاد على سطح بيتك» → totality on the drop (6.0) → the planet is the Makkah dish.
+- src/v8/scene.js renders the planet, eclipse and outro disc; src/v7/scene.js?night renders the night flight (dish → tower only). Build: scripts/build_v8.py. Frames: scripts/render8.cjs and `NIGHT=1 scripts/render3d.cjs`, then scripts/encode_v8.sh.
+- Outro: the original white logo parts sit inside the rendered disc (same centre, radius and easing as OUT in scene.js). Card text, address and phones unchanged, English numerals, on screen for 5 s.
+- Music: scripts/sound_v8.py repeats one bar of the client's track so the drop lands on 6.0 and the track ends on 28.0.
+- No Higgsfield credits were spent on v8.
+- Checked: HyperFrames lint 0 errors, full frame sheet by eye, -13.9 LUFS, peak -1.2 dBFS. Not checked by ear.
+- Fixed here: #shine sat visible in the top-left corner from frame 0 (a faint diagonal strip that v7 still has).
+
 # VERIFY — v7 (renders/makkah_wireless_v7_1080x1920.mp4)
 
 - Procedural 3D dusk city (src/v7/scene.js, three.js) → generated people → client's real installs → technician hero → 3D dish logo → v5 brand outro. Built by scripts/build_v7.py.

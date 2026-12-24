@@ -1,0 +1,207 @@
+{
+ "_note": "v8 eclipse cut, 28 s. time = output seconds where the peak lands.",
+ "duration": 28.0,
+ "music": {
+  "file": "media/gen/music_v8.wav",
+  "start_in_file": 0,
+  "gain_db": 0,
+  "fade_in": 0.05,
+  "fade_out": [
+   27.0,
+   1.0
+  ],
+  "_why": "scripts/sound_v8.py: drop on 6.0, one bar repeated so the track ends on 28"
+ },
+ "ambient": {
+  "file": "media/ambient.wav",
+  "gain_db": -60,
+  "end_fade": [
+   4.2,
+   0.6
+  ]
+ },
+ "cues": [
+  {
+   "t": 0.05,
+   "file": "space_drone",
+   "offset": 0.0,
+   "gain_db": -13,
+   "why": "space bed"
+  },
+  {
+   "t": 5.95,
+   "file": "riser",
+   "offset": 2.95,
+   "gain_db": -9,
+   "why": "pull back builds to the drop"
+  },
+  {
+   "t": 6.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -4,
+   "why": "totality"
+  },
+  {
+   "t": 6.0,
+   "file": "logo_land",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "corona ring"
+  },
+  {
+   "t": 7.2,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -13,
+   "why": "light sweeps the dish"
+  },
+  {
+   "t": 8.2,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -11,
+   "why": "cut to the logo"
+  },
+  {
+   "t": 10.0,
+   "file": "signal_pulse",
+   "offset": 0,
+   "gain_db": -8,
+   "why": "beam leaves the dish"
+  },
+  {
+   "t": 12.95,
+   "file": "travel_swell",
+   "offset": 1.6,
+   "gain_db": -9,
+   "why": "signal flies"
+  },
+  {
+   "t": 13.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "signal reaches the tower"
+  },
+  {
+   "t": 13.33,
+   "file": "signal_pulse_low",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "ring"
+  },
+  {
+   "t": 14.7,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -10,
+   "why": "iris into the homes"
+  },
+  {
+   "t": 16.0,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -9,
+   "why": "wrench"
+  },
+  {
+   "t": 17,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 1"
+  },
+  {
+   "t": 17.5,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 2"
+  },
+  {
+   "t": 18,
+   "file": "tap_damped",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "real 3"
+  },
+  {
+   "t": 18.5,
+   "file": "tap_soft",
+   "offset": 0,
+   "gain_db": -12,
+   "why": "technician"
+  },
+  {
+   "t": 19.95,
+   "file": "whoosh_air",
+   "offset": 0.32,
+   "gain_db": -8,
+   "why": "closes into the disc"
+  },
+  {
+   "t": 20.0,
+   "file": "boom",
+   "offset": 0,
+   "gain_db": -5,
+   "why": "logo in the eclipse"
+  },
+  {
+   "t": 20.05,
+   "file": "logo_land",
+   "offset": 0,
+   "gain_db": -8,
+   "why": "logo"
+  },
+  {
+   "t": 22.4,
+   "file": "whoosh_air_b",
+   "offset": 0.3,
+   "gain_db": -15,
+   "why": "card rises"
+  },
+  {
+   "t": 22.95,
+   "file": "tap_soft",
+   "offset": 0,
+   "gain_db": -10,
+   "why": "phones"
+  },
+  {
+   "t": 24.0,
+   "file": "tick_0",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "icon"
+  },
+  {
+   "t": 24.15,
+   "file": "tick_1",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "icon"
+  },
+  {
+   "t": 24.3,
+   "file": "tick_2",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "icon"
+  },
+  {
+   "t": 24.45,
+   "file": "tick_3",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "icon"
+  },
+  {
+   "t": 24.6,
+   "file": "tick_4",
+   "offset": 0,
+   "gain_db": -18,
+   "why": "icon"
+  }
+ ]
+}

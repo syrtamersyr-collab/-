@@ -10,7 +10,7 @@ require('esbuild').buildSync({ entryPoints: [root + '/src/v7/scene.js'], bundle:
   const br = await chromium.launch({ args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const pg = await br.newPage({ viewport: { width: 1080, height: 1920 } });
   pg.on('console', m => { if (m.type() === 'error') console.log(m.text().slice(0, 1500)); }); pg.on('pageerror', e => console.log('ERR', e.message));
-  await pg.goto(`http://127.0.0.1:${srv.address().port}/src/v7/scene.html`); await pg.waitForFunction('window.ready===true', null, { timeout: 60000 });
+  await pg.goto(`http://127.0.0.1:${srv.address().port}/src/v7/scene.html${process.env.NIGHT ? '?night' : ''}`); await pg.waitForFunction('window.ready===true', null, { timeout: 60000 });
   console.log(JSON.stringify(await pg.evaluate('dbg()')));
   const jobs = flag === '--times' ? list.split(',').map(t => [+t, `t_${t}`]) : Array.from({ length: b - a }, (_, i) => [(+a + i) / 30, 'f_' + String(+a + i).padStart(4, '0')]);
   for (const [t, n] of jobs) { const f = `${out}/${n}.jpg`; if (flag !== '--times' && fs.existsSync(f)) continue; const s = Date.now();

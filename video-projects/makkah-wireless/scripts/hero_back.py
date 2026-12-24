@@ -1,6 +1,6 @@
 # 2.5D move on the back-view still: subject and background travel at different speeds; the supplied logo is printed on the jacket.
 import cv2, numpy as np, subprocess, sys, pathlib
-root=pathlib.Path(__file__).resolve().parent.parent; W,H=1080,1920; N=33
+root=pathlib.Path(__file__).resolve().parent.parent; W,H=1080,1920; N=int(sys.argv[3]) if len(sys.argv)>3 else 33
 im=cv2.imread(str(root/'media/ai/tech_back.png')); K=1.25; w2,h2=int(W*K),int(H*K); im=cv2.resize(im,(w2,h2),interpolation=cv2.INTER_LANCZOS4)
 s=.4; sm=cv2.resize(im,None,fx=s,fy=s,interpolation=cv2.INTER_AREA); m=np.full(sm.shape[:2],cv2.GC_PR_BGD,np.uint8); P=lambda pts:np.int32(np.array(pts)*K*s)
 cv2.fillPoly(m,[P([[300,820],[560,820],[575,1010],[560,1110],[760,1220],[960,1500],[820,1790],[690,1919],[160,1919],[90,1840],[-5,1760],[-5,1330],[120,1220],[320,1110]])],cv2.GC_PR_FGD)

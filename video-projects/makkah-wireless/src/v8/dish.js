@@ -26,7 +26,7 @@ export function dish(hero) {
   const lh = .56, lw = lh * 848 / 1239, pg = new THREE.PlaneGeometry(lw, lh, 40, 56), P = pg.attributes.position;
   for (let i = 0; i < P.count; i++) { const x = P.getX(i), y = P.getY(i) + LOGO_Y; P.setXYZ(i, -x, y, zOf(Math.hypot(x, y)) - .030); }
   pg.computeVertexNormals(); { const N = pg.attributes.normal; for (let i = 0; i < N.count; i++) if (N.getZ(i) > 0) N.setXYZ(i, -N.getX(i), -N.getY(i), -N.getZ(i)); }
-  const lm = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
+  const lm = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: .75, envMapIntensity: .55, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
   g.add(new THREE.Mesh(pg, lm)); return g;
 }
 

@@ -6,7 +6,7 @@ import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPa
 import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 
-const W = 1080, H = 1920, V3 = THREE.Vector3;
+const W = 1080, H = 1920, V3 = THREE.Vector3, NIGHT = location.search.includes('night'); // ?night: v8 look, dark city under a thin band of dawn
 let seed = 20261224; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
 const rr = (a, b) => a + rnd() * (b - a);
 const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
@@ -38,7 +38,7 @@ const skyMat = new THREE.ShaderMaterial({ side: THREE.BackSide, depthWrite: fals
     c=mix(c,mix(vec3(.10,.12,.24),vec3(.85,.30,.20),west*.8),cl*.34);
     vec2 g=vec2(atan(v.z,v.x)*300.,asin(clamp(v.y,-1.,1.))*300.); vec2 id=floor(g); float r=h(id);
     c+=step(.990,r)*smoothstep(.45,.0,length(fract(g)-.5))*smoothstep(.22,.6,y)*vec3(.7,.8,1.)*.8*fract(r*77.);
-    c=mix(vec3(.0176,.0382,.107)*1.,c,smoothstep(-.01,.055,v.y)); gl_FragColor=vec4(c,1.); }` });
+    c=mix(vec3(.0176,.0382,.107)*1.,c,smoothstep(-.01,.055,v.y)); ${NIGHT ? 'c*=mix(.10,.95,west*exp(-y*9.)); c+=vec3(1.,.55,.18)*west*west*exp(-y*26.)*.55;' : ''} gl_FragColor=vec4(c,1.); }` });
 const sky = new THREE.Mesh(new THREE.SphereGeometry(1000, 48, 32), skyMat); scene.add(sky);
 { const s2 = new THREE.Scene(); s2.add(sky.clone()); const pm = new THREE.PMREMGenerator(renderer);
   scene.environment = pm.fromScene(s2, 0.02, 1, 2000).texture; scene.environmentIntensity = 0.75; }
@@ -48,8 +48,9 @@ fill.castShadow = true; fill.shadow.mapSize.set(2048, 2048); fill.shadow.bias = 
 Object.assign(fill.shadow.camera, { left: -26, right: 26, top: 26, bottom: -26, near: 1, far: 220 });
 fill.target.position.set(0, HERO_H, 0); scene.add(key, fill, fill.target);
 
+if (NIGHT) { key.intensity = 1.0; key.color.set(0xffb070); fill.intensity = .20; fill.color.set(0x7f9fff); scene.fog.color.set(0x0b1428); scene.fog.density = .0042; scene.environmentIntensity = .9; }
 // ---------- city ----------
-const U = { uWave: { value: 0 }, uBase: { value: .10 }, uTower: { value: new THREE.Vector2(TOWER.x, TOWER.z) }, uT: { value: 0 } };
+const U = { uWave: { value: 0 }, uBase: { value: NIGHT ? .20 : .10 }, uTower: { value: new THREE.Vector2(TOWER.x, TOWER.z) }, uT: { value: 0 } };
 const HASH = `float hs(vec3 p){p=fract(p*.1031);p+=dot(p,p.zyx+31.32);return fract((p.x+p.y)*p.z);}
 float vn(vec2 p){vec2 i=floor(p),f=fract(p);f=f*f*(3.-2.*f);return mix(mix(hs(vec3(i,1.)),hs(vec3(i+vec2(1,0),1.)),f.x),mix(hs(vec3(i+vec2(0,1),1.)),hs(vec3(i+vec2(1,1),1.)),f.x),f.y);}`;
 const bMat = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: .92 });
@@ -199,6 +200,7 @@ const DP = new V3(0, HERO_H + 2.55, -3.4), heroDish = dish(true); heroDish.posit
   t(-4.4, -3.8, 0xa32a22); t(-4.4, -1.6, 0xa32a22); 
   for (let i = 0; i < 3; i++) { const s = new THREE.Mesh(new THREE.BoxGeometry(1.15, .05, 2), std(0x0b1836, .12, .6)); s.position.set(3.1 + i * 1.22 - .6, HERO_H + .95, -.4); s.rotation.x = .5; s.castShadow = true; scene.add(s);
     const f = new THREE.Mesh(new THREE.BoxGeometry(.06, .95, .06), std(0x9aa0a8, .4, .7)); f.position.set(3.1 + i * 1.22 - .6, HERO_H + .5, -1); scene.add(f); } }
+if (NIGHT) { const sp = new THREE.SpotLight(0xfff0dc, 34, 22, .16, .8, 1.6); sp.position.set(DP.x - 4.5, DP.y + 1.6, DP.z + 9); sp.target.position.copy(DP); scene.add(sp, sp.target); }
 const qAim = (() => { const o = new THREE.Object3D(); o.position.copy(DP); o.lookAt(AIM); return o.quaternion.clone(); })();
 const qWrong = new THREE.Quaternion().setFromAxisAngle(UP, -1.75).multiply(qAim).multiply(new THREE.Quaternion().setFromAxisAngle(new V3(1, 0, 0), .42));
 
