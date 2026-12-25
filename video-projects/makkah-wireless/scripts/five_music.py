@@ -1,0 +1,165 @@
+# Scores for the five reels. usage: five_music.py <reel> [frames_dir out.mp4]
+import sys; from five_audio import *
+def ch(root_, q='maj', oct_=4): b = m(f'{root_}{oct_}'); return [b + i for i in {'maj': (0, 4, 7), 'min': (0, 3, 7), 'maj7': (0, 4, 7, 11), 'min7': (0, 3, 7, 10), 'dom': (0, 4, 7, 10), 'sus': (0, 5, 7), 'add9': (0, 4, 7, 14), 'min9': (0, 3, 7, 14)}[q]]
+def stack(t, d, notes, v): return [(t, d, p, v) for p in notes]
+def groove(t0, t1, beat, kick=(0, 2), snare=(1, 3), hat=.5, kv=100, sv=80, hv=45):
+    o = []; n = 0; t = t0
+    while t < t1 - 1e-6:
+        b = n % 4
+        if b in kick: o.append((t, .1, 36, kv))
+        if b in snare: o.append((t, .1, 38, sv))
+        k = 0
+        while hat and k * hat < 1 - 1e-6: o.append((t + k * hat * beat, .05, 42, hv + (10 if k == 0 else 0))); k += 1
+        n += 1; t += beat
+    return o
+def domino():
+    END, T0, T1 = 43, 2.0, 12.5; L = [0, 8, 15, 22, 29, 36]; hit = lambda s: T0 + (T1 - T0) * (s / END) ** (1 / 1.18); rise = lambda s: 17.75 + (END - s) / 43 * 2.7
+    tiles = []
+    for i, s0 in enumerate(L):
+        tiles.append((s0, 1)); e = L[i + 1] - .55 if i < 5 else END + .01; s = s0 + .95
+        while s < e: tiles.append((s, 0)); s += .5
+    tiles = [q for q in tiles if hit(q[0]) < 12.0]; C = [('A', 'min'), ('F', 'maj'), ('D', 'min'), ('A', 'min'), ('F', 'maj'), ('E', 'dom')]; pat = [0, 1, 2, 3, 4, 5, 4, 3, 2, 1]; run, low, bigs, tk, fx = [], [], [], Bus(), Bus(); k = 0; ci = -1
+    for s, big in tiles:
+        t = hit(s)
+        if big: ci += 1; k = 0; bigs.append(t); r, q = C[ci]; low += stack(t, 3, [m(f'{r}2'), m(f'{r}3')], 92)
+        r, q = C[ci]; c = ch(r, q, 4)[:3]; c = c + [x + 12 for x in c]; run.append((t, .5, c[pat[k % 10]], 62 + 40 * (t - 2) / 10)); k += 1; fx.add(tile(1.9 if big else 1), t, -7 if big else -15, pan=.25 * np.sin(s))
+        if big: fx.add(thud(.35, 60, 700), t, -9)
+    b = bigs + [12.0]; strs = []
+    for i in range(6): r, q = C[i]; strs += stack(b[i], b[i + 1] - b[i] + .05, [x - 12 for x in ch(r, q, 4)[:3]] + [m(f'{r}2')], 44 + 11 * i)
+    up = []; scale = [0, 2, 4, 7, 9]; ups = [s for s, g in tiles][::-1]
+    for i, s in enumerate(ups):
+        if i % 3 == 0: j = i // 3; up.append((rise(s), .6, m('C4') + 12 * (j // 5) // 1 + scale[j % 5] if j < 20 else m('C7'), 62 + j * 2))
+    big_up = [(rise(s), 1.4, p, 88) for s, p in zip(L[::-1], ['C5', 'E5', 'G5', 'C6', 'E6', 'G6'])]
+    H = [(21, 'C', 'maj'), (23, 'F', 'maj'), (25, 'G', 'maj'), (27, 'C', 'maj')]; endS, endB, arp = [], [], []
+    for i, (t, r, q) in enumerate(H):
+        d = 2 if i < 3 else 1.6; endS += stack(t, d, ch(r, q, 4) + [m(f'{r}3')], 92); endB += [(t + .5 * j, .4, m(f'{r}2'), 104) for j in range(4 if i < 3 else 1)]
+        if i < 3: c = ch(r, q, 5); arp += [(t + .25 * j, .3, [c[0], c[1], c[2], c[1]][j % 4] + (12 if j >= 4 else 0), 72) for j in range(8)]
+    mel = [(21, .5, 'E5'), (21.5, .5, 'G5'), (22, 1, 'C6'), (23, .5, 'A5'), (23.5, .5, 'C6'), (24, 1, 'F6'), (25, .5, 'D6'), (25.5, .5, 'B5'), (26, 1, 'G5'), (27, 1.4, 'C6')]
+    A = plays({'mar': dict(prog=12, notes=run), 'mar2': dict(prog=12, notes=up + arp + [(27, 1, 'C5', 90), (27, 1, 'E5', 90)]), 'glk': dict(prog=9, notes=big_up + [(27, 1.4, 'C7', 70)]), 'ost': dict(prog=45, notes=[(.25 * i, .2, ['A3', 'A3', 'C4', 'A3', 'E4', 'A3', 'D#4', 'E4'][i], 74 + 5 * i) for i in range(8)]), 'pno': dict(prog=0, notes=low + [(13.05, 1.6, 'A4', 60), (13.05, 1.6, 'E4', 50), (13.45, 2.4, 'C5', 66), (13.45, 2.4, 'A3', 56), (14.6, 1.4, 'F4', 52), (14.6, 1.4, 'C5', 58), (15.3, 1.2, 'G4', 54), (15.3, 1.2, 'B4', 60)] + [(t, .5, p, 84) for t, d, p in mel]), 'str': dict(prog=48, notes=strs + stack(13.0, 3.2, ['A3', 'E4'], 34) + stack(16.2, 1.6, ['G3', 'D4', 'G4'], 48) + stack(17.75, 3.2, ['G3', 'D4', 'F4', 'B4'], 78) + endS + [(t, d, p, 96) for t, d, p in mel]), 'bas': dict(prog=43, notes=[(a, bb - a, m(f'{C[i][0]}1'), 80) for i, (a, bb) in enumerate(zip(b, b[1:]))] + endB), 'dr': dict(prog=0, notes=groove(21, 27, .5, kv=112, sv=88, hv=52) + [(27, 1.5, 49, 100), (27, .2, 36, 115), (21, 1.5, 49, 92)], drums=True), 'tim': dict(prog=47, notes=[(17.9 + i * .1, .1, 'G2', 34 + 2.6 * i) for i in range(31)] + [(21, 1, 'C2', 112), (27, 1.4, 'C2', 118)])})
+    mu = Bus(); mu.add(reverb(A['mar'], 1.6, .22), db=6); mu.add(reverb(A['ost'], 1.6, .2), db=8); mu.add(reverb(A['mar2'], 1.8, .24), db=5); mu.add(reverb(A['glk'], 2.4, .3), db=-3); mu.add(reverb(A['pno'], 2.4, .25), db=3); mu.add(reverb(A['str'], 2.6, .3), db=1); mu.add(A['bas'], db=3); mu.add(reverb(A['dr'], .9, .10), db=4); mu.add(reverb(A['tim'], 2, .25), db=1); M = gate(mu.b, [(0, 1), (11.96, 1), (12.02, .0), (12.95, .0), (13.02, 1), (28, 1), (31, 1)])
+    for t in (.72, .95, 1.1, 1.38, 1.62, 1.8): fx.add(filt(np.sign(np.sin(2 * np.pi * 100 * T(.07))) * .4, 300, 4000), t, -13)
+    fx.add(sub(70, 40, 1.2), 0, -8); fx.add(sub(66, 40, .5), 1.0, -9); fx.add(thud(.4, 60, 800), 0, -10); fx.add(riser(1.9, 110, 420), 10.1, -9); fx.add(whoosh(.55, 200, 3000, .9), 11.5, -5); fx.add(reverb(np.repeat(thud(1.1, 35, 1400)[:, None], 2, 1), 3, .3), 12.0, -3); fx.add(sub(80, 32, 1.8, 5), 12.0, -4); fx.add(beam(.85), 16.25, -6); fx.add(ping(1046), 17.05, -7); fx.add(ping(1568, .8), 17.33, -11); fx.add(riser(2.6, 200, 800), 18.3, -13); fx.add(revcym(1.2), 19.8, -8)
+    for i in range(20): fx.add(tile(1.25), 21.25 + i * .083, -9, pan=-.4 + .8 * (i % 10) / 10)
+    return M * 2.6, fx.b
+def circle():
+    fx = Bus(); mu = Bus(); B = .5; bars = [(2.5, 'E', 'min7'), (4.5, 'E', 'min7'), (6.5, 'C', 'maj7'), (8.5, 'A', 'min7'), (10.5, 'B', 'min7')]; bass, keysN, piz = [], [], []
+    for n, (t, r, q) in enumerate(bars):
+        L = 2 if n < 4 else 2.5; b = m(f'{r}2') - (12 if r in 'AB' else 0); pt = [(0, 0), (.75, 0), (1, 12), (1.5, 0), (2, 7), (2.75, 7), (3, 12), (3.5, 10), (4, 0), (4.5, 12)]; bass += [(t + a * B, .19, b + p, 104) for a, p in pt if a * B < L - 1e-6]
+        keysN += [(t + a * B, .16, p, v) for a, v in ((.5, 66), (1.5, 74), (2.5, 66), (3.25, 60), (3.5, 76), (4.5, 80)) if a * B < L - 1e-6 for p in ch(r, q, 4)]
+        if n >= 1: c = ch(r, q, 5); st = .25 if n < 3 else .125; k = 0; tt = 0
+        while n >= 1 and tt < L - 1e-6: piz.append((t + tt, .12, c[[0, 2, 1, 3, 2, 0, 3, 1][k % 8]] + (12 if n >= 4 and k % 4 == 3 else 0), 58 + 5 * n)); k += 1; tt += st
+    dr = groove(2.5, 4.5, B, hat=0, sv=0) + groove(4.5, 8.5, B, hat=.5) + groove(8.5, 10.5, B, kick=(0, 1, 2, 3), hat=.25) + groove(10.5, 13, B, kick=(0, 1, 2, 3), snare=(1, 3), hat=.25, hv=56) + [(11.5 + .0625 * i, .05, 38, 28 + 3.4 * i) for i in range(24)]
+    G = [(13.55, 1.65, 'G', 'maj7'), (15.2, 1.4, 'E', 'min7'), (16.6, 1.5, 'C', 'maj7'), (18.1, 1.5, 'D', 'maj'), (19.6, 1.4, 'D', 'sus')]; pad, arp, bs2 = [], [], []
+    for t, d, r, q in G:
+        pad += stack(t, d + .1, [x - 12 if x > 66 else x for x in ch(r, q, 4)], 70); bs2.append((t, d, m(f'{r}2'), 84)); c = ch(r, q, 5); k = 0
+        while k * .25 < d - .01: arp.append((t + k * .25, .6, c[[0, 1, 2, 1][k % 4] % len(c)] + (12 if k % 8 > 3 else 0), 52 + 4 * (t - 13))); k += 1
+    E = [(22.5, 'G', 'maj7'), (24.5, 'C', 'maj7'), (26.5, 'G', 'maj')]; eb, ek = [], []
+    for t, r, q in E:
+        L = 2 if t < 26 else .5; b = m(f'{r}2'); eb += [(t + a * B, .2, b + p, 104) for a, p in [(0, 0), (.75, 0), (1, 12), (1.5, 0), (2, 7), (2.75, 7), (3, 12), (3.5, 7)] if a * B < L]; ek += [(t + a * B, .16, p, 78) for a in (.5, 1.5, 2.5, 3.5) if a * B < L for p in ch(r, q, 4)]
+    eb.append((27, .8, 'G2', 110)); fin = stack(27, 1, ['G4', 'B4', 'D5', 'G5'], 96); bell = [(22.5, .5, 'D6', 96), (22.625, 1.5, 'G6', 100)] + [(23 + .25 * i, .8, p, 78) for i, p in enumerate(['B5', 'D6'])] + [(27, 1, 'G6', 90)]
+    A = plays({'bass': dict(prog=38, notes=bass + eb), 'rh': dict(prog=4, notes=keysN + ek + fin), 'piz': dict(prog=45, notes=piz), 'dr': dict(prog=0, notes=dr + groove(22.5, 26.95, B, hat=.5) + [(22.5, 1, 49, 86), (27, .2, 36, 112), (27, 1, 49, 80)], drums=True), 'pad': dict(prog=89, notes=pad + stack(21, 1.5, ['D4', 'F#4', 'A4', 'C5'], 60) + [(22.5, 5, p, 46) for p in ('G3', 'D4', 'B4')]), 'arp': dict(prog=11, notes=arp + bell), 'bs2': dict(prog=33, notes=bs2 + [(21, 1.4, 'D2', 80)]), 'cel': dict(prog=9, notes=bell)})
+    for k, r, w, db in (('bass', 0, 0, 3), ('rh', 1.0, .14, 2), ('piz', 1.2, .18, 5), ('dr', .7, .07, 5), ('pad', 3, .35, 4), ('arp', 2.4, .3, 3), ('bs2', 0, 0, 3), ('cel', 2.4, .3, -2)): mu.add(reverb(A[k], r, w) if r else A[k], db=db)
+    M = gate(duck(mu.b, [2.5 + .5 * i for i in range(21)], .25, .12), [(0, 1), (12.99, 1), (13.0, 0), (13.5, 0), (13.53, 1), (31, 1)])
+    # loader: soft rotating blips, then per-object sounds locked to the picture
+    for i in range(10): fx.add(ping([660, 740, 830, 740][i % 4], .16), .08 + i * .235, -13 + .3 * i, pan=np.sin(i * .9) * .6)
+    fx.add(sub(60, 48, 2.4, 1), 0, -11); fx.add(revcym(.9), 1.6, -9)
+    for i in range(8): fx.add(ping([3100, 3480][i % 2], .22), 2.5 + i * .25, -12, pan=.5 * np.sin(i * 1.6))
+    for i in range(16): fx.add(click(2600 if i % 2 else 2000, .02), 4.5 + i * .125, -10)
+    for i in range(8): fx.add(whoosh(.24, 180, 1200, .5), 6.5 + i * .25, -13, pan=(-1) ** i * .5)
+    for i in range(10): fx.add(thud(.18, 60, 420), 8.5 + i * .2, -15)
+    fx.add(filt(noise(1.0), 60, 340) * np.linspace(.4, 1, SR), 10.5, -4); fx.add(filt(noise(.75), 2500, 9000) * .25, 11.5, -8)
+    for c in (2.5, 4.5, 6.5, 8.5, 10.5, 11.5, 12.25, 12.625, 12.75, 12.875): fx.add(whoosh(.22, 700, 6000, .7), c - .15, -11)
+    fx.add(riser(2.4, 160, 1300), 10.6, -8); fx.add(thud(.8, 40, 1600), 13.0, -7); fx.add(reverb(np.repeat(ping(784, 1.6)[:, None], 2, 1), 3, .4), 13.02, -10); fx.add(beam(.8), 16.6, -7); fx.add(ping(1175), 17.35, -8); fx.add(ping(1568, .9), 17.6, -10); fx.add(riser(1.4, 300, 1500), 21.05, -15); fx.add(whoosh(.5, 400, 5000, .7), 20.75, -8)
+    for i in range(20): fx.add(click(1500 + 60 * i, .012), 21.05 + 1.35 * (1 - (1 - i / 20) ** .5), -15)
+    return M * 2.2, fx.b
+def blip(f0=420, f1=950, d=.09): t = T(d * 2.5); f = f0 + (f1 - f0) * np.minimum(1, t / d); return np.sin(2 * np.pi * np.cumsum(f) / SR) * env(len(t), .003, d * .7) * .6
+def tick():
+    fx = Bus(); mu = Bus(); b = .6; box, lh, vib, cel = [], [], [], []
+    for n, (r, q) in enumerate([('A', 'min'), ('F', 'maj'), ('C', 'maj'), ('G', 'maj')]):
+        t = n * 2.4; c = ch(r, q, 4); lh += [(t + k * b, .9, [c[0], c[2], c[1] + 12, c[2]][k], 46) for k in range(4)] + [(t, 2.4, m(f'{r}2') , 40)]
+    for t, p in [(0, 'E5'), (1.2, 'C5'), (1.8, 'B4'), (2.4, 'A4'), (3.6, 'C5'), (4.2, 'F5'), (4.8, 'E5'), (6.0, 'G5'), (6.6, 'E5'), (7.2, 'D5'), (8.4, 'B4')]: box.append((t, 1.4, p, 74))
+    vib += [(5.75 + .3 * i, .5, p, 40) for i, p in enumerate(['G5', 'E6', 'C6', 'G5', 'E6'])]; cel += [(7.35 + .15 * i, .5, p, 44) for i, p in enumerate(['D6', 'G6', 'B6', 'D7', 'B6', 'G6', 'D6', 'G6', 'B6', 'D7'])]
+    rise = stack(9.6, 1.3, ['F4', 'A4', 'C5'], 56) + stack(10.95, 2.4, ['C4', 'G4', 'C5', 'E5'], 84) + stack(12.5, .9, ['D4', 'G4', 'B4'], 70); piz = [(10.95 + .15 * i, .3, p, 74) for i, p in enumerate(['C5', 'E5', 'G5', 'C6', 'E6', 'G6'])]
+    oom = [(13.4 + .25 * i, .16, ['C2', 'G2'][i % 2] if i < 4 else ['G1', 'D2'][i % 2], 92) for i in range(8)]; bass, uke, mel, clap = [], [], [], groove(16.35, 26.3, .5, kick=(0, 2), snare=(1, 3), hat=.5, kv=100, sv=70, hv=40)
+    for t, d, r in [(16.35, 2, 'C'), (18.35, 2, 'F'), (20.35, 2, 'G'), (22.35, 2, 'C'), (24.35, 1, 'F'), (25.35, 1, 'G')]:
+        c = ch(r, 'maj', 4); R_ = m(f'{r}2'); k = 0
+        while k * .5 < d - .01: bass.append((t + k * .5, .35, R_ + (7 if k % 2 else 0) - (12 if r == 'G' else 0), 92)); uke += [(t + k * .5 + .25 + .012 * j, .2, p, 78) for j, p in enumerate(c + [c[0] + 12])]; uke += [(t + k * .5, .12, p, 50) for p in c]; k += 1
+    for t, ns in [(16.35, 'E5 G5 . G5 A5 G5 E5 .'), (18.35, 'F5 A5 . A5 C6 A5 F5 .'), (20.35, 'D5 G5 . B5 D6 B5 G5 .'), (22.35, 'E5 G5 C6 . G5 E5 C5 .'), (24.35, 'A5 . C6 .'), (25.35, 'B5 . D6 .')]: mel += [(t + .25 * i, .32, p, 86) for i, p in enumerate(ns.split()) if p != '.']
+    E = stack(26.35, 1.4, ['C4', 'E4', 'G4', 'C5'], 92)
+    A = plays({'box': dict(prog=10, notes=box), 'lh': dict(prog=11, notes=lh), 'vib': dict(prog=11, notes=vib), 'cel': dict(prog=8, notes=cel + [(19.0 + .07 * i, .6, p, 70) for i, p in enumerate(['C6', 'E6', 'G6', 'C7'])]), 'str': dict(prog=48, notes=rise + stack(26.35, 1.4, ['C4', 'G4', 'E5'], 70)), 'piz': dict(prog=45, notes=piz + E), 'tuba': dict(prog=58, notes=oom), 'bas': dict(prog=32, notes=bass + [(26.35, 1.3, 'C2', 100)]), 'uke': dict(prog=24, notes=uke + E), 'whi': dict(prog=78, notes=[(t, d, p, 76) for t, d, p, v in mel] + [(26.35, 1.1, 'C6', 80)]), 'glk': dict(prog=9, notes=[(t, .5, m(p) + 0, 62) for t, d, p, v in mel] + [(26.35, 1.3, 'C7', 66)]), 'dr': dict(prog=0, notes=clap + [(t, .1, 39, 70) for t in np.arange(16.85, 26.3, 1.0)] + [(16.35, 1, 49, 70), (26.35, 1, 49, 64), (26.35, .1, 36, 104)], drums=True)})
+    for k, r, w, db in (('box', 2.4, .3, 7), ('lh', 2, .25, 2), ('vib', 2.5, .4, 1), ('cel', 2.5, .4, 3), ('str', 2.4, .3, 3), ('piz', 1.4, .2, 6), ('tuba', .8, .1, 4), ('bas', 0, 0, 5), ('uke', 1, .12, 6), ('whi', 1.6, .2, 1), ('glk', 2, .25, -1), ('dr', .7, .08, 3)): mu.add(reverb(A[k], r, w) if r else A[k], db=db)
+    for t in (.02, 1.15, 2.95, 7.25, 11.15): fx.add(blip(), t, -8)
+    s_ = T(.9); fx.add(np.sin(2 * np.pi * np.cumsum(520 - 230 * s_ / .9) / SR) * np.sin(np.pi * s_ / .9) * .25, 1.55, -7) # little sigh
+    n = T(1.7); cr = np.sin(2 * np.pi * 4300 * n) * (np.sin(2 * np.pi * 21 * n) > .1) * (np.sin(2 * np.pi * 1.9 * n) > 0) * np.sin(np.pi * n / 1.7) * .16; fx.add(filt(cr, 2500, 8000), 4.2, -6)
+    k = int(1.75 * SR); rn = filt(noise(1.75), 1800, 11000) * .16 * np.sin(np.pi * np.linspace(0, 1, k)) ** .5; fx.add(np.stack([rn, np.roll(rn, 900)], 1), 5.7, -2); fx.add(thud(1.1, 30, 260), 5.95, -17)
+    k = int(2.1 * SR); wn = filt(noise(2.1), 300, 900) * np.sin(np.pi * np.linspace(0, 1, k)) * (1 + .5 * np.sin(np.linspace(0, 17, k))) * .5; fx.add(wn, 7.35, -10)
+    fx.add(whoosh(.35, 300, 4000, .9), 10.64, -9); fx.add(thud(.5, 50, 900), 10.95, -7); fx.add(ping(622, .7), 10.96, -14); fx.add(beam(.75), 11.75, -9); fx.add(ping(1318), 12.5, -9); fx.add(ping(1976, .8), 12.72, -13)
+    e = T(2.9); eng = filt(np.sign(np.sin(2 * np.pi * np.cumsum(np.interp(e, [0, .9, 1.0, 1.9, 2.9], [74, 46, 38, 40, 96])) / SR)) + .5 * noise(2.9)[:len(e)], 45, 420) * np.interp(e, [0, .7, 1.1, 1.9, 2.3, 2.9], [.2, .9, .35, .35, .8, 0]) * .5; fx.add(eng, 13.4, -10); sq = T(.35); fx.add(np.sin(2 * np.pi * np.cumsum(1500 + 300 * sq / .35) / SR) * np.sin(np.pi * sq / .35) * .10, 14.1, -8); fx.add(filt(noise(.45), 3500, 12000) * np.exp(-T(.45) * 7) * .6, 14.5, -11); fx.add(blip(500, 760, .12), 14.75, -9); fx.add(whoosh(.8, 200, 3000, .6), 15.5, -9)
+    for i in range(4): fx.add(blip(260 + 30 * i, 620 + 60 * i, .13), 16.36 + .5 * i, -11)
+    fx.add(blip(300, 1400, .2), 18.85, -7); fx.add(ping(1568, .9), 19.0, -9); fx.add(blip(), 19.05, -9); fx.add(whoosh(.4, 500, 6000, .7), 20.75, -10)
+    for i, t in enumerate((21.15, 22.0, 22.7, 23.1, 23.6, 23.95)): fx.add(blip(430 + 45 * i, 980 + 60 * i), t, -6)
+    fx.add(click(2100, .02), 21.6, -8); fx.add(click(2500, .02), 21.72, -8)
+    return gate(mu.b, [(0, 1), (9.6, 1), (31, 1)]) * 2.0, fx.b
+def scratch(d): # pencil on paper
+    n = int(d * SR); t = np.arange(n) / SR; return filt(noise(d)[:n], 1800, 7000) * (.35 + .65 * np.abs(np.sin(2 * np.pi * 4.3 * t + np.sin(9 * t)))) * np.minimum(1, np.minimum(t / .03, (d - t) / .05)) * .3
+def crinkle(d=.35):
+    n = int(d * SR); o = np.zeros(n + SR // 10)
+    for _ in range(int(60 * d)): i = int(rs.rand() ** 1.3 * n); g = filt(noise(.02), 1200, 9000) * np.exp(-T(.02) * 260) * (.3 + rs.rand()); o[i:i + len(g)] += g
+    return o[:n] + filt(noise(d)[:n], 1500, 6000) * np.sin(np.pi * np.linspace(0, 1, n)) * .18
+def letter():
+    fx = Bus(); mu = Bus(); q = .51; bar = 1.53; CH = [('D', 'maj'), ('B', 'min'), ('G', 'maj'), ('A', 'maj'), ('D', 'maj'), ('A', 'maj'), ('B', 'min'), ('G', 'maj'), ('E', 'min'), ('A', 'maj'), ('D', 'maj'), ('B', 'min'), ('G', 'maj'), ('D', 'maj'), ('B', 'min'), ('G', 'maj'), ('A', 'maj'), ('D', 'maj')]
+    MEL = ['F#5 . A5', 'D5 . F#5', 'B4 D5 G5', 'F#5 E5 .', 'F#5 . A5', 'E5 . A5', 'D5 F#5 B5', 'A5 G5 D5', 'G5 . B5', 'A5 C#6 E6', 'F#6 . E6', 'D6 . B5', 'G5 B5 D6', 'A5 . .', 'F#5 . D5', 'B4 D5 G5', 'F#5 E5 C#5', 'D5 . A5']; vel = [84, 76, 78, 80, 78, 78, 78, 78, 82, 92, 100, 96, 90, 58, 56, 62, 66, 72]; lh, rh, st, hi, bs = [], [], [], [], []
+    for n, (r, k) in enumerate(CH):
+        t = n * bar; c = ch(r, k, 3 if r in 'DEG' else 2); R_ = c[0] - 12; full = 4 <= n <= 12 or n >= 14; pt = [R_ + 12, c[2], c[0] + 12, c[1] + 12, c[0] + 12, c[2]] if full else [R_ + 12, None, c[2], None, c[1] + 12, None]
+        lh += [(t + .255 * j + .004 * (j % 3), 1.0 if j else 1.4, p, vel[n] * (.72 if j else .85)) for j, p in enumerate(pt) if p]
+        ns = MEL[n].split(); j = 0
+        while j < 3:
+            L = 1
+            while j + L < 3 and ns[j + L] == '.': L += 1
+            if ns[j] != '.': rh.append((t + j * q + .008, L * q + .25, ns[j], vel[n] + 12)); (hi.append((t + j * q, L * q + .04, m(ns[j]) , vel[n])) if n in (9, 10, 11, 12) else None)
+            j += L
+        if n >= 7: v = {7: 36, 8: 52, 9: 74, 10: 92, 11: 88, 12: 78, 13: 40, 14: 38, 15: 46, 16: 52, 17: 58}[n]; st += stack(t, bar + .08, ch(r, k, 4 if r not in 'AB' else 3) + [m(f'{r}3')], v); bs.append((t, bar, m(f'{r}2'), v))
+    e = 18 * bar; lh += [(e, 1, 'D2', 76), (e + .05, 1, 'A3', 66)]; rh += [(e + .1, 1, 'F#4', 66), (e + .15, 1, 'D5', 78), (e + .2, 1, 'D6', 70)]; st += stack(e, .5, ['D3', 'A3', 'F#4'], 50)
+    A = plays({'lh': dict(prog=0, notes=lh), 'rh': dict(prog=0, notes=rh), 'st': dict(prog=49, notes=st), 'hi': dict(prog=48, notes=hi), 'ce': dict(prog=42, notes=bs), 'hp': dict(prog=46, notes=[(15.3 - .6 + .05 * i, 1.2, p, 44 + 3 * i) for i, p in enumerate(['A3', 'C#4', 'E4', 'A4', 'C#5', 'E5', 'A5', 'C#6', 'E6', 'A6', 'C#7', 'E7'])] + [(17.0 + .16 * i, 1.4, p, 46) for i, p in enumerate(['D6', 'F#6', 'B6', 'D7', 'B6', 'F#6', 'D7'])]), 'ho': dict(prog=60, notes=stack(13.77, 1.5, ['A3', 'E4'], 72) + stack(15.3, 3.0, ['D4', 'A4'], 66)), 'gl': dict(prog=8, notes=[(17.0 + .32 * i, 1.4, p, 50) for i, p in enumerate(['F#7', 'D7', 'A6', 'B6', 'F#7'])])})
+    for k, r, w, db in (('lh', 2.8, .28, 6), ('rh', 2.8, .3, 8), ('st', 3.2, .35, 2), ('hi', 3.2, .35, 3), ('ce', 2.4, .3, 3), ('hp', 3, .35, 3), ('ho', 3, .35, 0), ('gl', 3, .4, 0)): mu.add(reverb(A[k], r, w), db=db)
+    fx.add(scratch(.95), 0, -7); fx.add(scratch(.5), 1.2, -8); fx.add(tile(.8), 2.45, -20)
+    for t, d in ((2.8, .4), (3.2, .4), (3.65, .4), (4.0, .4)): fx.add(crinkle(d), t, -5); fx.add(tile(1.5), t + d, -23)
+    fx.add(whoosh(1.5, 180, 3200, .8), 4.7, -9); k = int(9.6 * SR); w = filt(noise(9.6), 160, 700) * np.interp(np.arange(k) / SR, [0, .4, 4, 7.4, 9.2, 9.6], [0, .5, .35, .7, 1, 0]) * (1 + .4 * np.sin(np.arange(k) / SR * 2.1)); fx.add(np.stack([w, np.roll(w, 1300)], 1), 5.9, -21)
+    for t in (7.0, 8.6): fx.add(whoosh(.5, 300, 2500, .5), t, -17)
+    fx.add(whoosh(.6, 300, 4000, .5), 10.0, -13); fx.add(beam(.95), 10.98, -9); fx.add(ping(1175, 1.4), 11.9, -10); fx.add(ping(1760, 1.2), 12.18, -14)
+    for i in range(26): fx.add(crinkle(.09), 13.2 + 2.0 * (i / 26) ** .7, -17, pan=np.sin(i * 2.3) * .8)
+    fx.add(whoosh(1.1, 200, 6000, .8), 14.45, -7); k = int(3.9 * SR); w2 = filt(noise(3.9), 200, 900) * np.sin(np.pi * np.linspace(0, 1, k)); fx.add(np.stack([w2, np.roll(w2, 1700)], 1), 15.4, -24)
+    fx.add(whoosh(.9, 250, 2600, .4), 19.5, -13); fx.add(crinkle(.55), 20.62, -5); fx.add(thud(.12, 90, 500), 20.6, -20); fx.add(scratch(1.1), 21.25, -7); fx.add(whoosh(.7, 400, 4200, .5), 22.45, -10); fx.add(crinkle(.3), 22.5, -9); fx.add(thud(.16, 90, 900), 23.13, -14)
+    return mu.b * 2.0, fx.b
+def clunk(f=180, d=.5): t = T(d * 2); return sum(np.sin(2 * np.pi * f * r * t + r) * np.exp(-t * (5 + 4 * k) / d) / (1 + k * .6) for k, r in enumerate([1, 1.52, 2.31, 3.17, 4.6, 6.2])) * .35 + thud(d * .6, 50, 1500)[:len(t)].sum() * 0 + np.pad(filt(noise(.03), 900, 6000) * np.exp(-T(.03) * 160), (0, len(t) - int(.03 * SR))) * .5
+def vault():
+    fx = Bus(); mu = Bus(); B = .55; E8 = B / 2; bass, vib, dr, st, ho, chx, tr, pno, tim = ([] for _ in range(9))
+    def riff(t, rt, v): return [(t + a * E8, .24, m(rt) + p, v) for a, p in [(0, 0), (2, 3), (3, 5), (4, 6), (5, 7), (7, -2)]]
+    for t in (.6, 2.8): bass += riff(t, 'E2', 96); vib += [(t + a * E8, .3, p, 56) for a in (2, 6) for p in ('G4', 'B4', 'F#5')]; dr += [(t + b * B, .1, 37, 80) for b in (1, 3)] + [(t + k * E8, .05, 42, 34 + 14 * (k % 2)) for k in range(8)]
+    bass += [(0, .5, 'E2', 90)]; tr += stack(5.0, 2.2, ['B3', 'D#4', 'F#4', 'A4'], 78); st += stack(4.55, 2.65, ['E3', 'B3'], 60); chx += stack(5.0, 2.2, ['B3', 'F#4', 'A4'], 74); tim += [(5.6 + .1 * i, .1, 'B2', 34 + 5 * i) for i in range(16)] + [(7.2, 1, 'E2', 112)]
+    for t, n, b in [(7.2, ['E3', 'B3', 'E4', 'G4'], 'E2'), (8.3, ['C3', 'G3', 'E4', 'G4'], 'C2'), (9.4, ['A3', 'E4', 'A4', 'C5'], 'A1'), (10.5, ['B3', 'F#4', 'A4', 'D#5'], 'B1')]: st += stack(t, 1.12, n, 82); ho += stack(t, 1.1, n[1:3], 72); bass += [(t + k * E8, .22, b, 84 - 10 * (k % 2)) for k in range(4)]; dr += [(t, .1, 36, 92), (t + B, .1, 37, 78)]; pno += [(t + k * E8 / 2, .3, m(n[(k * 2) % 4]) + 12, 52) for k in range(8)]
+    low = [(11.85, 1.95, 'E2', 58)]; solo = [(12.1, .55, 'B3', 70), (12.65, .55, 'E4', 76), (13.2, .6, 'F#4', 84)]
+    for t, d, n, b, v in [(13.8, 2.2, ['E3', 'B3', 'E4', 'G#4', 'B4'], 'E2', 102), (16.0, 2.2, ['C#4', 'E4', 'G#4', 'C#5'], 'C#2', 84), (18.2, 2.2, ['A3', 'E4', 'A4', 'C#5'], 'A1', 92), (20.4, .62, ['B3', 'F#4', 'B4', 'D#5'], 'B1', 98)]: st += stack(t, d + .05, n, v); ho += stack(t, d, n[1:4], v - 12); chx += stack(t, d, n[1:4], v - 16); bass += [(t, d, b, v)]; pno += [(t + k * E8, .5, m(n[[0, 1, 2, 3, 2, 1, 2, 3][k % 8]]) + 12, v - 34) for k in range(int(round(d / E8)))]
+    tim += [(13.8, 1.4, 'E2', 116), (18.2, 1, 'A2', 96), (24.3, 1.2, 'E2', 116), (26.5, 1.4, 'E2', 118)] + [(20.4 + .07 * i, .1, 'B2', 60 + 5 * i) for i in range(8)]; mel = [(13.8, 1.1, 'G#5'), (14.9, .55, 'B5'), (15.45, .55, 'E6'), (16.0, 1.1, 'E6'), (17.1, .55, 'D#6'), (17.65, .55, 'C#6'), (18.2, 1.1, 'C#6'), (19.3, .55, 'B5'), (19.85, .55, 'A5'), (20.4, .55, 'B5')]
+    for t in (21.0, 22.1, 23.2): bass += [(t + k * E8, .2, 'B1', 88 - 12 * (k % 2)) for k in range(4)]; tr += stack(t, 1.12, ['B3', 'F#4', 'A4'], 54 + 14 * int((t - 21) / 1.1)); dr += [(t + k * E8, .05, 42, 48) for k in range(4)]
+    for t, n, b in [(24.3, ['E3', 'B3', 'E4', 'G#4'], 'E2'), (25.4, ['A3', 'E4', 'A4', 'C#5'], 'A1'), (25.95, ['B3', 'F#4', 'B4', 'D#5'], 'B1'), (26.5, ['E3', 'B3', 'E4', 'G#4', 'B4', 'E5'], 'E1')]: d = {24.3: 1.1, 25.4: .55, 25.95: .55, 26.5: 1.5}[t]; st += stack(t, d, n, 100); ho += stack(t, d, n[1:4], 92); chx += stack(t, d, n[1:4], 80); bass += [(t, d, b, 104)]
+    dr += [(24.3, 1, 49, 84), (26.5, 1, 49, 96), (13.8, 1, 49, 88)] + [(24.3 + k * B, .1, [36, 38][k % 2], 92) for k in range(4)]; mel += [(24.3, .82, 'B5'), (25.12, .28, 'G#5'), (25.4, .55, 'C#6'), (25.95, .55, 'D#6'), (26.5, 1.4, 'E6')]
+    A = plays({'bas': dict(prog=32, notes=bass + low), 'vib': dict(prog=11, notes=vib), 'dr': dict(prog=0, notes=dr, drums=True), 'str': dict(prog=48, notes=st), 'mel': dict(prog=48, notes=[(t, d + .03, p, 100) for t, d, p in mel]), 'hrn': dict(prog=60, notes=ho), 'chx': dict(prog=52, notes=chx), 'trm': dict(prog=44, notes=tr), 'pno': dict(prog=0, notes=pno), 'tim': dict(prog=47, notes=tim), 'cel': dict(prog=42, notes=solo)})
+    for k, r, w, db in (('bas', .8, .08, 6), ('vib', 2, .25, 3), ('dr', 1, .12, 5), ('str', 3, .32, 2), ('mel', 3, .32, 1), ('hrn', 3, .35, 1), ('chx', 3.4, .4, 1), ('trm', 2.6, .3, 3), ('pno', 2.4, .28, 3), ('tim', 2.6, .3, 2), ('cel', 3, .35, 5)): mu.add(reverb(A[k], r, w), db=db)
+    # dial clicks follow the picture: one click each 4 marks
+    def sm(a, b, t): x = np.clip((t - a) / (b - a), 0, 1); return x ** 3 * (x * (x * 6 - 15) + 10)
+    tt = np.arange(0, 3.7, 1 / 480); an = np.where(tt < 2, -2.35 * sm(.25, 2, tt), np.where(tt < 2.9, -2.35 + 3.25 * sm(2.05, 2.9, tt), .9 - 1.45 * sm(2.98, 3.6, tt))) / 2.2 * 25; last = np.floor(an[0]); lt = -1
+    for t, a in zip(tt, np.floor(an)):
+        if a != last and t - lt > .028: fx.add(click(1900 + 500 * rs.rand(), .010, .4), t, -12); lt = t
+        last = a
+    for t in (2.0, 2.9, 3.6): fx.add(clunk(420, .16), t, -13)
+    for i in range(8): fx.add(clunk(150 + 8 * i, .4), 3.78 + .07 * i, -13, pan=(-1) ** i * .4)
+    fx.add(clunk(74, 1.4), 4.55, -8); c = T(1.6); fx.add(filt(np.sign(np.sin(2 * np.pi * np.cumsum(62 + 14 * np.sin(c * 5)) / SR)) * noise(1.6)[:len(c)], 90, 900) * np.sin(np.pi * c / 1.6) * .35, 4.6, -12); fx.add(riser(1.5, 150, 700), 5.7, -13); fx.add(revcym(1.4), 5.8, -11); fx.add(crash(2.2), 7.2, -14)
+    for t in (7.25, 9.45): fx.add(ping(2093, 1.2), t, -15); fx.add(ping(2637, 1.0), t + .12, -18)
+    fx.add(whoosh(.35, 300, 3000, .8), 9.1, -13); fx.add(clunk(110, .5), 11.8, -9); fx.add(sub(60, 45, 1.6, 2), 11.8, -12); fx.add(sub(80, 36, 1.5, 6), 13.8, -7); fx.add(whoosh(.5, 300, 4000, .8), 15.55, -12); fx.add(beam(.85), 16.9, -9); fx.add(ping(1319, 1.3), 17.75, -10); fx.add(ping(1976, 1), 18.0, -14); fx.add(whoosh(.45, 300, 4000, .8), 20.6, -11)
+    for i in range(20): t = 21.55 + .1375 * i; fx.add(clunk(300 + 9 * i, .13), t, -9, pan=-.4 + .8 * (i % 10) / 10)
+    for i in range(48): fx.add(click(2300, .008, .3), 21.0 + i * .065, -19)
+    fx.add(clunk(90, 1.0), 24.28, -7); fx.add(sub(80, 34, 1.4, 6), 24.3, -8); fx.add(sub(80, 34, 1.4, 6), 26.5, -8)
+    return gate(mu.b, [(0, 1), (11.55, 1), (11.62, 0), (11.8, 0), (11.84, 1), (31, 1)]) * 1.9, fx.b
+if __name__ == '__main__':
+    n = sys.argv[1]; M, F = globals()[n](); print('music', round(ms(M[:int(28 * SR)]), 1), 'fx', round(ms(F[:int(28 * SR)]), 1), 'peaks', round(float(np.abs(M).max()), 2), round(float(np.abs(F).max()), 2)); master(n, M, F, *(sys.argv[2:4] if len(sys.argv) > 3 else (None, None)))

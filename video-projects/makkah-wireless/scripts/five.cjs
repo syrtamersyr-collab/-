@@ -1,0 +1,12 @@
+// The five reels. usage: node five.cjs <scene> stills <out> t1,t2,..   |   node five.cjs <scene> all <out> [from to]
+// "all" renders with 4 browser workers that take frames in small blocks; existing frames are kept.
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), root = path.resolve(__dirname, '..');
+const [sc, mode, out, a, b] = process.argv.slice(2); fs.mkdirSync(out, { recursive: true });
+require('esbuild').buildSync({ entryPoints: [`${root}/src/five/${sc}.js`], bundle: true, minify: true, format: 'iife', outfile: `${root}/.v7/five_${sc}.bundle.js` });
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.png': 'image/png', '.jpg': 'image/jpeg', '.ttf': 'font/ttf' };
+(async () => { const srv = http.createServer((q, r) => { const f = root + decodeURIComponent(q.url.split('?')[0]); fs.readFile(f, (e, d) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[path.extname(f)] || 'application/octet-stream' }); r.end(d); }); }).listen(0); await new Promise(r => srv.on('listening', r));
+  const jobs = []; if (mode === 'stills') a.split(',').forEach(t => jobs.push([[+t, `${out}/t_${t}.jpg`]])); else { const lo = +(a ?? 0), hi = +(b ?? 840); for (let i = lo; i < hi; i += 12) jobs.push(Array.from({ length: Math.min(12, hi - i) }, (_, k) => [(i + k) / 30, `${out}/f_${String(i + k).padStart(4, '0')}.jpg`]).filter(j => !fs.existsSync(j[1]))); }
+  const t0 = Date.now(); let n = 0; await Promise.all(Array.from({ length: Math.min(4, jobs.length) }, async () => { const br = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] }), pg = await br.newPage({ viewport: { width: 1080, height: 1920 } }); pg.on('pageerror', e => { console.log('ERR', e.message.slice(0, 600)); process.exit(1); }); pg.on('console', m => { if (m.type() === 'error') console.log(m.text().slice(0, 900)); });
+    await pg.goto(`http://127.0.0.1:${srv.address().port}/src/five/index.html?${sc}`); await pg.waitForFunction('window.ready===true', null, { timeout: 90000 });
+    while (jobs.length) for (const [t, f] of jobs.shift()) { const d = await pg.evaluate(t => { window.renderAt(t); return window.grab(); }, t); fs.writeFileSync(f, Buffer.from(d.split(',')[1], 'base64')); n++; } await br.close(); }));
+  console.log(sc, n, 'frames', ((Date.now() - t0) / 1000).toFixed(0) + 's'); srv.close(); process.exit(0); })();
