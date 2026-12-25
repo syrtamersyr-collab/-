@@ -1,3 +1,12 @@
+# VERIFY — five reels (renders/five/makkah_{domino,circle,tick,letter,vault}.mp4)
+
+- Each 1080×1920, 30 fps, 28.0 s, 840 frames. domino = electricity (kept as the client liked it), the other four = wireless internet. Prompts and post captions: src/five/PROMPTS.md.
+- Pipeline: src/five/<name>.js (three.js scene + titles on a 2D canvas, kit.js shared) → scripts/five.cjs renders every frame with at least 8 jittered sub-samples → scripts/five_music.py composes an original score per reel (fluidsynth, FluidR3 GM, plus synthesised effects) → scripts/five_qa.sh builds the full and light files, the cover, and checks them.
+- End screens, one per reel, not to be reused: number tiles + logo slab, closed green ring, chat thread, letterhead on the back of the letter, vault combination wheels. Used earlier: card with icons (v5–v8), cloth banner (v9).
+- Supplied logo in its original colours, on the back of the dish, nothing in front of it. In the tick reel the dish is aimed so the bracket stays below the logo. Signal: dish → tower only, and the letter reel looks at it from above so it reads as coming from the dish.
+- No Higgsfield credits, no speed promises, no «بدون كابل». Everything is 3D design, not footage of Homs.
+- Sound is measured, not checked by ear.
+
 # VERIFY — v9 wind (renders/makkah_wind_v9_1080x1920.mp4)
 
 - 1080×1920, 30 fps, 28.0 s. Idea: «شو الغلط بهالصورة؟» → the camera levels and the trees are the ones leaning («هي حمص») → the same wind on a badly fixed, unbranded dish → the Makkah dish holds → «الشجر بيميل / صحنك لأ».

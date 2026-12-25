@@ -47,3 +47,14 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 - Always ask the client and quote the credit price before any new Higgsfield generation. No exceptions.
 - The end screen must be different in every video. Do not reuse the logo + services + icons + pill card from v5–v8 (client, permanent).
 - The Makkah logo must be visible on the dish in every shot of a Makkah dish.
+
+## End screens (one per reel, never repeated)
+| Reel | End screen |
+|---|---|
+| v5–v8 | logo card with service icons |
+| v9 | cloth banner on the building |
+| domino | phone numbers as dominoes in front of the logo slab |
+| circle | green ring closes around the logo |
+| tick | chat thread |
+| letter | letterhead on the back of the letter |
+| vault | combination wheels under a brass logo plate |
