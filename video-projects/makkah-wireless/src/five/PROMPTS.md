@@ -24,7 +24,7 @@
 ## 5. «أغلى شي بالبيت» — الخزنة
 **الفكرة:** خزنة عم تنفتح على أغلى شي بالبيت: مو الدهب ولا الألماس، النت.
 
-**Prompt:** Heist-film luxury. Brass and black steel vault door fills the frame, raking light, dust in the beam. Hook «أغلى شي بالبيت؟». The dial turns, bolts retract one after another, the door swings, gold light spills out. Inside: gold bars, «مو الدهب», jewels, «ولا الألماس». The camera glides past them to a pedestal under a spotlight: the Makkah dish, logo to camera, turning like a jewel. «النت» . Signal rises to the tower. **Type:** gold on black. **Sound:** ticking dial, deep metal, orchestral swell. **End:** the numbers are the vault's combination: brass digit wheels roll and lock on both phone numbers under the engraved logo plate.
+**Prompt:** Heist-film luxury. Brass and black steel vault door fills the frame, raking light, dust in the beam. Hook «أغلى شي بالبيت؟». The dial turns, bolts retract one after another, the door swings, gold light spills out. Inside: gold bars, «مو الدهب», jewels, «ولا الألماس». Something tall waits at the back under a red velvet cover. Lights out. A single spotlight: the Makkah dish on a pedestal, turning from its side until the logo faces the camera. «النت» . Signal rises to the tower. **Type:** gold on black. **Sound:** ticking dial, deep metal, orchestral swell. **End:** the numbers are the vault's combination: brass digit wheels roll and lock on both phone numbers under the engraved logo plate.
 
 ---
 
