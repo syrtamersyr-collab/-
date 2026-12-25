@@ -14,7 +14,7 @@
 ## 3. «صح واحد» — موقف الباص
 **الفكرة:** علامة الصح الوحدة قاعدة لحالها بموقف الرسائل ناطرة رفيقتها، لحد ما يجي صحن مكة ويوصل الباص.
 
-**Prompt:** Soft clay-like 3D short in the spirit of family animation, pastel morning, rounded shapes. A small grey tick with two eyes sits alone on a bus-stop bench. Sign: «موقف الرسائل». It checks the road, sighs, day turns to night, then snow, even a snail overtakes. Hook «صح واحد.. بيوجّع». Then a Makkah dish goes up on the roof behind the stop, signal to the tower, a green bus pulls in and the second tick jumps out. They stand together, become ✓✓ and turn blue. **Type:** chat bubbles. **Sound:** music box, then full band. **End:** a chat thread: «بدي نت لبيتي» gets ✓✓, and the company answers with its logo, address and numbers.
+**Prompt:** Soft clay-like 3D short in the spirit of family animation, pastel morning, rounded shapes. A small grey tick with two eyes sits alone on a bus-stop bench. Sign: «موقف الرسائل». It checks the road, sighs, day turns to night, rain, snow piles on its head, even a snail overtakes. Hook «صح واحد.. بيوجّع». Then a Makkah dish goes up on the roof behind the stop, signal to the tower, a green bus pulls in and the second tick jumps out. They stand together, become ✓✓ and turn blue. **Type:** chat bubbles. **Sound:** music box, then full band. **End:** a chat thread: «بدي نت لبيتي» gets ✓✓, and the company answers with its logo, address and numbers.
 
 ## 4. «رسالة ماما» — طيارة ورق
 **الفكرة:** أم كتبت لابنها البعيد، والورقة صارت طيارة، طلعت مع إشارة صحن مكة للبرج ووصلت لعنده.
