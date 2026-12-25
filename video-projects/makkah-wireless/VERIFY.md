@@ -5,6 +5,8 @@
 - End screens, one per reel, not to be reused: number tiles + logo slab, closed green ring, chat thread, letterhead on the back of the letter, vault combination wheels. Used earlier: card with icons (v5–v8), cloth banner (v9).
 - Supplied logo in its original colours, on the back of the dish, nothing in front of it. In the tick reel the dish is aimed so the bracket stays below the logo. Signal: dish → tower only, and the letter reel looks at it from above so it reads as coming from the dish.
 - No Higgsfield credits, no speed promises, no «بدون كابل». Everything is 3D design, not footage of Homs.
+- Checked in the finished files: 840 frames, 28.0 s, 1080×1920, H.264/AAC; -13.8 to -14.4 LUFS, highest peak -1.3 dBFS (the letter reel's track was lowered 0.8 dB at the mux). Frame sheets and full-size stills by eye. The freeze reported in the tick reel is the chat screen holding still so the numbers can be read; the 0.13 s of black in the vault reel is the planned blackout before the spotlight.
+- Vault: the dish is under a velvet cover until 11.6 and starts its turn side-on, so its plain front is never shown.
 - Sound is measured, not checked by ear.
 
 # VERIFY — v9 wind (renders/makkah_wind_v9_1080x1920.mp4)
