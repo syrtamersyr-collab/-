@@ -60,3 +60,6 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 | vault | combination wheels under a brass logo plate |
 | dot | flip-dot wall: the logo is on one giant disc, phone numbers made of flipping dots |
 | book | last page of a pop-up book: logo on an arched card, numbers on stepped paper cards |
+| net | football pitch from above: logo on the centre circle, the ball rolls and leaves the numbers painted on the grass |
+| maze | stone garden gate at the exit: logo on a stone plaque, numbers on hanging wooden boards |
+| lift | elevator control panel: logo plate on top, both numbers are buttons that light up green |
