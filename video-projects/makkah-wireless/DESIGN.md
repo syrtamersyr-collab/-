@@ -63,3 +63,4 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 | net | football pitch from above: logo on the centre circle, the ball rolls and leaves the numbers painted on the grass |
 | maze | stone garden gate at the exit: logo on a stone plaque, numbers on hanging wooden boards |
 | lift | elevator control panel: logo plate on top, both numbers are buttons that light up green |
+| falcon | full moon over the Homs clock: the falcon crosses it and the logo appears behind it, numbers under it |

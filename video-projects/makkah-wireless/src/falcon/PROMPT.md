@@ -1,18 +1,38 @@
-# «الصقر» — برومبتات اللقطات (للنسخ في أي موقع توليد)
+# «الصقر» — برومبت المخرج
 
-الإعدادات لكل لقطة: طول 9:16، مدة 5 ثواني أو أكتر، أعلى جودة. اللوجو والأرقام والإشارة بتنضاف بالمونتاج، مو بالتوليد.
+**الفكرة بجملة:** الصقر ما بيضيّع هدفه، وصحن مكة متله: موجّه عالبرج وواصل.
 
-## 1 — النظرة والانطلاق (صورة: 1_falcon.jpg كأول إطار)
-Real wildlife documentary, vertical 9:16, one continuous shot starting exactly on this image. The falcon stands almost still, wind ruffling its chest feathers. It snaps its head to the right, locks its eyes on something far away and holds a fierce stare. Then it leans forward, opens both long pointed wings wide, pushes off the steel beam with its yellow feet and launches out of frame to the right, leaving the beam empty. Steady camera, very slow push in. Low sunset sun from the left glows through the feathers. Same bird, natural anatomy, two wings, two legs, real speed. No text, no logos, no cuts.
+**المواصفات:** 1080×1920، 30 لقطة بالثانية، 28 ثانية. ليل سينمائي، أزرق غامق وأصفر دافي. تصوير حقيقي، مو كرتون.
 
-## 2 — الطيران فوق السطوح (صورة: 1_falcon.jpg كمرجع)
-Real wildlife documentary, vertical 9:16, one continuous aerial shot. The same saker falcon from the image flies fast and low over a dense Middle Eastern city of beige concrete buildings with flat rooftops and water tanks at sunset. The camera follows close behind and slightly above the bird at the same speed, the whole bird with both wings in frame. It beats its wings with three strong strokes, then holds them open and glides toward the horizon. Warm low sun from the left, long shadows, natural motion blur. One bird only, natural anatomy. No text, no logos, no cuts.
+| الثانية | الصورة | النص |
+|---|---|---|
+| 0.0 – 3.5 | وجه صقر شاهين حقيقي من قريب، بيلف راسه وبيبص بالكاميرا | هاد ما بيضيّع هدفه |
+| 3.5 – 8.0 | الصقر بيطير فوق ساعة حمص وبيمرق من وراها (صورة الزبون) | من الساعة.. |
+| 8.0 – 12.0 | بيكمّل فوق قبب جامع خالد بن الوليد لعند المئذنة (صورة الزبون) | لجامع خالد.. |
+| 12.0 – 14.5 | انقضاض لتحت وأضوية المدينة بتمرق بسرعة | ولمّا يشوف هدفه.. |
+| 14.5 – 18.5 | بيفتح جناحاته وبيوقف على صحن مكة، واللوجو لعنا | بيوقف عليه! |
+| 18.5 – 22.5 | الصقر عالصحن، والإشارة الخضرا من الصحن لبرج الاتصالات الحقيقي يلي ورا الساعة | وصحن مكة متله / بيعرف هدفه |
+| 22.5 – 28.0 | **شاشة النهاية:** قمر كامل فوق حمص، الصقر بيقطعه واللوجو بيطلع وراه | نت هوائي + الأرقام والعنوان |
 
-## 3 — الانقضاض (صورة: 1_falcon.jpg كمرجع)
-Real wildlife documentary, vertical 9:16, one continuous shot. The same saker falcon from the image, high above a Middle Eastern city at sunset, tucks its wings against its body and dives steeply down between beige apartment buildings at very high speed, the camera diving right behind it. Near the end it opens its wings and levels out just above the flat rooftops. Rooftops rush past with strong natural motion blur, warm sun on the roofs, cool blue shade in the street below. One bird only, natural anatomy. No text, no logos, no cuts.
+**الصوت:** طبول وأوتار، ناي فوق الجامع، سكتة قبل ما يوقف، وضربة لما يحط عالصحن. موسيقى من تأليفنا.
 
-## 4 — الهبوط على الصحن (صور: 1_falcon.jpg + 2_dish.jpg كمراجع)
-Real wildlife documentary, vertical 9:16, locked-off camera on a tripod, no camera movement at all. On a flat concrete rooftop at sunset stands the plain white round dish from the second image, seen from behind on its grey steel pole, the same shape and bracket, large in the center of the frame, its back smooth and completely blank. Far away behind it stands one tall steel lattice telecom tower above the city, in the upper left. The falcon from the first image glides in from the right, flares its wings and lands on the top right edge of the dish, folds its wings and stands sideways, calm. The back of the dish stays fully visible and blank. The dish does not move. One bird only, natural anatomy. No text, no logos, no cuts.
+**ممنوع:** أي وعد بسرعة، إشارة من صحن لصحن، تغطية اللوجو أو الأرقام، رسم المعالم من جديد.
 
-## 5 — النظرة للبرج (الصورة: آخر إطار من لقطة 4)
-Real wildlife documentary, vertical 9:16, starting exactly on this image. Locked-off camera, no camera movement. The falcon stands calm on the edge of the dish, wind moving its feathers. It slowly turns its head and looks straight at the tall telecom tower far away, then stays perfectly still, proud. The dish does not move and its back stays blank. Warm sunset light, light haze over the city. No text, no logos, no cuts.
+**المصادر:** ساعة حمص وجامع خالد: صورتين الزبون فقط. الصقر والقمر: Adobe Stock من القسم المجاني (312063898، 421704651، 628719782، 327679474، 688256546). الصحن: مجسّمنا مع لوجو الزبون.
+
+**الرصيد:** صفر بهالنسخة. (قبلها انصرف 1.5 على صورة صقر ما استعملناها.)
+
+## نص النشر
+
+الصقر ما بيضيّع هدفه 🦅
+من الساعة.. لجامع خالد.. لسطح بيتك
+
+وصحن مكة متله، موجّه عالبرج صح 📡
+
+شو أكتر مكان بتحبه بحمص؟ اكتبه بالتعليقات 👇
+
+📍 حمص - القصور - خلف جامع حمود الناصر
+📞 0982621531
+📞 0986955402
+
+#حمص #ساعة_حمص #جامع_خالد_بن_الوليد #مركز_مكة #النت_الهوائي #سوريا

@@ -339,5 +339,45 @@ def lift(): # 120 BPM elevator bossa in F: the tune stops at every floor, one st
     door(21.05, .45); door(21.58, .45)
     for t, f in ((22.7, 1319), (23.4, 1760)): fx.add(click(1100, .02, .6), t, -8); fx.add(ping(f, 1.1), t + .03, -9)
     return gate(mu.b, [(0, 1.1), (12.9, 1.05), (13.5, .95), (16.4, 1), (31, 1)]) * 1.8, fx.b
+def falcon(): # 120 BPM film score in D minor: held breath, a galloping string ostinato over Homs, the stoop, one hit on the dish, D major when the signal finds its tower
+    fx = Bus(); mu = Bus(); ost, low, hrn, chr_, ney, tai, trm, sol, harp, tb = ([] for _ in range(10)); sec = lambda t, L, c, v: stack(t, L, c, v)
+    low += [(0, 3.45, 'D1', 96), (0, 3.45, 'D2', 84)]; trm += [(0, 3.45, p, 52) for p in ('A3', 'D4')] + [(1.5, 1.95, 'F4', 58), (2.5, .95, 'A4', 70)]; tai += [(t, .3, 41, v) for t, v in ((0, 100), (.25, 60), (2.0, 92), (2.25, 58), (3.0, 78), (3.25, 92))]
+    H = [(3.5, 'D', 'min'), (5, 'A#', 'maj'), (6.5, 'C', 'maj'), (8, 'G', 'min'), (9.5, 'D', 'min'), (10.5, 'A#', 'maj'), (11.25, 'A', 'maj')]
+    for i, (t, r_, q) in enumerate(H):
+        L = (H[i + 1][0] if i < len(H) - 1 else 12) - t; c = ch(r_, q, 3); c = [x + 12 if x < 55 else x for x in c]; b0 = m(f'{r_}2') - (12 if r_ in ('A#', 'A', 'G') else 0); low += [(t, L, b0, 100), (t, L, b0 + 12, 74)]; big = t >= 8
+        pat = [0, 0, 1, 0, 2, 0, 1, 0]
+        for k in range(int(round(L / .125))):
+            if k % 4 == 3 and not big: continue
+            ost.append((t + .125 * k, .1, c[pat[k % 8]] + (12 if big and k % 2 == 0 else 0), 96 if k % 4 == 0 else 74))
+        hrn += sec(t, L, c, 70 if not big else 58); big and chr_.extend(sec(t, L, [x + 12 for x in c], 78))
+    for k in range(17): t = 3.5 + .5 * k; tai += [(t, .3, 41 if k % 2 == 0 else 43, 106 if k % 2 == 0 else 84), (t + .25, .2, 45, 62)] + ([(t + .375, .2, 45, 70)] if k % 4 == 3 else [])
+    tb += [(t, d, p, v) for t, d, p, v in ((3.5, 1.0, 'D4', 96), (4.5, .5, 'A3', 88), (5.0, 1.0, 'F4', 98), (6.0, .5, 'D4', 90), (6.5, 1.4, 'G4', 102))]
+    ney += [(t, d, p, v) for t, d, p, v in ((8.0, .75, 'D5', 92), (8.75, .25, 'E5', 82), (9.0, .5, 'F5', 92), (9.5, .75, 'E5', 94), (10.25, .25, 'D5', 84), (10.5, .5, 'F5', 94), (11.0, .25, 'E5', 86), (11.25, .75, 'C#5', 96))]
+    # stoop
+    trm += [(12 + .25 * k, .27, p, 66 + 5 * k) for k, p in enumerate(['A5', 'G5', 'F5', 'E5', 'D5', 'C5', 'A#4', 'A4', 'G4'])] + [(12 + .25 * k, .27, m(p) - 12, 62 + 5 * k) for k, p in enumerate(['A5', 'G5', 'F5', 'E5', 'D5', 'C5', 'A#4', 'A4', 'G4'])]; low += [(12, 2.3, 'A1', 100)]
+    tai += [(12 + .25 * k, .2, 43, 58 + 5 * k) for k in range(5)] + [(13.25 + .125 * k, .1, 43, 74 + 5 * k) for k in range(8)]
+    # landing, the look
+    low += [(15.5, 2.95, 'D1', 116), (15.5, 2.95, 'D2', 104)]; hrn += sec(15.5, 2.2, ['D3', 'A3', 'D4', 'F4'], 100); tai += [(15.5, .8, 41, 124), (15.5, .8, 35, 118), (15.5, 2.5, 49, 88), (17.0, .3, 41, 70), (17.25, .3, 43, 60)]; chr_ += sec(16.0, 2.4, ['D4', 'F4', 'A4'], 60)
+    harp += [(16.5 + .25 * k, .8, p, 74) for k, p in enumerate(['D4', 'F4', 'A4', 'D5', 'F5', 'E5', 'D5', 'A4'])]
+    for i, (t, r_, q) in enumerate(((18.5, 'A#', 'maj'), (19.5, 'C', 'maj'))): c = ch(r_, q, 4); trm += sec(t, 1.0, c, 74 + 12 * i); low += [(t, 1, m(f'{r_}2') - 12 * (r_ == 'A#'), 100)]; ost += [(t + .125 * k, .1, c[[0, 1, 2, 1][k % 4]], 74 + 3 * k + 10 * i) for k in range(8)]; tai += [(t + .25 * k, .2, 43, 66 + 6 * k + 14 * i) for k in range(4)]
+    # the signal lands: D major
+    G_ = [(20.5, 'D', 'maj'), (21.5, 'A', 'maj'), (22.5, 'D', 'maj'), (23.5, 'G', 'maj'), (24.5, 'A', 'sus'), (25.0, 'A', 'maj'), (25.5, 'D', 'maj')]
+    for i, (t, r_, q) in enumerate(G_):
+        L = (G_[i + 1][0] if i < len(G_) - 1 else 27.6) - t; c = [x + 12 if x < 55 else x for x in ch(r_, q, 3)]; b0 = m(f'{r_}2') - (12 if r_ in 'AG' else 0); low += [(t, L, b0, 108), (t, L, b0 - 12 if b0 > 36 else b0, 90)]; hrn += sec(t, L, c, 96); chr_ += sec(t, L, [x + 12 for x in c], 84); trm += sec(t, L, [x + 12 for x in c], 66)
+        if t < 25.5: ost += [(t + .125 * k, .1, c[[0, 1, 2, 1][k % 4]] + 12, 84 if k % 4 == 0 else 66) for k in range(int(round(L / .125)))]; tai += [(t + .5 * k, .3, 41 if k % 2 == 0 else 43, 104) for k in range(max(1, int(L / .5)))]
+    tb += [(t, d, p, v) for t, d, p, v in ((20.5, .75, 'A4', 104), (21.25, .25, 'F#4', 92), (21.5, 1, 'E4', 98), (22.5, .75, 'A4', 104), (23.25, .25, 'B4', 98), (23.5, .5, 'D5', 108), (24, .5, 'B4', 98), (24.5, 1.0, 'A4', 104), (25.5, 1.9, 'D5', 108))]
+    tai += [(20.5, .8, 35, 120), (20.5, 2, 49, 100), (22.5, 2, 49, 84), (25.5, .8, 35, 118), (25.5, .8, 41, 118), (25.5, 2, 49, 96)]; harp += [(22.7 + .125 * k, 1, p, 70) for k, p in enumerate(['D4', 'F#4', 'A4', 'D5', 'F#5', 'A5', 'D6'])]
+    A = plays({'ost': dict(prog=48, notes=ost), 'low': dict(prog=43, notes=low), 'hrn': dict(prog=60, notes=hrn), 'chr': dict(prog=52, notes=chr_), 'ney': dict(prog=77, notes=ney), 'tai': dict(prog=0, notes=tai, drums=True), 'trm': dict(prog=44, notes=trm), 'harp': dict(prog=46, notes=harp), 'tb': dict(prog=57, notes=tb)})
+    for k, r, w, db in (('ost', 1.8, .2, 4), ('low', 2, .16, 5), ('hrn', 3, .3, 1), ('chr', 3.4, .36, 1), ('ney', 3, .34, 6), ('tai', 2.4, .24, 7), ('trm', 2.4, .26, 2), ('harp', 2.8, .3, 6), ('tb', 2.8, .28, 3)): mu.add(reverb(A[k], r, w), db=db)
+    for t, v in ((0, -9), (3.5, -6), (8, -9), (15.5, -3), (20.5, -5), (25.5, -7)): fx.add(sub(68, 32, .9, 5), t, v)
+    # air, wings, claws, beam
+    n_ = int(22.6 * SR); w = filt(noise(22.6), 250, 1400)[:n_] * np.interp(np.arange(n_) / SR, [0, 1.6, 3.4, 5, 8, 10, 12, 13.8, 14.45, 14.6, 15.6, 18.5, 22, 22.6], [.25, .5, .3, .55, .45, .6, .7, 1.7, 1.9, .45, .3, .35, .3, 0]); fx.add(w * .8, 0, -17)
+    def wing(t, d=.24, db=-11): fx.add(filt(noise(d), 110, 1300) * np.sin(np.linspace(0, np.pi, int(d * SR))) ** 1.4 * 1.2, t, db)
+    for t in (3.95, 4.55, 8.0 + .15, 8.72, 22.75, 23.3): wing(t, .26, -10)
+    for t in (14.55, 14.87, 15.19): wing(t, .22, -6)
+    fx.add(whoosh(2.3, 300, 6500, .85), 12.1, -9); fx.add(clunk(310, .35), 15.5, -7); fx.add(thud(.25, 55, 900), 15.5, -8); fx.add(scratch(.12) if False else click(1700, .02, .5), 15.62, -13)
+    fx.add(beam(.95), 19.5, -7); fx.add(ping(1175, 1.4), 20.5, -8); fx.add(ping(1760, 1.2), 20.62, -11); fx.add(whoosh(1.4, 200, 2500, .55), 22.5, -13)
+    for t, f in ((24.0, 1175), (24.5, 1480), (24.75, 1760)): fx.add(ping(f, 1.0), t, -15)
+    return gate(mu.b, [(0, 1.15), (3.4, 1.15), (3.5, 1), (12, 1.05), (14.36, 1.1), (14.46, .12), (15.42, .12), (15.5, 1.1), (31, 1)]) * 1.6, fx.b
 if __name__ == '__main__':
     n = sys.argv[1]; M, F = globals()[n](); print('music', round(ms(M[:int(28 * SR)]), 1), 'fx', round(ms(F[:int(28 * SR)]), 1), 'peaks', round(float(np.abs(M).max()), 2), round(float(np.abs(F).max()), 2)); master(n, M, F, *(sys.argv[2:4] if len(sys.argv) > 3 else (None, None)))

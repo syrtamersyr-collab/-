@@ -20,6 +20,7 @@ class Fig:
     def person(s, pel, chest, head, look, hands, feet, ek=(V(0, -1, -.4),) * 2, kk=(V(0, 0, 1),) * 2, right=None, toes=None, palm=None, female=False, sleeve=True, thick=1.0, hair='short', shorts=False):
         up = un(chest - pel); R = un(right if right is not None else V(1, 0, 0)); R = un(R - (R @ up) * up); F = np.cross(R, up); a = s.add; w = thick
         nk = chest + up * .19
+        s.hem = (pel - up * .035, up); a(lambda P: ell(P, (pel + chest) / 2 + F * .01, V(.15, .2, .125) * w, np.stack([R, up, F], 1)), .05, 1) # belly filler; the hem is a clean plane
         for sg in (-1, 1): a(lambda P, sg=sg: cone(P, pel + R * .062 * sg + up * .02, chest + R * .085 * sg, .115 * w, .118 * w), .06, 1)
         a(lambda P: ell(P, pel + up * .0 - F * .03, V(.165, .12, .125) * w, np.stack([R, up, F], 1)), .06, 2)
         a(lambda P: ell(P, chest + up * .03 + F * .015, V(.175, .16, .115) * w, np.stack([R, up, F], 1)), .05, 1)
@@ -55,7 +56,8 @@ class Fig:
         for x in range(0, n[0], 8): g = np.stack(np.meshgrid(ax[0][x:x + 8], ax[1], ax[2], indexing='ij'), -1); F[x:x + 8] = field(g)
         v, f, _, _ = marching_cubes(F, 0, spacing=(res,) * 3); v = v + lo; e = res * .5; N = np.stack([field(v + V(*np.eye(3)[i]) * e) - field(v - V(*np.eye(3)[i]) * e) for i in range(3)], 1); N /= np.linalg.norm(N, axis=1, keepdims=True) + 1e-9
         # winding outwards
-        fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); fl = (fn * N[f[:, 0]]).sum(1) < 0; f[fl] = f[fl][:, ::-1]; return v.astype('<f4'), N.astype('<f4'), field(v, True)[1], f.astype('<u4')
+        fn = np.cross(v[f[:, 1]] - v[f[:, 0]], v[f[:, 2]] - v[f[:, 0]]); fl = (fn * N[f[:, 0]]).sum(1) < 0; f[fl] = f[fl][:, ::-1]; p = field(v, True)[1]; q = v - s.hem[0]; hh = q @ s.hem[1]; near = np.linalg.norm(q, axis=1) < .26; p[near & (p == 2) & (hh > 0)] = 1; p[near & (p == 1) & (hh <= 0)] = 2
+        return v.astype('<f4'), N.astype('<f4'), p, f.astype('<u4')
 O = lambda x, y, z: V(x, y, z)
 def raise_(): # phone as high as it goes, on tiptoe
     return Fig().person(O(0, .99, 0), O(.03, 1.33, .03), O(.05, 1.645, .06), O(.35, .85, .6), [O(-.30, .98, .10), O(.33, 2.02, .16)], [O(-.1, .10, -.05), O(.12, .16, .06)], ek=(O(-1, 0, -.6), O(1, -.2, -.3)), toes=[O(-.2, -.25, 1), O(.15, -.7, 1)], palm=[None, O(.15, 1, .1)]).phone(1, O(-.3, -.25, .9)), (-.5, 0, -.35), (.7, 2.4, .5)
@@ -87,7 +89,7 @@ def cheer(): return Fig().person(O(0, .97, 0), O(0, 1.31, .0), O(0, 1.62, .03), 
 def ohno(): return Fig().person(O(0, .97, 0), O(0, 1.30, -.04), O(0, 1.60, -.06), O(0, .15, 1), [O(-.12, 1.71, -.05), O(.12, 1.71, -.05)], [O(-.12, .08, 0), O(.12, .08, .02)], ek=(O(-1, .2, .2), O(1, .2, .2)), palm=[O(.8, .25, -.1), O(-.8, .25, -.1)]), (-.6, 0, -.35), (.6, 1.95, .35)
 def ref(): return Fig().person(O(0, .97, 0), O(0, 1.31, -.02), O(0, 1.61, .0), O(0, .1, 1), [O(-.42, 1.98, .10), O(.42, 1.98, .10)], [O(-.12, .08, 0), O(.12, .08, .02)], ek=(O(-1, -.3, .2), O(1, -.3, .2)), palm=[O(0, 1, .1), O(0, 1, .1)]), (-.65, 0, -.3), (.65, 2.2, .4)
 def mum(): return Fig().person(O(0, .92, 0), O(0, 1.23, .02), O(0, 1.52, .04), O(0, .1, 1), [O(-.09, 1.40, .17), O(.09, 1.40, .17)], [O(-.09, .08, 0), O(.09, .08, .02)], ek=(O(-1, -.6, .3), O(1, -.6, .3)), palm=[O(.4, .9, -.1), O(-.4, .9, -.1)], female=True, hair='scarf'), (-.5, 0, -.35), (.5, 1.8, .4)
-ALL = dict(raise_=.0095, chair=.0105, thinker=.0095, window=.0105, relax=.010, striker=.0095, keeper=.0095, cheer=.0075, ohno=.0075, ref=.013, mum=.0085)
+ALL = dict(raise_=.0095, chair=.0055, thinker=.0055, window=.0055, relax=.0065, striker=.0095, keeper=.0095, cheer=.0065, ohno=.0075, ref=.013, mum=.0085)
 def make(n):
     f, lo, hi = globals()[n](); v, N, p, i = f.mesh(ALL[n], lo, hi); d = pathlib.Path('media/figures'); d.mkdir(parents=True, exist_ok=True); p = np.pad(p, (0, -len(p) % 4))
     with open(d / f'{n.strip("_")}.bin', 'wb') as o: o.write(np.array([len(v), i.size], '<u4').tobytes() + v.tobytes() + N.tobytes() + p.astype('u1').tobytes() + i.tobytes())
