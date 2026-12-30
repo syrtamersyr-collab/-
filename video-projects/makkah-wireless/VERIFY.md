@@ -1,3 +1,10 @@
+# VERIFY — Homs pop-up book (renders/five/makkah_book.mp4)
+
+- 1080×1920, 30 fps, 28.0 s. Cover asks «شو أحلى مكان بحمص؟», pages: the new clock tower, Khalid ibn al-Walid mosque, old Homs lanes, then the answer: your home with the Makkah dish. Prompt: src/book/PROMPT.md.
+- src/five/book.js. Each scene is sheared with the opening angle between wall page and floor page, so it folds like a real pop-up.
+- The clock and the mosque are drawn from photos the client sent (media/homs, reference only, not in the video; one carries a photographer's name). Both minarets stand on the same side of the mosque, as in the photo. The lane is a generic old-Homs lane, not a named place.
+- Score: book() in scripts/five_music.py, a waltz in D. No Higgsfield credits. Sound is measured, not checked by ear.
+
 # VERIFY — the dot (renders/five/makkah_dot.mp4)
 
 - 1080×1920, 30 fps, 28.0 s, 840 frames. Idea: a word without dots («فيك تقراها؟») → the dots make it «بنت», «نبت», «بيت» → a word with an empty place («شو ناقصها؟») → the Makkah dish is the dot: «نت». Prompt: src/dot/PROMPT.md.
@@ -6,6 +13,7 @@
 - The mast ends below the logo. The tower stays out of frame while the word is read, so it cannot be taken for an alef.
 - End screen: flip-dot wall. Digits are 5×7 dots, English numerals.
 - No Higgsfield credits, no speed promises. 3D design, not footage of Homs. Sound is measured, not checked by ear.
+- Finished files: 840 frames, 28.0 s, -14.0 LUFS, peaks -3.7/-3.2 dBFS. Delivered.
 
 # VERIFY — five reels (renders/five/makkah_{domino,circle,tick,letter,vault}.mp4)
 

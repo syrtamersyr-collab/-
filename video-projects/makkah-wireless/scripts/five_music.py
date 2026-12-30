@@ -220,5 +220,33 @@ def dot(): # 120 BPM, C major -> A minor at night -> C major; every dot that lan
     for t, a in ((0, -4), (1, -9), (2, -9)): fx.add(sub(88, 44, .7, 8), t, a - 4)
     mar_ = play(12, [(0, .5, 'C4', 104), (0, .5, 'G4', 96), (1, .5, 'C4', 84), (1.5, .4, 'G4', 80)]); mu.add(reverb(mar_, 1.4, .2), db=4)
     return gate(mu.b, [(0, 1.45), (2.2, 1.35), (2.5, 1), (12.45, 1), (12.7, .8), (15.9, .9), (15.97, 0), (15.995, 0), (16, 1), (31, 1)]) * 1.9, fx.b
+def rustle(d=.9, hi=7000): n = int(d * SR); t = np.arange(n) / n; w = np.interp(t, np.linspace(0, 1, 24), .3 + .7 * rs.rand(24)); return filt(noise(d)[:n], 500, hi) * np.sin(np.pi * t) ** .8 * w * 1.1
+def book(): # a waltz in D, 3/4 at 120: one page per phrase
+    fx = Bus(); mu = Bus(); b = .5; box, qan, gtr, flu, st, vln, bas, hn, chx, tim, dr, clr = ([] for _ in range(12))
+    bars = [('D3', ['F#3', 'A3', 'D4']), ('B2', ['F#3', 'B3', 'D4']), ('G2', ['G3', 'B3', 'D4']), ('A2', ['G3', 'C#4', 'E4']), ('D3', ['F#3', 'A3', 'D4']), ('F#2', ['F#3', 'A3', 'C#4']), ('G2', ['G3', 'B3', 'D4']), ('A2', ['A3', 'C#4', 'E4']), ('B2', ['F#3', 'B3', 'D4']), ('E2', ['G3', 'B3', 'E4']), ('A2', ['G3', 'C#4', 'E4']), ('A2', ['A3', 'C#4', 'G4']), ('D3', ['F#3', 'A3', 'D4', 'F#4']), ('G2', ['G3', 'B3', 'D4', 'G4']), ('A2', ['A3', 'C#4', 'E4', 'A4']), ('D3', ['F#3', 'A3', 'D4', 'A4']), ('G2', ['G3', 'B3', 'E4', 'G4']), ('D3', ['F#3', 'A3', 'D4', 'A4'])]
+    for i, (r_, n) in enumerate(bars):
+        t = i * 1.5; big = i in (12, 13, 14, 15, 16, 17); v = 60 if i < 1 else 74 if not big else 86
+        if i < 17: gtr += [(t, 1.3, r_, v + 14)] + [(t + k * b, .4, p, v - 8) for k in (1, 2) for p in n[-3:]]; bas += [(t, 1.2, m(r_) - (12 if m(r_) > 45 else 0), v + 14)]
+        if i: st += stack(t, 1.54 if i < 17 else 2.2, n, 52 + 3 * min(i, 9) if not big else 92)
+        if big: hn += stack(t, 1.5 if i < 17 else 2.2, n[1:3], 84); chx += stack(t, 1.5 if i < 17 else 2.2, n[1:], 72); dr += [(t, .1, 36, 78)] + [(t + k * b, .1, 42, 40) for k in (1, 2)]
+        elif i > 0: dr += [(t + k * b, .05, 70, 40) for k in (0, 1, 2)]
+    # music box asks the question, qanun answers for each place
+    box += [(t, .7, p, 88) for t, p in [(0, 'A5'), (.5, 'F#5'), (1, 'A5'), (1.5, 'D6'), (2, 'C#6'), (2.5, 'B5'), (3, 'B5'), (3.5, 'G5'), (4, 'B5'), (4.5, 'E6'), (5, 'D6'), (5.5, 'C#6')]]
+    q = [(6, .5, 'D5'), (6.5, .25, 'E5'), (6.75, .25, 'F#5'), (7, .5, 'A5'), (7.5, 1, 'C#6'), (8.5, .5, 'A5'), (9, .75, 'B5'), (9.75, .25, 'A5'), (10, .5, 'G5'), (10.5, 1, 'A5'), (11.5, .5, 'E5'), (12, .75, 'F#5'), (12.75, .25, 'G5'), (13, .5, 'F#5'), (13.5, .75, 'E5'), (14.25, .25, 'F#5'), (14.5, .5, 'G5'), (15, 1, 'A5'), (16, .5, 'C#6'), (16.5, .5, 'E6'), (17, .5, 'C#6'), (17.5, .5, 'E6')]
+    qan += [(t, d + .2, p, 94) for t, d, p in q if t < 6 or t >= 12] + [(t + .12, .2, p, 52) for t, d, p in q if t >= 12 and d >= .5]; flu += [(t, d, p, 90) for t, d, p in q if t < 12]
+    vln += [(18, 1, 'F#6', 104), (19, .5, 'E6', 98), (19.5, 1, 'D6', 102), (20.5, .5, 'G6', 104), (21, 1, 'E6', 102), (22, .5, 'C#6', 98), (22.5, 1, 'A6', 108), (23.5, .5, 'F#6', 100), (24, .75, 'G6', 104), (24.75, .25, 'F#6', 98), (25, .5, 'E6', 100), (25.5, 2.1, 'D6', 108)]; box += [(25.5 + k * .125, .9, p, 78) for k, p in enumerate(['D5', 'F#5', 'A5', 'D6', 'F#6', 'A6', 'D7'])]
+    tim += [(18, 1.2, 'D2', 108), (22.5, 1.2, 'D2', 112), (25.5, 1.6, 'D2', 114)] + [(17.4 + .075 * i, .1, 'A2', 40 + 7 * i) for i in range(8)] + [(21.9 + .075 * i, .1, 'A2', 44 + 7 * i) for i in range(8)]; dr += [(18, 1, 49, 82), (22.5, 1, 49, 92), (25.5, 1.4, 49, 84)]
+    A = plays({'box': dict(prog=10, notes=box), 'qan': dict(prog=15, notes=qan), 'gtr': dict(prog=24, notes=gtr), 'flu': dict(prog=73, notes=flu), 'st': dict(prog=48, notes=st), 'vln': dict(prog=48, notes=[(t, d + .03, p, v) for t, d, p, v in vln]), 'bas': dict(prog=32, notes=bas), 'hn': dict(prog=60, notes=hn), 'chx': dict(prog=52, notes=chx), 'tim': dict(prog=47, notes=tim), 'dr': dict(prog=0, notes=dr, drums=True)})
+    for k, r, w, db in (('box', 2.4, .3, 5), ('qan', 1.8, .22, 4), ('gtr', 1.6, .18, 5), ('flu', 2.4, .28, 1), ('st', 3, .32, 2), ('vln', 3, .32, 1), ('bas', 1, .08, 4), ('hn', 3, .34, 0), ('chx', 3.4, .4, 0), ('tim', 2.6, .3, 1), ('dr', 1.2, .15, 0)): mu.add(reverb(A[k], r, w), db=db)
+    for a, e in [(1.0, 2.25), (6.5, 7.5), (11, 12), (15.5, 16.5), (21.5, 22.5)]:
+        fx.add(rustle(e - a, 6000), a, -9); fx.add(whoosh(e - a, 200, 2500, .7), a, -14); fx.add(thud(.35, 60, 700), e - .02, -10); fx.add(filt(noise(.08), 1200, 6000) * np.exp(-T(.08) * 60), e, -12)
+        for i in range(9): fx.add(filt(noise(.04), 1500, 7000) * np.exp(-T(.04) * 90), a + (e - a) * (.35 + .6 * rs.rand()), -15, pan=rs.rand() - .5)
+    for i in range(26): fx.add(click(2100 + 300 * (i % 2), .01, .4), 2.1 + 1.8 * (i / 26) ** 1.5, -17)
+    fx.add(ping(1175, 1.4), 4.0, -15); fx.add(ping(1175, 1.4), 4.5, -17)
+    for t in (7.85, 7.92, 12.35, 12.42, 12.49): fx.add(click(1500, .012, .5), t, -13)
+    fx.add(whoosh(.5, 300, 3500, .8), 17.4, -12); fx.add(clunk(230, .3), 18.0, -9); fx.add(beam(1.0), 19.5, -9); fx.add(ping(1175, 1.3), 20.5, -10); fx.add(ping(1760, 1.1), 20.62, -13)
+    for t in (20.55, 20.6, 20.75, 20.9, 21.0): fx.add(click(1300, .014, .6), t, -13)
+    fx.add(sub(80, 36, 1.3, 6), 22.5, -9); fx.add(sub(80, 36, 1.4, 6), 25.5, -10)
+    return gate(mu.b, [(0, 1.35), (2, 1.2), (4, 1), (31, 1)]) * 1.9, fx.b
 if __name__ == '__main__':
     n = sys.argv[1]; M, F = globals()[n](); print('music', round(ms(M[:int(28 * SR)]), 1), 'fx', round(ms(F[:int(28 * SR)]), 1), 'peaks', round(float(np.abs(M).max()), 2), round(float(np.abs(F).max()), 2)); master(n, M, F, *(sys.argv[2:4] if len(sys.argv) > 3 else (None, None)))

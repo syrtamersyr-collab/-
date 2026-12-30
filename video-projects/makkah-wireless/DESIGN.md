@@ -59,3 +59,4 @@ Text inside x 90–930, y 200–1600. Never over the dish sticker, logo or phone
 | letter | letterhead on the back of the letter |
 | vault | combination wheels under a brass logo plate |
 | dot | flip-dot wall: the logo is on one giant disc, phone numbers made of flipping dots |
+| book | last page of a pop-up book: logo on an arched card, numbers on stepped paper cards |
