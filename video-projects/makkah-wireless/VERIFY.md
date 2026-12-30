@@ -1,3 +1,13 @@
+# VERIFY — the elevator (renders/five/makkah_lift.mp4)
+
+- 1080×1920, 30 fps, 28.0 s, 840 frames, h264 High yuv420p + AAC. Full file -13.7 LUFS, peak -4.5 dBFS; light file -13.8 LUFS, peak -4.4 dBFS. Prompt: src/lift/PROMPT.md.
+- The first render was not delivered: people had jagged shirt hems and hair. Figures rebuilt at a finer resolution (scripts/figures.py) and the whole film re-rendered. Reviewed by eye on sampled frames and four people frames at larger size.
+- Signal goes from the rooftop dish to the tower. No Higgsfield credits. Score is measured, not checked by ear.
+
+# VERIFY — the network, football (renders/five/makkah_net.mp4)
+
+- 1080×1920, 28.0 s, 840 frames, -13.7 LUFS, peak -2.8 dBFS. Prompt: src/net/PROMPT.md. Score is measured, not checked by ear.
+
 # VERIFY — Homs pop-up book (renders/five/makkah_book.mp4)
 
 - 1080×1920, 30 fps, 28.0 s. Cover asks «شو أحلى مكان بحمص؟», pages: the new clock tower, Khalid ibn al-Walid mosque, old Homs lanes, then the answer: your home with the Makkah dish. Prompt: src/book/PROMPT.md.
