@@ -1,3 +1,11 @@
+# VERIFY — the falcon (renders/five/makkah_falcon.mp4)
+
+- 1080×1920, 30 fps, 28.0 s, 840 frames, h264 High yuv420p + AAC, -13.8 LUFS. Peak: full -3.3, light -3.0 dBFS. Both files decode without errors. Prompt: src/falcon/PROMPT.md.
+- Landmarks: only the client's two photos (clock, Khalid ibn al-Walid mosque), cleaned and enlarged, with the sky extended above them and the telecom tower sharpened. Neither carries a photographer's mark; whether the client holds the rights is not confirmed.
+- Falcon and moon: real footage and photos from the free Adobe Stock collection. The bird in flight is a still photo moved and bent in code, not flight footage. The dish is our 3D model with the client's logo.
+- Fixed after the first full render: the head touched the opening caption; a grey ghost behind the head during the fast turn at 2.5 s (interpolated mattes). The fast turns were cut frame by frame and re-rendered, then reviewed again in the encoded file.
+- Reviewed by eye on sampled frames of the whole film, not in continuous playback. Score is measured, not checked by ear. No new Higgsfield credits.
+
 # VERIFY — the elevator (renders/five/makkah_lift.mp4)
 
 - 1080×1920, 30 fps, 28.0 s, 840 frames, h264 High yuv420p + AAC. Full file -13.7 LUFS, peak -4.5 dBFS; light file -13.8 LUFS, peak -4.4 dBFS. Prompt: src/lift/PROMPT.md.
