@@ -4,6 +4,7 @@
 - src/five/book.js. Each scene is sheared with the opening angle between wall page and floor page, so it folds like a real pop-up.
 - The clock and the mosque are drawn from photos the client sent (media/homs, reference only, not in the video; one carries a photographer's name). Both minarets stand on the same side of the mosque, as in the photo. The lane is a generic old-Homs lane, not a named place.
 - Score: book() in scripts/five_music.py, a waltz in D. No Higgsfield credits. Sound is measured, not checked by ear.
+- Measured: full and light files 840 frames, 28.0 s, h264 High yuv420p + AAC, -13.8 LUFS, peak -4.6 dBFS, both decode without errors. Reviewed by eye on sampled frames. End page pulled back so numbers and address stay inside x 90-930; frames 621-839 re-rendered.
 
 # VERIFY — the dot (renders/five/makkah_dot.mp4)
 
