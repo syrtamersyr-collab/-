@@ -50,3 +50,7 @@ if stage == 'time':
                 if q.exists(): continue
                 s = min(96, pch(K, i / 30)); k = int(np.floor(s)); u = s - k; g = lambda j: cv2.imread(str(S / f'{c}_u/{j:03d}.png')); x = g(k) if u < .02 else g(k + 1) if u > .98 else mid(g(k), g(k + 1), u); cv2.imwrite(str(q), x, [1, 95]); n += 1
         print(c, n, 'film frames', round(time.time() - t0), 's', flush=True)
+if stage == 'shirt': # after time: take the invented sponsor and crest marks off the scorer's shirt (net 507-560)
+    import cv2
+    for i in range(507, 561):
+        p = f'media/hf3/seq/net/f_{i:04d}.jpg'; im = cv2.imread(p); x0, x1, y0, y1 = 298, 350, 975, 1018; r = im[y0 - 20:y1 + 20, x0 - 20:x1 + 20]; L = cv2.cvtColor(r, cv2.COLOR_BGR2GRAY); base = cv2.morphologyEx(L, cv2.MORPH_CLOSE, np.ones((25, 25), np.uint8)); m = ((base.astype(int) - L) > 7).astype(np.uint8); k = np.zeros_like(m); k[20:-20, 20:-20] = 1; m = cv2.dilate(m * k, np.ones((5, 5), np.uint8)); f = cv2.inpaint(r, m, 5, cv2.INPAINT_TELEA); s = cv2.GaussianBlur(f, (0, 0), 3); a = cv2.GaussianBlur(cv2.dilate(m, np.ones((3, 3), np.uint8)).astype(np.float32), (0, 0), 1.5)[..., None]; g = np.random.default_rng(i).normal(0, 1.2, r.shape[:2])[..., None]; im[y0 - 20:y1 + 20, x0 - 20:x1 + 20] = np.clip(r * (1 - a) + (s + g) * a, 0, 255).astype(np.uint8); cv2.imwrite(p, im, [cv2.IMWRITE_JPEG_QUALITY, 96])
