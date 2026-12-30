@@ -306,5 +306,38 @@ def maze(): # 120 BPM: tiptoe in A minor between the hedges, then the view opens
         fx.add(thud(.25, 80, 1100), t, -10)
         for k in range(5): fx.add(click(3200 + 500 * rs.rand(), .02, .7), t + .03 * k + .02 * rs.rand(), -16 - k)
     return gate(mu.b, [(0, 1.1), (10.9, 1.15), (12, 1.05), (16.4, 1.12), (31, 1.12)]) * 1.8, fx.b
+def lift(): # 120 BPM elevator bossa in F: the tune stops at every floor, one step higher each time; on the roof it becomes a big band
+    fx = Bus(); mu = Bus(); gtr, bas, vib, flu, shk, dr, br, st, pno, tpt, tim = ([] for _ in range(11)); B = .5
+    prog = [(0, 'F', 'maj7'), (2, 'D', 'min7'), (4, 'G', 'min7'), (5, 'C', 'dom'), (6, 'G', 'maj7'), (8, 'A', 'min7'), (9, 'D', 'dom'), (10, 'A', 'maj7'), (12, 'E', 'dom')]
+    for i, (t, r_, q) in enumerate(prog):
+        L = (prog[i + 1][0] - t) if i < len(prog) - 1 else 1.1; c = ch(r_, q, 3); c = [x + 12 if x < 54 else x for x in c]; b0 = m(f'{r_}2') - (12 if r_ in 'GAB' else 0)
+        for k in range(int(round(L / .25))):
+            a = k % 8
+            if a in (0, 3, 4, 6): gtr += [(t + .25 * k, .2, p, 74 if a in (0, 4) else 62) for p in c[-3:]]
+            if a in (0, 3, 4, 7): bas.append((t + .25 * k, .24, b0 if a in (0, 7) else b0 + 7, 98))
+            shk.append((t + .25 * k, .05, 70, 50 if k % 2 == 0 else 34))
+            if a in (0, 3, 6): shk.append((t + .25 * k, .05, 37, 58))
+    M0 = [(.0, .5, 'C5'), (.5, .25, 'A4'), (.75, .5, 'C5'), (1.25, .75, 'E5'), (2, .5, 'D5'), (2.5, .25, 'C5'), (2.75, .5, 'D5'), (3.25, .75, 'F5'), (4, .25, 'G5'), (4.25, .25, 'F5'), (4.5, .5, 'D5'), (5, .25, 'E5'), (5.25, .25, 'G5'), (5.5, .5, 'A#5')]
+    vib += [(t, d, p, 92) for t, d, p in M0] + [(6 + t, d, m(p) + 2, 94) for t, d, p in M0 if t < 4] + [(10 + t, d, m(p) + 4, 96) for t, d, p in M0 if t < 2]; flu += [(6 + t, d, m(p) + 14, 62) for t, d, p in M0 if t < 4] + [(10 + t, d, m(p) + 16, 66) for t, d, p in M0 if t < 2]
+    vib += [(12 + .125 * k, .3, p, 72 + 3 * k) for k, p in enumerate(['E4', 'G#4', 'B4', 'D5', 'E5', 'G#5', 'B5', 'D6'])]
+    H = [(13.5, 'A', 'maj'), (14.5, 'D', 'maj'), (15.5, 'E', 'maj'), (16.5, 'A', 'maj'), (17.5, 'F#', 'min'), (18.5, 'D', 'maj'), (19.5, 'E', 'maj'), (20.5, 'E', 'dom'), (21.5, 'A', 'maj'), (22.5, 'F#', 'min'), (23.5, 'D', 'maj'), (24.5, 'E', 'maj'), (25.5, 'D', 'maj'), (26.5, 'A', 'maj')]
+    for i, (t, r_, q) in enumerate(H):
+        L = 1.0 if i < len(H) - 1 else 1.4; c = [x + 12 if x < 55 else x for x in ch(r_, q, 3)]; b0 = m(f'{r_}2') - (12 if r_ in ('A', 'F#') else 0); full = t >= 16.5; st += stack(t, L + .03, [x + 12 for x in c[:3]], 78 if full else 60)
+        w = [b0, b0 + 4 if q != 'min' else b0 + 3, b0 + 7, b0 + 9 if q != 'min' else b0 + 10]; bas += [(t + .25 * k, .23, w[k], 104) for k in range(4)] if L == 1 else [(t, 1.3, b0, 110)]
+        if full: br += [(t, .22, p, 104) for p in c] + ([(t + .375, .12, p, 92) for p in c] + [(t + .75, .2, p, 98) for p in c] if L == 1 else [(t, 1.3, p, 104) for p in c])
+        if L == 1: pno += [(t + a, .18, p + 12, 74) for a in (.25, .625) for p in c]; dr += [(t, .1, 36, 104), (t + .5, .1, 36, 96), (t + .25, .1, 38, 88), (t + .75, .1, 38, 92)] + [(t + x, .05, 51, 62 if x in (0, .5) else 48) for x in (0, .25, .4167, .5, .75, .9167)]
+    tpt += [(t, d, p, v) for t, d, p, v in [(13.5, .5, 'E5', 88), (14, .5, 'C#5', 84), (14.5, .75, 'F#5', 92), (15.25, .25, 'A5', 90), (15.5, .95, 'B5', 98), (16.5, .5, 'C#6', 108), (17, .25, 'A5', 98), (17.25, .25, 'C#6', 100), (17.5, .5, 'A5', 102), (18, .5, 'F#5', 98), (18.5, .5, 'F#5', 100), (19, .25, 'A5', 100), (19.25, .25, 'D6', 104), (19.5, .75, 'B5', 104), (20.25, .25, 'G#5', 96), (20.5, .9, 'E6', 110), (21.5, .5, 'C#6', 108), (22, .5, 'A5', 100), (22.5, .5, 'F#5', 98), (23, .5, 'C#6', 104), (23.5, .5, 'D6', 106), (24, .5, 'A5', 100), (24.5, .5, 'B5', 104), (25, .5, 'G#5', 100), (25.5, .5, 'F#5', 102), (26, .5, 'A5', 104), (26.5, 1.4, 'A5', 108)]]
+    dr += [(13.5, 1, 49, 80), (16.5, 1.2, 49, 100), (21.5, 1, 49, 94), (26.5, 1.3, 49, 100)] + [(16.0 + .0625 * i, .05, 38, 46 + 6 * i) for i in range(8)] + [(21.0 + .0625 * i, .05, 38, 46 + 6 * i) for i in range(8)]; vib += [(16.5 + .083 * k, .8, p, 80) for k, p in enumerate(['A5', 'C#6', 'E6', 'A6'])] + [(26.5 + .083 * k, .9, p, 80) for k, p in enumerate(['A5', 'C#6', 'E6', 'A6'])]
+    A = plays({'gtr': dict(prog=24, notes=gtr), 'bas': dict(prog=32, notes=bas), 'vib': dict(prog=11, notes=vib), 'flu': dict(prog=73, notes=flu), 'shk': dict(prog=0, notes=shk, drums=True), 'dr': dict(prog=0, notes=dr, drums=True), 'br': dict(prog=61, notes=br), 'st': dict(prog=48, notes=st), 'pno': dict(prog=0, notes=pno), 'tpt': dict(prog=56, notes=tpt)})
+    for k, r, w, db in (('gtr', 1.4, .16, 7), ('bas', 1, .06, 6), ('vib', 2.2, .24, 6), ('flu', 2.2, .26, 3), ('shk', 1, .1, 3), ('dr', 1.3, .14, 3), ('br', 1.8, .22, 1), ('st', 2.8, .3, 2), ('pno', 1.6, .18, 3), ('tpt', 2, .24, 3)): mu.add(reverb(A[k], r, w), db=db)
+    def door(t, d=.5): fx.add(filt(noise(d), 180, 1500) * np.sin(np.linspace(0, np.pi, int(d * SR))) ** .6, t, -14); fx.add(thud(.18, 60, 900), t + d - .03, -13)
+    for t, f in ((1.0, 1047), (5.4, 1175), (9.05, 1319), (12.95, 1760)): fx.add(ping(f, 1.0), t, -8); fx.add(ping(f * .75, 1.1), t + .16, -10)
+    for a, b, c, d in ((1.15, 1.65, 4.05, 4.5), (5.55, 6.0, 7.7, 8.15), (9.2, 9.65, 11.35, 11.8), (13.1, 13.65, 99, 100)): door(a, b - a); (c < 28) and door(c, d - c)
+    for a, b in ((4.55, 5.4), (8.2, 9.05), (11.85, 12.95)): n_ = int((b - a) * SR); fx.add((np.sin(2 * np.pi * np.cumsum(np.interp(np.arange(n_), [0, n_ * .3, n_ * .7, n_], [55, 110, 110, 60])) / SR) * .6 + filt(noise(b - a), 90, 500)[:n_] * .5) * np.sin(np.linspace(0, np.pi, n_)) ** .5, a, -13)
+    fx.add(whoosh(.8, 300, 4500, .7), 13.5, -12); fx.add(clunk(230, .3), 15.0, -10); fx.add(beam(.9), 15.6, -8); fx.add(ping(1109, 1.3), 16.5, -9); fx.add(ping(1661, 1.1), 16.62, -12); fx.add(whoosh(1.3, 250, 3500, .6), 16.8, -11)
+    for t, f in ((18.0, 'E5'), (18.45, 'A5'), (18.9, 'C#6')): fx.add(boing(m(f)), t, -9); fx.add(ping(440 * 2 ** ((m(f) - 57) / 12), .7), t + .12, -14)
+    door(21.05, .45); door(21.58, .45)
+    for t, f in ((22.7, 1319), (23.4, 1760)): fx.add(click(1100, .02, .6), t, -8); fx.add(ping(f, 1.1), t + .03, -9)
+    return gate(mu.b, [(0, 1.1), (12.9, 1.05), (13.5, .95), (16.4, 1), (31, 1)]) * 1.8, fx.b
 if __name__ == '__main__':
     n = sys.argv[1]; M, F = globals()[n](); print('music', round(ms(M[:int(28 * SR)]), 1), 'fx', round(ms(F[:int(28 * SR)]), 1), 'peaks', round(float(np.abs(M).max()), 2), round(float(np.abs(F).max()), 2)); master(n, M, F, *(sys.argv[2:4] if len(sys.argv) > 3 else (None, None)))
