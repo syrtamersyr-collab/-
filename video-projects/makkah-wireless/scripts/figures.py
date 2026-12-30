@@ -87,7 +87,7 @@ def cheer(): return Fig().person(O(0, .97, 0), O(0, 1.31, .0), O(0, 1.62, .03), 
 def ohno(): return Fig().person(O(0, .97, 0), O(0, 1.30, -.04), O(0, 1.60, -.06), O(0, .15, 1), [O(-.12, 1.71, -.05), O(.12, 1.71, -.05)], [O(-.12, .08, 0), O(.12, .08, .02)], ek=(O(-1, .2, .2), O(1, .2, .2)), palm=[O(.8, .25, -.1), O(-.8, .25, -.1)]), (-.6, 0, -.35), (.6, 1.95, .35)
 def ref(): return Fig().person(O(0, .97, 0), O(0, 1.31, -.02), O(0, 1.61, .0), O(0, .1, 1), [O(-.42, 1.98, .10), O(.42, 1.98, .10)], [O(-.12, .08, 0), O(.12, .08, .02)], ek=(O(-1, -.3, .2), O(1, -.3, .2)), palm=[O(0, 1, .1), O(0, 1, .1)]), (-.65, 0, -.3), (.65, 2.2, .4)
 def mum(): return Fig().person(O(0, .92, 0), O(0, 1.23, .02), O(0, 1.52, .04), O(0, .1, 1), [O(-.09, 1.40, .17), O(.09, 1.40, .17)], [O(-.09, .08, 0), O(.09, .08, .02)], ek=(O(-1, -.6, .3), O(1, -.6, .3)), palm=[O(.4, .9, -.1), O(-.4, .9, -.1)], female=True, hair='scarf'), (-.5, 0, -.35), (.5, 1.8, .4)
-ALL = dict(raise_=.0095, chair=.0105, thinker=.0095, window=.0105, relax=.010, striker=.0095, keeper=.0095, cheer=.013, ohno=.013, ref=.013, mum=.013)
+ALL = dict(raise_=.0095, chair=.0105, thinker=.0095, window=.0105, relax=.010, striker=.0095, keeper=.0095, cheer=.0075, ohno=.0075, ref=.013, mum=.0085)
 def make(n):
     f, lo, hi = globals()[n](); v, N, p, i = f.mesh(ALL[n], lo, hi); d = pathlib.Path('media/figures'); d.mkdir(parents=True, exist_ok=True); p = np.pad(p, (0, -len(p) % 4))
     with open(d / f'{n.strip("_")}.bin', 'wb') as o: o.write(np.array([len(v), i.size], '<u4').tobytes() + v.tobytes() + N.tobytes() + p.astype('u1').tobytes() + i.tobytes())

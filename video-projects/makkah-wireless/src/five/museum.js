@@ -59,9 +59,9 @@ run(async () => {
       const bl = lin(17.2, DARK, t); if (bl > 0) { x.fillStyle = `rgba(3,2,3,${bl})`; x.fillRect(0, 0, W, H); }
     }
     if (t > WALL - .28 && t < WALL + .25) { x.fillStyle = `rgba(4,8,14,${t < WALL ? lin(WALL - .28, WALL - .02, t) : 1 - lin(WALL, WALL + .25, t)})`; x.fillRect(0, 0, W, H); }
+    const v = x.createRadialGradient(W / 2, H / 2, 640, W / 2, H / 2, 1260); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
     say(x, 'شايف حالك هون؟', 440, 142, t, .12, C1); card(x, t, C1 + .12, C2, 'No. 1', 'رافع إيده للسما', 'عم يدوّر على خط إشارة'); card(x, t, C2 + .12, C3, 'No. 2', 'المايل عالشبّاك', 'قال هون بيلقط أحسن'); card(x, t, C3 + .12, BACK, 'No. 3', 'ناطر الصفحة تفتح', 'قاعد من زمااان');
     say(x, 'وصل النت!', 440, 160, t, DING + .1, 13.2); say(x, 'نزّل إيدك.. وارتاح', 440, 128, t, 13.9, 17.2); say(x, 'صارت من الماضي', 330, 128, t, 19.5, 21.35);
-    const v = x.createRadialGradient(W / 2, H / 2, 640, W / 2, H / 2, 1260); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,.45)'); x.fillStyle = v; x.fillRect(0, 0, W, H);
   }
   window.prep = async t => { if (t >= LIVE - .01 && t < 17.5) await F.at(Math.max(345, Math.min(525, fr(t)))); };
   return { st, draw, overlay, sub: t => t < 18 ? 10 : 8 };
