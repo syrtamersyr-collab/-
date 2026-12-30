@@ -1,3 +1,12 @@
+# VERIFY — the dot (renders/five/makkah_dot.mp4)
+
+- 1080×1920, 30 fps, 28.0 s, 840 frames. Idea: a word without dots («فيك تقراها؟») → the dots make it «بنت», «نبت», «بيت» → a word with an empty place («شو ناقصها؟») → the Makkah dish is the dot: «نت». Prompt: src/dot/PROMPT.md.
+- scripts/dot_glyphs.py and dot_shapes.py take the letter outlines from Lama Sans and split the dots from the letters (src/dot/shapes.json). بنت, نبت and بيت share the skeleton of بيت; only the dots move. The last word is folded from the same letters and ends on the font's own shape for نت.
+- src/five/dot.js is one continuous shot (no cuts until the end screen at 22.0), scripts/five.cjs renders it, dot() in scripts/five_music.py is its score at 120 BPM: every dot that lands is a note.
+- The mast ends below the logo. The tower stays out of frame while the word is read, so it cannot be taken for an alef.
+- End screen: flip-dot wall. Digits are 5×7 dots, English numerals.
+- No Higgsfield credits, no speed promises. 3D design, not footage of Homs. Sound is measured, not checked by ear.
+
 # VERIFY — five reels (renders/five/makkah_{domino,circle,tick,letter,vault}.mp4)
 
 - Each 1080×1920, 30 fps, 28.0 s, 840 frames. domino = electricity (kept as the client liked it), the other four = wireless internet. Prompts and post captions: src/five/PROMPTS.md.
