@@ -15,12 +15,12 @@ def out(k, f, m):
     A = guided(cv2.cvtColor(f, cv2.COLOR_BGR2GRAY), m, 11, 1e-4).clip(0, 1); A = np.clip((A - .1) / .8, 0, 1); w = cv2.erode((A < .02).astype('f4'), np.ones((7, 7))); B = cv2.GaussianBlur(f * w[..., None], (0, 0), 20) / (cv2.GaussianBlur(w, (0, 0), 20)[..., None] + 1e-4)
     F = np.where(A[..., None] > .05, (f - (1 - A[..., None]) * B) / np.maximum(A[..., None], .05), f).clip(0, 1)
     cv2.imwrite(f'media/falcon/perch/f_{k:04d}.webp', (np.dstack([F, A]) * 255).round().astype('u1'), [cv2.IMWRITE_WEBP_QUALITY, 93])
-buf = []
+buf = []; STEP = int(sys.argv[4]) if len(sys.argv) > 4 else 4 # 1 = network on every frame, for the fast head turns
 for k in range(a, b):
     ok, f = c.read()
     if not ok: break
     f = f[Y:Y + D, X:X + D].copy(); buf.append((k, f))
-    if (k - a) % 4 == 0 or k == b - 1:
+    if (k - a) % STEP == 0 or k == b - 1:
         m = net(f); out(k, f, m)
         if L:
             k0, f0, m0 = L
