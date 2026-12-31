@@ -1,3 +1,10 @@
+# VERIFY — the maze (renders/five/makkah_maze.mp4)
+
+- 1080×1920, 30 fps, 28.0 s, 840 frames, h264 High yuv420p + AAC, -13.8 LUFS. Peak: full -5.4, light -5.1 dBFS. Both files decode without errors. Prompt: src/maze/PROMPT.md.
+- 0-11 s is one generated Higgsfield clip, slowed down and enlarged (3.5 credits including the still). House, dish, tower and gate are our 3D models; the logo and numbers are composited by us.
+- Signal goes from the rooftop dish to the tower. End screen: stone garden gate with hanging wooden boards.
+- Reviewed by eye on sampled frames of the whole film and around the cuts, not in continuous playback. Score is measured, not checked by ear.
+
 # VERIFY — the falcon (renders/five/makkah_falcon.mp4)
 
 - 1080×1920, 30 fps, 28.0 s, 840 frames, h264 High yuv420p + AAC, -13.8 LUFS. Peak: full -3.3, light -3.0 dBFS. Both files decode without errors. Prompt: src/falcon/PROMPT.md.
